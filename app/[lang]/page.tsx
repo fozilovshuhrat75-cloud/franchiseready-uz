@@ -7,6 +7,7 @@ import { CertCheck, Gauge } from "@/components/Extras";
 import { Logo } from "@/components/Logo";
 import { BgVideo, Chapters, Finale, Manifest, type Chapter } from "@/components/Cinema";
 import { media } from "@/lib/media";
+import "../fix4.css";
 import { BrandCard, Icon, JsonLd, Note, PostCard, Ring, TrnNotice } from "@/components/ui";
 import { CONTACT, FRANCHISES, NEWS, RESEARCH, SECTORS, SERVICES, usd } from "@/lib/data";
 import { type Lang, t } from "@/lib/i18n";
