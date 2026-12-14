@@ -4,7 +4,7 @@
 .mf-t{letter-spacing:-.032em;line-height:1.08;font-weight:300;font-kerning:normal;text-rendering:optimizeLegibility}
 .mf-t span{display:inline-block;color:#f4f4f1;opacity:calc(.16 + var(--k) * .84);filter:blur(calc((1 - var(--k)) * 6px));transform:translateY(calc((1 - var(--k)) * .32em)) scale(calc(.96 + var(--k) * .04));transition:opacity .2s linear,filter .2s linear,transform .3s cubic-bezier(.2,.7,.2,1);will-change:transform,filter}
 .mf-t span.ac{position:relative;font-weight:500;color:transparent;background:linear-gradient(100deg,#ff5200 0%,#ff8a3d 35%,#ffd2b0 50%,#ff8a3d 65%,#ff5200 100%);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;animation:fsaSheen 4.5s linear infinite}
-.mf-t span.ac::after{content:"";position:absolute;left:0;right:0;bottom:-.06em;height:2px;border-radius:2px;background:linear-gradient(90deg,#ff5200,#ffa040);box-shadow:0 0 18px rgba(255,82,0,.8);transform:scaleX(var(--k));transform-origin:0 50%}
+.mf-t span.ac::after{content:none}
 .mf-in{position:relative}
 .mf-in::before{content:"\201C";position:absolute;left:50%;top:-.42em;transform:translateX(-50%);font-size:clamp(140px,16vw,240px);line-height:1;font-weight:200;color:rgba(255,82,0,.14);pointer-events:none}
 .mf-by{font-weight:600;letter-spacing:.02em;color:#b4b4ae}
