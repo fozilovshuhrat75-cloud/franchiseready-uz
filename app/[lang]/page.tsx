@@ -8,6 +8,8 @@ import { CertCheck, Gauge } from "@/components/Extras";
 import { Logo } from "@/components/Logo";
 import { BgVideo, Finale, Manifest, type Chapter } from "@/components/Cinema";
 import { Process } from "@/components/Process";
+import { MarketPulse } from "@/components/Market";
+import "../fix14.css";
 import { media } from "@/lib/media";
 import "../fix4.css";
 import { Icon, JsonLd, Note, PostCard, Ring, TrnNotice } from "@/components/ui";
@@ -169,29 +171,35 @@ export default async function Home({ params }: { params: Promise<{ lang: Lang }>
 
 
       <section className="band soft">
-        <div className="w mkt">
-          <div>
-            <div className="kick">{tx(lang, "Tadqiqot ·")} {dl(lang).RESEARCH.year}</div>
-            <h2>{tx(lang, "Özbekiston franşiza bozori")} {dl(lang).RESEARCH.year}</h2>
-            <p className="lead">{dl(lang).RESEARCH.summary}</p>
-            <Link className="btn b3 arrow" href={`/${lang}/research`}>{tx(lang, "Tadqiqotni öqiş")}</Link>
-          </div>
-          <div className="kpis">
-            {dl(lang).RESEARCH.kpis.slice(0, 4).map(([v, l, h]) => (<div key={l} className={`kpi${h ? " hl" : ""}`}><b>{v}</b><span>{l}</span></div>))}
-          </div>
-        </div>
+        <div className="w"><MarketPulse lang={lang} /></div>
       </section>
 
       <section className="band">
         <div className="w">
           <div className="sh"><div><div className="kick">{tx(lang, "Resurs markazi")}</div><h2>{tx(lang, "Qöllanmalar, keyslar va şablonlar")}</h2></div></div>
-          <div className="grid g3">
-            {loc(lang, RES).map(([tag, h, p, m], i) => (
-              <ApplyButton key={h} className={`res${i === 1 ? " alt" : ""}`} source={`Resurs: ${h}`} title={h} gate="pdf">
-                <span className="thumb" aria-hidden="true"><span className="rt">{tag}</span></span>
-                <span className="rb"><span className="rh">{h}</span><span className="mut">{p}</span><span className="meta">{m} {tx(lang, "· Yuklab oliş ↓")}</span></span>
-              </ApplyButton>
-            ))}
+          <div className="docs3">
+            {loc(lang, RES).map(([tag, h, p, m], i) => {
+              const w = h.split(" ");
+              return (
+                <ApplyButton key={h} className="dc" source={`Resurs: ${h}`} title={h} gate="pdf">
+                  <span className="dc-stage" aria-hidden="true">
+                    <span className="dc-fmt">{m.split(" ")[0]}</span>
+                    <span className="dc-pg p3" /><span className="dc-pg p2" />
+                    <span className={`dc-cv v${i % 3}`}>
+                      <span className="dc-tg">{tag}</span>
+                      <span className="dc-tt">{w.slice(0, -2).join(" ")} <span>{w.slice(-2).join(" ")}</span></span>
+                      <span className="dc-ft">FSA.UZ<i className="dc-dot" /></span>
+                    </span>
+                  </span>
+                  <span className="dc-b">
+                    <span className="dc-k">{tag} · {m}</span>
+                    <span className="dc-h">{h}</span>
+                    <span className="mut">{p}</span>
+                    <span className="dc-dl"><i>↓</i>{tx(lang, "Bepul yuklab oliş")}</span>
+                  </span>
+                </ApplyButton>
+              );
+            })}
           </div>
         </div>
       </section>

@@ -751,6 +751,15 @@ const TX: Record<string, [string, string]> = {
   "Bu brend FSA reyestrida yöq": ["Этого бренда нет в реестре FSA", "This brand is not in the FSA registry"],
   "Demak, u mustaqil baholaşdan ötmagan. Pul tikişdan oldin 2 daqiqalik bepul testdan öting.": ["Значит, он не проходил независимую оценку. Перед вложением пройдите бесплатный 2-минутный тест.", "So it hasn't been independently assessed. Take the free 2-minute test before you invest."],
   "Brend yoki": ["Бренд или", "Brand or"],
+  "Sohalar": ["Отрасли", "Sectors"],
+  "Ösiş": ["Рост", "Growth"],
+  "Filiallar": ["Филиалы", "Outlets"],
+  "Bozor raqamlarda": ["Рынок в цифрах", "The market in numbers"],
+  "Grafik": ["График", "Chart"],
+  "Faol franşiza brendlari soni": ["Число активных франчайзинговых брендов", "Active franchise brands"],
+  "Brendlar filiallar soni böyiça, %": ["Бренды по числу филиалов, %", "Brands by number of outlets, %"],
+  "2+ filialli": ["с 2+ филиалами", "with 2+ outlets"],
+  "Bepul yuklab oliş": ["Скачать бесплатно", "Free download"],
 };
 
 const IX = { ru: 0, en: 1 } as const;

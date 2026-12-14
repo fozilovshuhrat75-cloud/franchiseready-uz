@@ -53,3 +53,9 @@ a.hc-card:hover{transform:translateY(-3px);border-color:#4a4a47}
 .kpis{background:none;border:0;gap:12px;overflow:visible}
 .kpi{border:1px solid var(--line);border-radius:var(--r)}
 @media(max-width:560px){.hc-form input{width:100%;text-align:left;padding:0 12px}}
+
+/* Client asked for fewer triangles: only the logo keeps one. Kickers get a calm static dot. */
+.kick::before{width:8px;height:8px;border:0;border-radius:50%;background:var(--or);box-shadow:0 0 0 4px color-mix(in srgb,var(--or) 18%,transparent);animation:none;transform:none}
+.ph .tri,.ph-h .deco{display:none}
+.team .av::after{content:none}
+.panel .tri2{width:30px;height:30px;border:0;border-radius:50%;background:var(--or)}

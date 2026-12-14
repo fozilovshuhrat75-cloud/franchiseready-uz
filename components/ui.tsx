@@ -109,7 +109,6 @@ export const Thumb = ({ h, i = 0 }: { h: number; i?: number }) => (
     {[0, 1, 2, 3, 4].map((k) => (
       <path key={k} d={`M${180 + k * 46} 250 L${330 + k * 46} 0 L${376 + k * 46} 0 L${226 + k * 46} 250Z`} fill={`hsl(${h} 100% ${28 + k * 7}%)`} />
     ))}
-    <path d="M60 190 L104 100 L148 190Z" fill="#FF5200" />
   </svg>
 );
 
