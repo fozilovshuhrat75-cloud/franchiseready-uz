@@ -1,14 +1,15 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ApplyButton } from "@/components/Apply";
-import { HeroSearch, Slider } from "@/components/Client";
+import { HeroSearch } from "@/components/Client";
+import { Bento, Marquee } from "@/components/Bento";
 import { LeadForm } from "@/components/LeadForm";
 import { CertCheck, Gauge } from "@/components/Extras";
 import { Logo } from "@/components/Logo";
 import { BgVideo, Chapters, Finale, Manifest, type Chapter } from "@/components/Cinema";
 import { media } from "@/lib/media";
 import "../fix4.css";
-import { BrandCard, Icon, JsonLd, Note, PostCard, Ring, TrnNotice } from "@/components/ui";
+import { Icon, JsonLd, Note, PostCard, Ring, TrnNotice } from "@/components/ui";
 import { usd, dl } from "@/lib/data";
 import { type Lang, t } from "@/lib/i18n";
 import { loc, tx } from "@/lib/tx";
@@ -155,12 +156,7 @@ export default async function Home({ params }: { params: Promise<{ lang: Lang }>
       <Chapters lang={lang} items={loc(lang, CHAPTERS).map((c) => ({ ...c, href: `/${lang}${c.href}` }))} cta={tx(lang, "Batafsil")} />
 
 
-      <section className="band">
-        <div className="w">
-          <div className="sh"><h2>{tx(lang, "Eng yuqori ball olgan franşizalar")}</h2><Link className="lnk" href={`/${lang}/rating`}>{tx(lang, "Töliq reyting →")}</Link></div>
-          <div className="grid g3">{dl(lang).FRANCHISES.slice(0, 6).map((f) => <BrandCard key={f.id} f={f} lang={lang} />)}</div>
-        </div>
-      </section>
+      <Bento lang={lang} />
 
       <section className="band">
         <div className="w"><Gauge lang={lang} /></div>
@@ -227,11 +223,7 @@ export default async function Home({ params }: { params: Promise<{ lang: Lang }>
         </div>
       </section>
 
-      <section className="band">
-        <div className="w">
-          <Slider lang={lang} label={tx(lang, "Hamkorlar")} items={["inFran", "IFA", tx(lang, "Hamkor 1"), tx(lang, "Hamkor 2"), tx(lang, "Hamkor 3"), tx(lang, "Hamkor 4"), tx(lang, "Hamkor 5")]} />
-        </div>
-      </section>
+      <Marquee label={tx(lang, "Hamkorlar va ekotizim")} items={["inFran", "IFA", tx(lang, "Hamkor 1"), tx(lang, "Hamkor 2"), tx(lang, "Hamkor 3"), tx(lang, "Hamkor 4"), tx(lang, "Hamkor 5")]} />
 
       <section className="band soft">
         <div className="w">
