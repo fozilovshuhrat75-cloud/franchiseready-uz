@@ -5,20 +5,9 @@ import type { Lang } from "@/lib/i18n";
 import { tx, unit } from "@/lib/tx";
 import { ApplyButton } from "./Apply";
 import "@/app/fix7.css";
+import { useSeen } from "@/lib/seen";
 
 /* ---------- shared: reveal once in view ---------- */
-function useSeen<T extends HTMLElement>() {
-  const ref = useRef<T>(null);
-  const [seen, setSeen] = useState(false);
-  useEffect(() => {
-    const el = ref.current;
-    if (!el) return;
-    const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { setSeen(true); io.disconnect(); } }, { threshold: 0.25 });
-    io.observe(el);
-    return () => io.disconnect();
-  }, []);
-  return [ref, seen] as const;
-}
 
 const money = (k: number) => {
   const a = Math.abs(k);

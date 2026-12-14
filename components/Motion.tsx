@@ -12,6 +12,8 @@ const REVEAL = [
 ].join(",");
 const COUNT = ".stat b, .kpi b, .kv b, .lv b, .tier .pr, .res-score, .cert .sc b";
 const TILT = ".fc, a.card, .tier, .aud>div, .chart, .lb";
+/* orange spotlight that follows the pointer (inner pages) */
+const SPOT = ".rs-card, .rs-k, .rs-t, .ab-s, .ab-v, .ab-doc, .ab-why>*, .ab-ifa-c, .st-wc, .st-l, .st-it, .st-ps, .st-kp>div, .st-rep, div.card";
 
 function stagger(el: Element) {
   const p = el.parentElement;
@@ -83,12 +85,20 @@ export function Motion() {
           }
         }
       },
-      { rootMargin: "0px 0px -8% 0px", threshold: 0.12 },
+      { rootMargin: "0px 0px -6% 0px", threshold: 0.01 },
     );
+
+    /* reveal helper used by the scroll fallback */
+    const reveal = (el: HTMLElement) => {
+      if (el.classList.contains("in")) return;
+      el.classList.add("in");
+      io.unobserve(el);
+      setTimeout(() => el.classList.add("done"), 950);
+    };
 
     const scan = () => {
       document.querySelectorAll<HTMLElement>(`${REVEAL}, .ring, .bar, .cols, .donut, .meter, ${COUNT}`).forEach((el) => {
-        if (el.dataset.mo) return;
+        if (el.dataset.mo && el.classList.contains("in")) return;
         el.dataset.mo = "1";
         if (el.matches(REVEAL)) el.style.setProperty("--d", String(stagger(el)));
         io.observe(el);
@@ -98,6 +108,20 @@ export function Motion() {
     let raf = 0;
     const mo = new MutationObserver(() => { cancelAnimationFrame(raf); raf = requestAnimationFrame(scan); });
     mo.observe(document.body, { childList: true, subtree: true });
+
+    /* fallback: never leave content hidden (fast jumps, zoomed-out screens, very tall blocks) */
+    let fraf = 0;
+    const sweep = () => {
+      const lim = innerHeight * 0.95;
+      document.querySelectorAll<HTMLElement>(`${REVEAL}`).forEach((el) => {
+        if (el.classList.contains("in")) return;
+        if (el.getBoundingClientRect().top < lim) reveal(el);
+      });
+    };
+    const onSweep = () => { cancelAnimationFrame(fraf); fraf = requestAnimationFrame(sweep); };
+    addEventListener("scroll", onSweep, { passive: true });
+    addEventListener("resize", onSweep);
+    const sw0 = setTimeout(sweep, 600);
 
     /* header state */
     const onScroll = () => {
@@ -110,7 +134,7 @@ export function Motion() {
     let cur: HTMLElement | null = null;
     const fine = matchMedia("(pointer:fine)").matches && !reduce;
     const onMove = (e: PointerEvent) => {
-      const el = (e.target as Element).closest?.(TILT) as HTMLElement | null;
+      const el = (e.target as Element).closest?.(`${TILT}, ${SPOT}`) as HTMLElement | null;
       if (cur && cur !== el) { cur.style.removeProperty("--rx"); cur.style.removeProperty("--ry"); cur.classList.remove("hov"); }
       cur = el;
       if (!el) return;
@@ -133,6 +157,7 @@ export function Motion() {
     return () => {
       io.disconnect(); mo.disconnect(); clearTimeout(fs);
       removeEventListener("scroll", onScroll);
+      removeEventListener("scroll", onSweep); removeEventListener("resize", onSweep); cancelAnimationFrame(fraf); clearTimeout(sw0);
       if (fine) removeEventListener("pointermove", onMove);
     };
   }, [path]);

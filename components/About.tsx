@@ -8,19 +8,8 @@ import type { Lang } from "@/lib/i18n";
 import { media } from "@/lib/media";
 import { tx } from "@/lib/tx";
 import "../app/fix19.css";
+import { useSeen } from "@/lib/seen";
 
-function useSeen<T extends HTMLElement>() {
-  const ref = useRef<T>(null);
-  const [seen, setSeen] = useState(false);
-  useEffect(() => {
-    const el = ref.current;
-    if (!el) return;
-    const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { setSeen(true); io.disconnect(); } }, { threshold: 0.25 });
-    io.observe(el);
-    return () => io.disconnect();
-  }, []);
-  return [ref, seen] as const;
-}
 
 export function AboutPage({ lang }: { lang: Lang }) {
   const [sRef, sOn] = useSeen<HTMLDivElement>();

@@ -6,22 +6,10 @@ import { dl } from "@/lib/data";
 import { type Lang } from "@/lib/i18n";
 import { tx, unit } from "@/lib/tx";
 import "@/app/fix10.css";
+import { useSeen } from "@/lib/seen";
 
 /* Framer-style "whole platform" bento: every tile is a small working piece of the product. */
 
-function useSeen<T extends HTMLElement>() {
-  const ref = useRef<T>(null);
-  const [seen, setSeen] = useState(false);
-  useEffect(() => {
-    const el = ref.current;
-    if (!el) return;
-    if (matchMedia("(prefers-reduced-motion: reduce)").matches) { setSeen(true); return; }
-    const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { setSeen(true); io.disconnect(); } }, { threshold: 0.18 });
-    io.observe(el);
-    return () => io.disconnect();
-  }, []);
-  return [ref, seen] as const;
-}
 
 /* Mouse-following light on each tile */
 const spot = (e: PointerEvent<HTMLElement>) => {

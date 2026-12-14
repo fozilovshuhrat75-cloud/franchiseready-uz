@@ -26,7 +26,7 @@ html.cx-on .dd-p,html[data-theme=dark] .dd-p{background:#1b1b1a;border-color:#2e
   .mnav,.mnav.open{display:none!important}
   .hd .thm{margin-left:0!important}
 }
-@media (min-width:1181px) and (max-width:1560px){.thm span{display:none}.thm{padding:0!important;width:44px!important;justify-content:center}}
+@media (min-width:1181px){.thm span{display:none}.thm{padding:0!important;width:44px!important;justify-content:center}}
 
 /* Mobile menu groups */
 .mnav .mgrp{display:contents}
@@ -63,6 +63,8 @@ html.cx-on .dd-p,html[data-theme=dark] .dd-p{background:#1b1b1a;border-color:#2e
 .ch{height:calc(var(--n) * 68vh + 100vh)}
 /* One grid for header and content: logo lines up with page titles */
 .w{max-width:1320px}
+/* keep the same content width on big or zoomed-out screens (padding stops growing after 1440px) */
+@media (min-width:1441px){.w{padding-inline:58px}}
 header .w.hd{max-width:1320px}
 /* Active item: one short orange line under the text only, never two at once */
 nav.main a[aria-current]{box-shadow:none;border-radius:10px}

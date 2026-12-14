@@ -9,6 +9,7 @@ import type { Lang } from "@/lib/i18n";
 import { media } from "@/lib/media";
 import { tx } from "@/lib/tx";
 import "../app/fix17.css";
+import { useSeen } from "@/lib/seen";
 
 export type SectorStat = { n: string; share: number; rated: number; avg: number; pay: number; inv: number };
 type R = {
@@ -20,18 +21,6 @@ type R = {
 };
 
 /* fires once when the element first enters the viewport */
-function useSeen<T extends HTMLElement>() {
-  const ref = useRef<T>(null);
-  const [seen, setSeen] = useState(false);
-  useEffect(() => {
-    const el = ref.current;
-    if (!el) return;
-    const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { setSeen(true); io.disconnect(); } }, { threshold: 0.2 });
-    io.observe(el);
-    return () => io.disconnect();
-  }, []);
-  return [ref, seen] as const;
-}
 
 /* "3 200+" -> counts up to 3200 and keeps prefix/suffix */
 function Count({ v, on }: { v: string; on: boolean }) {
