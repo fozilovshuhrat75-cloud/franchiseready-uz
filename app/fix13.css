@@ -11,3 +11,45 @@
 @media (prefers-reduced-motion:reduce){
   .ph-h .crumb,.ph-h h1 .wd>span,.ph-h .lead,.ph-h .nw-date,.ph-h .rk-guide,.ph-h .rk-sum{animation:none;transform:none}
 }
+
+/* Certificate check band v2: live registry lookup with a result card */
+.hcheck::before{content:none}
+.hcheck::after{content:"";position:absolute;right:-10%;top:50%;width:60%;aspect-ratio:1;transform:translateY(-50%);background:radial-gradient(closest-side,rgba(255,82,0,.16),transparent);pointer-events:none}
+.hcheck .w{position:relative;z-index:1}
+.hc-in{grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);align-items:center}
+.hc-l h2{max-width:16ch}
+.hc-l .lead{margin-bottom:26px}
+.hc-form{align-items:center;position:relative}
+.hc-form svg{flex:none;width:20px;height:20px;margin-left:12px;fill:none;stroke:#8a8a86;stroke-width:2;stroke-linecap:round}
+.hc-form input{padding-left:8px}
+.hc-try{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:14px;font-size:13px;color:#8a8a86}
+.hc-try button{appearance:none;font:inherit;font-weight:600;color:#e8e8e4;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:99px;padding:6px 12px;cursor:pointer;transition:border-color .2s,background .2s}
+.hc-try button:hover{border-color:var(--or);background:rgba(255,82,0,.12)}
+.hc-card{display:block;text-decoration:none;color:#f4f4f1;background:linear-gradient(160deg,#1f1f1e,#151514);border:1px solid #2f2f2d;border-radius:22px;padding:24px;box-shadow:0 30px 80px -40px rgba(255,82,0,.45),inset 0 1px 0 rgba(255,255,255,.05);transition:transform .35s cubic-bezier(.2,.8,.2,1),border-color .25s;animation:hcIn .45s cubic-bezier(.16,1,.3,1)}
+a.hc-card:hover{transform:translateY(-3px);border-color:#4a4a47}
+.hc-card.bad{box-shadow:0 30px 80px -44px rgba(217,45,32,.5),inset 0 1px 0 rgba(255,255,255,.05)}
+@keyframes hcIn{from{opacity:.4;transform:translateY(6px)}to{opacity:1;transform:none}}
+.hc-top{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:20px}
+.hc-lbl{font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#8a8a86}
+.hc-st{font-size:13px;font-weight:700;padding:6px 12px;border-radius:99px;background:rgba(24,160,88,.14);color:#4ad38a;white-space:nowrap}
+.hc-st.no{background:rgba(217,45,32,.15);color:#ff7a6e}
+.hc-id{display:grid;grid-template-columns:52px minmax(0,1fr) auto;gap:14px;align-items:center;padding-bottom:20px;border-bottom:1px solid #2f2f2d}
+.hc-logo{width:52px;height:52px;border-radius:14px;background:#2a2a28;display:grid;place-items:center;font-weight:800;font-size:17px}
+.hc-id b{display:block;font-size:20px;letter-spacing:-.01em}
+.hc-id small{display:block;color:#9a9a94;font-size:14px;margin-top:2px}
+.hc-g{width:52px;height:52px;border-radius:14px;display:grid;place-items:center;font-size:26px;font-weight:800;background:#2a2a28}
+.hc-g.gA{background:var(--or);color:#171717}.hc-g.gB{background:#f4f4f1;color:#171717}.hc-g.gC{background:#8a8a85;color:#171717}.hc-g.gX{background:rgba(217,45,32,.2);color:#ff7a6e}
+.hc-dl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:18px 0 0}
+.hc-dl dt{font-size:12px;color:#8a8a86;font-weight:600}
+.hc-dl dd{margin:4px 0 0;font-size:17px;font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hc-dl dd small{font-size:12px;color:#8a8a86;font-weight:600;margin-left:2px}
+.hc-more{display:inline-block;margin-top:20px;font-size:14px;font-weight:700;color:#ff8a4c}
+.hc-card.none .hc-nf{display:block;font-size:22px;letter-spacing:-.01em;margin-bottom:8px}
+.hc-card.none p{color:#a9a9a4;margin:0 0 20px;font-size:15px}
+@media(max-width:900px){.hc-in{grid-template-columns:minmax(0,1fr)}.hc-r{margin-top:8px}}
+@media(max-width:560px){.hc-card{padding:18px}.hc-dl{grid-template-columns:repeat(2,minmax(0,1fr))}.hc-dl div:last-child{grid-column:1 / -1}.hc-form svg{display:none}}
+
+/* research KPIs: separate cards, so nothing looks like an empty box before they reveal */
+.kpis{background:none;border:0;gap:12px;overflow:visible}
+.kpi{border:1px solid var(--line);border-radius:var(--r)}
+@media(max-width:560px){.hc-form input{width:100%;text-align:left;padding:0 12px}}

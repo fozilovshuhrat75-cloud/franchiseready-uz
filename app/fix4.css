@@ -15,10 +15,10 @@
 .fn-in{position:relative;z-index:1}
 /* Fine film grain over the cinematic videos: reads as premium and hides softness of the footage */
 .mf,.fn{position:relative;isolation:isolate}
-.mf::after,.fn::after{content:"";position:absolute;inset:-50%;z-index:0;pointer-events:none;opacity:.09;mix-blend-mode:overlay;
+.mf::after,.fn::after{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;opacity:.09;mix-blend-mode:overlay;
   background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
   animation:fsaGrain 1.2s steps(6) infinite}
-@keyframes fsaGrain{0%{transform:translate(0,0)}20%{transform:translate(-3%,2%)}40%{transform:translate(2%,-3%)}60%{transform:translate(-2%,-1%)}80%{transform:translate(3%,3%)}100%{transform:translate(0,0)}}
+@keyframes fsaGrain{0%{background-position:0 0}20%{background-position:-37px 23px}40%{background-position:29px -41px}60%{background-position:-19px -13px}80%{background-position:43px 31px}100%{background-position:0 0}}
 .mf-in,.fn>*:not(.bgv){position:relative;z-index:1}
 .mf-vid{filter:brightness(.42) saturate(1.12) contrast(1.06)}
 @media (prefers-reduced-motion:reduce){.mf::after,.fn::after{animation:none}}

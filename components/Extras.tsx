@@ -78,27 +78,66 @@ export function Gauge({ lang }: { lang: Lang }) {
   );
 }
 
-/* ---------- Sertifikatni tekshirish ---------- */
+/* ---------- Sertifikatni tekshirish: live registry lookup ---------- */
 export function CertCheck({ lang }: { lang: Lang }) {
   const r = useRouter();
   const [q, setQ] = useState("");
+  const all = dl(lang).FRANCHISES;
+  const ex = all.find((f) => f.gk === "A") ?? all[0];
+  const k = q.trim().toLowerCase();
+  const hit = k ? all.find((f) => f.no.toLowerCase() === k || f.n.toLowerCase().includes(k) || f.no.toLowerCase().includes(k)) : undefined;
+  const f = k ? hit : ex;
   const go = (e: FormEvent) => {
     e.preventDefault();
-    r.push(`/${lang}/rating${q.trim() ? "?q=" + encodeURIComponent(q.trim()) : ""}`);
+    r.push(hit ? `/${lang}/rating/${hit.id}` : `/${lang}/rating${k ? "?q=" + encodeURIComponent(q.trim()) : ""}`);
   };
-  const ex = dl(lang).FRANCHISES.find((f) => f.g !== "—");
+  const tries = [all[0]?.n, all.find((x) => x.gk === "X")?.n, ex.no].filter(Boolean) as string[];
+  const ok = f && f.gk !== "X";
   return (
     <div className="hc-in">
-      <div>
+      <div className="hc-l">
         <div className="kick">{tx(lang, "Sertifikatni tekşiriş")}</div>
         <h2>{tx(lang, "Franşizaga pul tikişdan oldin tekşiring")}</h2>
         <p className="lead">{tx(lang, "Brend nomi yoki sertifikat raqamini kiriting. FSA reyestri darajani, ballni va amal qiliş muddatini körsatadi.")}</p>
+        <form className="hc-form" role="search" onSubmit={go}>
+          <label className="sr" htmlFor="cq">{tx(lang, "Brend nomi yoki sertifikat raqami")}</label>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.6-3.6" /></svg>
+          <input id="cq" value={q} onChange={(e) => setQ(e.target.value)} placeholder={`${tx(lang, "Brend yoki")} ${ex.no}`} autoComplete="off" spellCheck={false} />
+          <button className="btn b1 arrow" type="submit">{tx(lang, "Tekşiriş")}</button>
+        </form>
+        <div className="hc-try">
+          <span>{tx(lang, "Sinab köring:")}</span>
+          {tries.map((t) => <button key={t} type="button" onClick={() => setQ(t)}>{t}</button>)}
+        </div>
       </div>
-      <form className="hc-form" role="search" onSubmit={go}>
-        <label className="sr" htmlFor="cq">{tx(lang, "Brend nomi yoki sertifikat raqami")}</label>
-        <input id="cq" value={q} onChange={(e) => setQ(e.target.value)} placeholder={`${tx(lang, "Brend nomi yoki")} ${ex?.no || "FSA-…"}`} autoComplete="off" spellCheck={false} />
-        <button className="btn b1 arrow" type="submit">{tx(lang, "Tekşiriş")}</button>
-      </form>
+      <div className="hc-r" aria-live="polite">
+        {f ? (
+          <Link href={`/${lang}/rating/${f.id}`} className={`hc-card${ok ? "" : " bad"}`}>
+            <div className="hc-top">
+              <span className="hc-lbl">{k ? tx(lang, "FSA reyestri") : tx(lang, "Namuna natija")}</span>
+              <span className={`hc-st${ok ? "" : " no"}`}>{ok ? tx(lang, "✓ Sertifikat amal qiladi") : tx(lang, "Sertifikat berilmagan")}</span>
+            </div>
+            <div className="hc-id">
+              <span className="hc-logo">{f.ini}</span>
+              <div><b>{f.n}</b><small>{f.s} · {f.c}</small></div>
+              <span className={`hc-g g${f.gk}`}>{f.gk === "X" ? "—" : f.gk}</span>
+            </div>
+            <dl className="hc-dl">
+              <div><dt>{tx(lang, "Ball")}</dt><dd>{f.sc}<small>/100</small></dd></div>
+              <div><dt>{tx(lang, "Sertifikat")}</dt><dd>{ok ? f.no : "—"}</dd></div>
+              <div><dt>{tx(lang, "Amal qiladi")}</dt><dd>{ok ? f.v : "—"}</dd></div>
+            </dl>
+            <span className="hc-more">{tx(lang, "Brend sahifasini oçiş →")}</span>
+          </Link>
+        ) : (
+          <div className="hc-card none">
+            <div className="hc-top"><span className="hc-lbl">{tx(lang, "FSA reyestri")}</span><span className="hc-st no">{tx(lang, "Topilmadi")}</span></div>
+            <b className="hc-nf">{tx(lang, "Bu brend FSA reyestrida yöq")}</b>
+            <p>{tx(lang, "Demak, u mustaqil baholaşdan ötmagan. Pul tikişdan oldin 2 daqiqalik bepul testdan öting.")}</p>
+            <Link className="btn b1 arrow" href={`/${lang}/check`}>{tx(lang, "Bepul testni boşlaş")}</Link>
+          </div>
+        )}
+      </div>
     </div>
   );
 }

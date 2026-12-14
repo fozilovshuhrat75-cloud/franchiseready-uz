@@ -741,6 +741,16 @@ const TX: Record<string, [string, string]> = {
   "Qoplaniş muddati böyiça": ["По сроку окупаемости", "Sorted by payback"],
   "Köp nuqtali tarmoqlar": ["Крупные сети", "Large networks"],
   "Özbekiston franşizalari mustaqil baholangan: ball qança yuqori bölsa, franşiza şunça işonçli. Özingizga mosini tanlang va 3 tagaçasini yonma-yon soliştiring.": ["Франшизы Узбекистана оценены независимо: чем выше балл, тем надёжнее франшиза. Выберите подходящую и сравните до 3 рядом.", "Uzbekistan's franchises, independently rated: the higher the score, the more reliable the franchise. Pick what fits you and compare up to 3 side by side."],
+  "Sinab köring:": ["Попробуйте:", "Try:"],
+  "FSA reyestri": ["Реестр FSA", "FSA registry"],
+  "Namuna natija": ["Пример результата", "Sample result"],
+  "✓ Sertifikat amal qiladi": ["✓ Сертификат действует", "✓ Certificate valid"],
+  "Amal qiladi": ["Действует до", "Valid until"],
+  "Brend sahifasini oçiş →": ["Открыть страницу бренда →", "Open brand page →"],
+  "Topilmadi": ["Не найдено", "Not found"],
+  "Bu brend FSA reyestrida yöq": ["Этого бренда нет в реестре FSA", "This brand is not in the FSA registry"],
+  "Demak, u mustaqil baholaşdan ötmagan. Pul tikişdan oldin 2 daqiqalik bepul testdan öting.": ["Значит, он не проходил независимую оценку. Перед вложением пройдите бесплатный 2-минутный тест.", "So it hasn't been independently assessed. Take the free 2-minute test before you invest."],
+  "Brend yoki": ["Бренд или", "Brand or"],
 };
 
 const IX = { ru: 0, en: 1 } as const;
