@@ -1,0 +1,13 @@
+/* Page-head entrance: masked word rise for h1, soft blur-in for the lead, calm fade for the rest. CSS-only, runs on load. */
+.ph-h .crumb{animation:phFade .7s cubic-bezier(.16,1,.3,1) .05s both}
+.ph-h h1 .wd{display:inline-block;overflow:hidden;vertical-align:top;padding:0 .02em .16em;margin:0 -.02em -.16em}
+.ph-h h1 .wd>span{display:inline-block;transform:translate3d(0,108%,0) rotate(2deg);transform-origin:0 100%;animation:phWord 1.05s cubic-bezier(.16,1,.3,1) both;animation-delay:calc(90ms + var(--i,0) * 70ms);will-change:transform}
+.ph-h .lead{animation:phBlur 1.1s cubic-bezier(.16,1,.3,1) .38s both}
+.ph-h .nw-date,.ph-h .rk-guide,.ph-h .rk-sum{animation:phRise 1s cubic-bezier(.16,1,.3,1) .55s both}
+@keyframes phWord{to{transform:translate3d(0,0,0) rotate(0)}}
+@keyframes phBlur{from{opacity:0;transform:translate3d(0,16px,0);filter:blur(10px)}to{opacity:1;transform:none;filter:blur(0)}}
+@keyframes phRise{from{opacity:0;transform:translate3d(0,22px,0)}to{opacity:1;transform:none}}
+@keyframes phFade{from{opacity:0}to{opacity:1}}
+@media (prefers-reduced-motion:reduce){
+  .ph-h .crumb,.ph-h h1 .wd>span,.ph-h .lead,.ph-h .nw-date,.ph-h .rk-guide,.ph-h .rk-sum{animation:none;transform:none}
+}

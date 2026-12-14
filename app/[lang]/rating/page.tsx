@@ -24,7 +24,7 @@ export default async function RatingPage({ params }: { params: Promise<{ lang: L
   const L = dl(lang).LEVELS;
   return (
     <>
-      <PageHead cls="rk-h" lang={lang} title={t(lang, "rating")} lead={tx(lang, "Har bir franşiza 10 mezon böyiça 100 ballik tizimda baholangan. Filtrlang, saralang va 3 tagaça franşizani yonma-yon soliştiring.")}>
+      <PageHead cls="rk-h" lang={lang} title={t(lang, "rating")} lead={tx(lang, "Özbekiston franşizalari mustaqil baholangan: ball qança yuqori bölsa, franşiza şunça işonçli. Özingizga mosini tanlang va 3 tagaçasini yonma-yon soliştiring.")}>
         <RatingStats lang={lang} />
       </PageHead>
       <section className="band rk-band">

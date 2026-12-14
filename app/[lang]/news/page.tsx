@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { NewsHub } from "@/components/News";
-import { Note } from "@/components/ui";
+import { Note, Words } from "@/components/ui";
 import { type Lang, fmtDate, t } from "@/lib/i18n";
 import { tx } from "@/lib/tx";
 
@@ -15,7 +15,7 @@ export default async function News({ params }: { params: Promise<{ lang: Lang }>
   return (
     <>
       <section className="ph-h nw-h"><div className="w">
-        <h1>{t(lang, "news")}</h1>
+        <h1 aria-label={t(lang, "news")}><Words text={t(lang, "news")} /></h1>
         <p className="lead" style={{ maxWidth: "60ch" }}>{tx(lang, "Franşiza bozori, reyting yangilanişlari, investor va françayzerlar uçun maqolalar.")}</p>
         <span className="nw-date">{tx(lang, "Yangilandi")}: {fmtDate(lang, built)}</span>
       </div></section>

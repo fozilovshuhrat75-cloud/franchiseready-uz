@@ -14,6 +14,13 @@ type F = { q: string; s: string; inv: string; g: string; sort: string; v: string
 const EMPTY: F = { q: "", s: "", inv: "", g: "", sort: "sc", v: "" };
 const GK = ["A", "B", "C", "X"] as const;
 
+const PRESETS: { k: string; i: string; t: string; d: string; f: Partial<F> }[] = [
+  { k: "top", i: "A", t: "Eng işonçlilar", d: "Faqat A daraja, 85+ ball", f: { g: "A" } },
+  { k: "cheap", i: "$", t: "Kam sarmoya bilan", d: "$20 minggaça investitsiya", f: { inv: "20" } },
+  { k: "fast", i: "⏱", t: "Tez qoplanadigan", d: "Qoplaniş muddati böyiça", f: { sort: "pay" } },
+  { k: "big", i: "↗", t: "Köp nuqtali tarmoqlar", d: "Nuqtalar soni böyiça", f: { sort: "loc" } },
+];
+
 /* Global rank by score, so "#1" means the same thing whatever the filters are. */
 const rankMap = (l: Franchise[]) => new Map(l.slice().sort((a, b) => b.sc - a.sc).map((x, i) => [x.id, i + 1]));
 
@@ -55,6 +62,20 @@ export function Catalog({ lang }: { lang: Lang }) {
 
   return (
     <div className="rk">
+      <div className="rk-pre" role="group" aria-label={tx(lang, "Tez tanlov")}>
+        <b>{tx(lang, "Nimani qidiryapsiz?")}</b>
+        <div>
+          {PRESETS.map((p) => {
+            const on = (Object.keys(p.f) as (keyof F)[]).every((k) => f[k] === p.f[k]) && !f.q;
+            return (
+              <button key={p.k} type="button" aria-pressed={on} onClick={() => upd(on ? { ...EMPTY, v: f.v } : { ...EMPTY, v: f.v, ...p.f })}>
+                <span className="rk-pi" aria-hidden="true">{p.i}</span>
+                <span><b>{tx(lang, p.t)}</b><small>{tx(lang, p.d)}</small></span>
+              </button>
+            );
+          })}
+        </div>
+      </div>
       <div className="rk-tools" role="search">
         <div className="rk-row">
           <label className="rk-q">
@@ -170,19 +191,32 @@ export function RatingStats({ lang }: { lang: Lang }) {
   const D = dl(lang);
   const all = D.FRANCHISES;
   const avg = Math.round(all.reduce((a, x) => a + x.sc, 0) / all.length);
-  const certified = all.filter((x) => x.gk !== "X").length;
   const outlets = all.reduce((a, x) => a + x.loc, 0);
-  const items: [string | number, string][] = [
-    [all.length, tx(lang, "brend baholangan")],
-    [avg, tx(lang, "örtaça ball")],
-    [`${certified}/${all.length}`, tx(lang, "sertifikat olgan")],
-    [outlets, tx(lang, "faol nuqta")],
-  ];
+  const ex = all.slice().sort((a, b) => b.sc - a.sc)[0];
   return (
-    <dl className="rk-stats">
-      {items.map(([v, l]) => (
-        <div key={l}><dt>{l}</dt><dd>{v}</dd></div>
-      ))}
-    </dl>
+    <>
+      <p className="rk-sum">
+        <span><b>{all.length}</b> {tx(lang, "brend baholangan")}</span>
+        <span><b>{avg}</b> {tx(lang, "örtaça ball")}</span>
+        <span><b>{outlets}</b> {tx(lang, "faol nuqta")}</span>
+      </p>
+      <aside className="rk-guide" aria-label={tx(lang, "Reytingni qanday öqiş")}>
+        <b className="rk-guide-h">{tx(lang, "Reytingni qanday öqiş")}</b>
+        <ol>
+          <li>
+            <span className="rk-gi"><Ring f={ex} /></span>
+            <div><b>{tx(lang, "Ball — 100 dan")}</b><p>{tx(lang, "FSA ekspertlari hujjatlar va joyida audit asosida 10 mezon böyiça bergan baho. Qança yuqori — şunça işonçli.")}</p></div>
+          </li>
+          <li>
+            <span className="rk-gi rk-gl"><i className="gA">A</i><i className="gB">B</i><i className="gC">C</i></span>
+            <div><b>{tx(lang, "Daraja — ball oralığı")}</b><p>{tx(lang, "A: 85+ namunaviy · B: 70+ mos · C: 50+ şartli mos. 50 dan past — sertifikat yöq.")}</p></div>
+          </li>
+          <li>
+            <span className="rk-gi rk-gt">{ex.pay}<small>{unit(lang, "mo")}</small></span>
+            <div><b>{tx(lang, "Qoplaniş — pul qaytiş muddati")}</b><p>{tx(lang, "Kiritgan investitsiyangiz işlayotgan nuqtalar hisobotiga köra taxminan neça oyda qaytadi.")}</p></div>
+          </li>
+        </ol>
+      </aside>
+    </>
   );
 }

@@ -566,8 +566,8 @@ nav.main a:hover::after{transform:scaleX(1);transform-origin:left}
 .tick .gr{padding:3px 9px;font-size:12px}
 
 /* scroll reveal (only when JS active) */
-.js:not(.mo-off) :is(.sh,.card,.stat,.kpi,.steps>div,.aud>div,.lead-b>*,.post,.acc details,.bar,.tl>div,.svc,.lv>div,.chart,.formwrap>*,.ct>*,.kv>div,.docs a,.slider>*,.pc,.cite,.arch a,.bhead>*,.tbl,.ph-h .crumb,.ph-h h1,.ph-h .lead,.fcta h2,.fcta .btns,.mkt>div:first-child>*,.cl-list>div,.map,.quiz,.prose>*,.art-b>*,.ft>div,.empty,.rbar):not(.in){opacity:0;transform:translate3d(0,34px,0)}
-:is(.sh,.card,.stat,.kpi,.steps>div,.aud>div,.lead-b>*,.post,.acc details,.bar,.tl>div,.svc,.lv>div,.chart,.formwrap>*,.ct>*,.kv>div,.docs a,.slider>*,.pc,.cite,.arch a,.bhead>*,.tbl,.ph-h .crumb,.ph-h h1,.ph-h .lead,.fcta h2,.fcta .btns,.mkt>div:first-child>*,.cl-list>div,.map,.quiz,.prose>*,.art-b>*,.ft>div,.empty,.rbar).in:not(.done){transition:opacity .8s cubic-bezier(.2,.8,.2,1) calc(var(--d,0)*80ms),transform .8s cubic-bezier(.2,.8,.2,1) calc(var(--d,0)*80ms),border-color .2s,box-shadow .3s,background .2s}
+.js:not(.mo-off) :is(.sh,.card,.stat,.kpi,.steps>div,.aud>div,.lead-b>*,.post,.acc details,.bar,.tl>div,.svc,.lv>div,.chart,.formwrap>*,.ct>*,.kv>div,.docs a,.slider>*,.pc,.cite,.arch a,.bhead>*,.tbl,.fcta h2,.fcta .btns,.mkt>div:first-child>*,.cl-list>div,.map,.quiz,.prose>*,.art-b>*,.ft>div,.empty,.rbar):not(.in){opacity:0;transform:translate3d(0,34px,0)}
+:is(.sh,.card,.stat,.kpi,.steps>div,.aud>div,.lead-b>*,.post,.acc details,.bar,.tl>div,.svc,.lv>div,.chart,.formwrap>*,.ct>*,.kv>div,.docs a,.slider>*,.pc,.cite,.arch a,.bhead>*,.tbl,.fcta h2,.fcta .btns,.mkt>div:first-child>*,.cl-list>div,.map,.quiz,.prose>*,.art-b>*,.ft>div,.empty,.rbar).in:not(.done){transition:opacity .8s cubic-bezier(.2,.8,.2,1) calc(var(--d,0)*80ms),transform .8s cubic-bezier(.2,.8,.2,1) calc(var(--d,0)*80ms),border-color .2s,box-shadow .3s,background .2s}
 .js:not(.mo-off) .lead-b>.ph:not(.in){transform:scale(.94);opacity:0}
 
 /* rings fill */

@@ -724,6 +724,23 @@ const TX: Record<string, [string, string]> = {
   "A va B darajali brendlar asosçilari bilan töğridan-töğri savol-javob.": ["Вопросы и ответы напрямую с основателями брендов уровня A и B.", "Direct Q&A with founders of grade A and B brands."],
   "Birinçi FSA sertifikatlarini topşiriş marosimi": ["Церемония вручения первых сертификатов FSA", "Ceremony for the first FSA certificates"],
   "Audit va baholaşdan ötgan brendlarga sertifikatlar topşiriladi.": ["Сертификаты вручат брендам, прошедшим аудит и оценку.", "Certificates go to brands that passed the audit and assessment."],
+  "Reytingni qanday öqiş": ["Как читать рейтинг", "How to read the rating"],
+  "Ball — 100 dan": ["Балл — из 100", "Score — out of 100"],
+  "FSA ekspertlari hujjatlar va joyida audit asosida 10 mezon böyiça bergan baho. Qança yuqori — şunça işonçli.": ["Оценка экспертов FSA по 10 критериям на основе документов и аудита на месте. Чем выше, тем надёжнее.", "FSA experts' score on 10 criteria, based on documents and an on-site audit. Higher means more reliable."],
+  "Daraja — ball oralığı": ["Уровень — диапазон балла", "Grade — the score band"],
+  "A: 85+ namunaviy · B: 70+ mos · C: 50+ şartli mos. 50 dan past — sertifikat yöq.": ["A: 85+ образцовый · B: 70+ соответствует · C: 50+ условно. Ниже 50 — без сертификата.", "A: 85+ exemplary · B: 70+ compliant · C: 50+ conditional. Below 50: no certificate."],
+  "Qoplaniş — pul qaytiş muddati": ["Окупаемость — срок возврата денег", "Payback — when your money comes back"],
+  "Kiritgan investitsiyangiz işlayotgan nuqtalar hisobotiga köra taxminan neça oyda qaytadi.": ["Примерно за сколько месяцев вернутся вложения, по отчётам действующих точек.", "Roughly how many months until your investment comes back, based on real outlet reports."],
+  "Tez tanlov": ["Быстрый выбор", "Quick pick"],
+  "Nimani qidiryapsiz?": ["Что вы ищете?", "What are you looking for?"],
+  "Eng işonçlilar": ["Самые надёжные", "Most reliable"],
+  "Faqat A daraja, 85+ ball": ["Только уровень A, 85+ баллов", "Grade A only, 85+ points"],
+  "Kam sarmoya bilan": ["С небольшим вложением", "Low investment"],
+  "$20 minggaça investitsiya": ["Вложения до $20 тыс.", "Up to $20k investment"],
+  "Tez qoplanadigan": ["Быстрая окупаемость", "Fast payback"],
+  "Qoplaniş muddati böyiça": ["По сроку окупаемости", "Sorted by payback"],
+  "Köp nuqtali tarmoqlar": ["Крупные сети", "Large networks"],
+  "Özbekiston franşizalari mustaqil baholangan: ball qança yuqori bölsa, franşiza şunça işonçli. Özingizga mosini tanlang va 3 tagaçasini yonma-yon soliştiring.": ["Франшизы Узбекистана оценены независимо: чем выше балл, тем надёжнее франшиза. Выберите подходящую и сравните до 3 рядом.", "Uzbekistan's franchises, independently rated: the higher the score, the more reliable the franchise. Pick what fits you and compare up to 3 side by side."],
 };
 
 const IX = { ru: 0, en: 1 } as const;

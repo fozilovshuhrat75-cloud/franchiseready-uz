@@ -1,5 +1,5 @@
 import Link from "next/link";
-import type { ReactNode } from "react";
+import { Fragment, type ReactNode } from "react";
 import { type Franchise, levelOf, usd, type NewsItem, dl } from "@/lib/data";
 import { type Lang, t, fmtDate } from "@/lib/i18n";
 import { CompareButton } from "./Compare";
@@ -25,12 +25,24 @@ export const Deco = () => (
   </svg>
 );
 
+/* Title split into masked words for the page-head entrance (CSS in app/fix13.css). */
+export const Words = ({ text }: { text: string }) => (
+  <>
+    {text.split(" ").map((w, i, arr) => (
+      <Fragment key={i}>
+        <span className="wd" aria-hidden="true"><span style={{ ["--i" as string]: i }}>{w}</span></span>
+        {i < arr.length - 1 ? " " : null}
+      </Fragment>
+    ))}
+  </>
+);
+
 export const PageHead = ({ lang, title, lead, trail, children, cls }: { lang: Lang; title: string; lead?: string; trail?: [string, string?][]; children?: ReactNode; cls?: string }) => (
   <section className={`ph-h${cls ? " " + cls : ""}`}>
     <Deco />
     <div className="w">
       <Crumb lang={lang} trail={trail || [[title]]} />
-      <h1>{title}</h1>
+      <h1 aria-label={title}><Words text={title} /></h1>
       {lead && <p className="lead">{lead}</p>}
       {children}
     </div>

@@ -6,6 +6,7 @@ import "../fix2.css";
 import "../fix3.css";
 import "../fix6.css";
 import "../fix8.css";
+import "../fix13.css";
 import { ApplyProvider } from "@/components/Apply";
 import { CompareBar, CompareProvider } from "@/components/Compare";
 import { Footer } from "@/components/Footer";

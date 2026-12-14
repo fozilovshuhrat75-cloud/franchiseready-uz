@@ -6,7 +6,7 @@ import { usePathname } from "next/navigation";
 const REVEAL = [
   ".sh", ".card", ".stat", ".kpi", ".steps>div", ".aud>div", ".lead-b>*", ".post", ".acc details",
   ".bar", ".tl>div", ".svc", ".lv>div", ".chart", ".formwrap>*", ".ct>*", ".kv>div", ".docs a",
-  ".slider>*", ".pc", ".cite", ".arch a", ".bhead>*", ".tbl", ".ph-h .crumb", ".ph-h h1", ".ph-h .lead",
+  ".slider>*", ".pc", ".cite", ".arch a", ".bhead>*", ".tbl",
   ".fcta h2", ".fcta .btns", ".mkt>div:first-child>*", ".cl-list>div", ".map", ".quiz", ".prose>*", ".art-b>*",
   ".ft>div", ".team .card", ".empty", ".rbar",
 ].join(",");
