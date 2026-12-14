@@ -39,7 +39,7 @@ html.cx-on .dd-p,html[data-theme=dark] .dd-p{background:#1b1b1a;border-color:#2e
 .paths-g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
 .path{position:relative;display:flex;flex-direction:column;border-radius:28px;padding:clamp(24px,3vw,40px);overflow:hidden;isolation:isolate}
 .path.inv{background:#141413;color:#f3f3f1;--pm:#a9a9a4;--pl:rgba(255,255,255,.08);--ph:rgba(255,255,255,.06)}
-.path.frz{background:var(--or);color:#171717;--pm:rgba(23,23,23,.72);--pl:rgba(23,23,23,.14);--ph:rgba(255,255,255,.18)}
+.path.frz{background:var(--or);color:#171717;--pm:rgba(23,23,23,.86);--pl:rgba(23,23,23,.14);--ph:rgba(255,255,255,.18)}
 .path::after{content:"";position:absolute;right:-120px;top:-120px;width:340px;height:340px;border-radius:50%;background:radial-gradient(closest-side,rgba(255,255,255,.16),transparent);z-index:-1}
 .path.inv::after{background:radial-gradient(closest-side,rgba(255,82,0,.28),transparent)}
 .path-top{display:flex;align-items:center;gap:12px;margin-bottom:22px}
