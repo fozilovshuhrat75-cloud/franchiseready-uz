@@ -812,6 +812,7 @@ const TX: Record<string, [string, string]> = {
   "Saytdagi raqamlar namuna: yakuniy qiymatlar tadqiqot PDFʼidan kiritiladi.": ["Цифры на сайте — образец: итоговые значения вносятся из PDF исследования.", "Figures on the site are a sample: final values are entered from the research PDF."],
   "Töliq hisobotni yuklab oling": ["Скачайте полный отчёт", "Download the full report"],
   "Barça grafiklar, sohalar kesimi va metodika bir faylda.": ["Все графики, разрез по отраслям и методика в одном файле.", "All charts, the sector breakdown and methodology in one file."],
+  "Hamkorlar va reytingdagi brendlar": ["Партнёры и бренды рейтинга", "Partners and rated brands"],
 };
 
 const IX = { ru: 0, en: 1 } as const;

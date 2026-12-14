@@ -170,15 +170,34 @@ export function Bento({ lang }: { lang: Lang }) {
 }
 
 /* Endless logo row, like the "trusted by" strip on product sites */
-export function Marquee({ items, label }: { items: string[]; label: string }) {
+/* Illustrative logo marks for the brands in the sample rating (not real company logos) */
+const MARK: Record<string, React.ReactNode> = {
+  cup: <><path d="M5 10h14v4a6 6 0 0 1-6 6h-2a6 6 0 0 1-6-6z" /><path d="M19 11h1.5a2.5 2.5 0 0 1 0 5H18" /><path d="M9 3c-1 1.5 1 2.5 0 4M13 3c-1 1.5 1 2.5 0 4" /></>,
+  flower: <><circle cx="12" cy="7" r="3" /><circle cx="17" cy="12" r="3" /><circle cx="12" cy="17" r="3" /><circle cx="7" cy="12" r="3" /><circle cx="12" cy="12" r="1.4" /></>,
+  flask: <><path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 1.7 3h10.6a2 2 0 0 0 1.7-3l-5-9V3" /><path d="M7.5 15h9" /></>,
+  bolt: <><path d="M13 2 4 14h7l-1 8 9-12h-7z" /></>,
+  house: <><path d="M4 11 12 4l8 7" /><path d="M6 10v10h12V10" /><path d="M10 20v-5h4v5" /></>,
+  bubble: <><path d="M4 5h16v11H9l-5 4z" /><path d="M8 9h8M8 12h5" /></>,
+  drop: <><path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z" /><path d="M9.5 14.5a2.5 2.5 0 0 0 2.5 2.5" /></>,
+  wrap: <><circle cx="12" cy="12" r="8" /><path d="M12 4a8 8 0 0 0 0 16M8 8c3 1 5 4 5 8" /></>,
+  wheat: <><path d="M12 21V8" /><path d="M12 8c-2-1-3-3-3-5 2 1 3 3 3 5zM12 8c2-1 3-3 3-5-2 1-3 3-3 5zM12 13c-2-1-3.5-3-3.5-5 2 1 3.5 3 3.5 5zM12 13c2-1 3.5-3 3.5-5-2 1-3.5 3-3.5 5zM12 18c-2-1-3.5-3-3.5-5 2 1 3.5 3 3.5 5zM12 18c2-1 3.5-3 3.5-5-2 1-3.5 3-3.5 5z" /></>,
+  robot: <><rect x="5" y="8" width="14" height="11" rx="3" /><path d="M12 4v4M9 13h.01M15 13h.01M9.5 16.5h5" /><circle cx="12" cy="3.5" r="1" /></>,
+};
+export type MqItem = { n: string; k?: string; st?: string };
+export function Marquee({ items, label }: { items: MqItem[]; label: string }) {
   const row = [...items, ...items];
   return (
     <section className="mq-s" aria-label={label}>
       <div className="w"><p className="mq-l">{label}</p></div>
       <div className="mq" aria-hidden="true">
-        <div className="mq-t">{row.map((n, i) => <span key={i}>{n}</span>)}</div>
+        <div className="mq-t">{row.map((it, i) => (
+          <span key={i} className={`mq-lg ${it.st || ""}`}>
+            {it.k && <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">{MARK[it.k]}</svg>}
+            <em>{it.n}</em>
+          </span>
+        ))}</div>
       </div>
-      <ul className="sr">{items.map((n) => <li key={n}>{n}</li>)}</ul>
+      <ul className="sr">{items.map((it) => <li key={it.n}>{it.n}</li>)}</ul>
     </section>
   );
 }

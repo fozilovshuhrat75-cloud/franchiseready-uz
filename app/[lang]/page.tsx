@@ -234,7 +234,12 @@ export default async function Home({ params }: { params: Promise<{ lang: Lang }>
         </div>
       </section>
 
-      <Marquee label={tx(lang, "Hamkorlar va ekotizim")} items={["inFran", "IFA", tx(lang, "Hamkor 1"), tx(lang, "Hamkor 2"), tx(lang, "Hamkor 3"), tx(lang, "Hamkor 4"), tx(lang, "Hamkor 5")]} />
+      <Marquee label={tx(lang, "Hamkorlar va reytingdagi brendlar")} items={[
+        { n: "inFran", st: "s-wm" }, { n: "Çoyxona Plus", k: "cup", st: "s-b" }, { n: "Gul Beauty", k: "flower", st: "s-l" },
+        { n: "Bilim Lab", k: "flask", st: "s-m" }, { n: "IFA", st: "s-wm s-up" }, { n: "FitZone", k: "bolt", st: "s-i s-up" },
+        { n: "Somsa House", k: "house", st: "s-b" }, { n: "Kids English", k: "bubble", st: "s-r" }, { n: "Toza Servis", k: "drop", st: "s-l" },
+        { n: "Lavaş Express", k: "wrap", st: "s-i" }, { n: "Non Market", k: "wheat", st: "s-m s-up" }, { n: "Smart Robotics", k: "robot", st: "s-mono" },
+      ]} />
 
       <section className="band soft">
         <div className="w">

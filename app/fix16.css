@@ -92,3 +92,17 @@ html[data-theme=dark] .hx-sheet{background:linear-gradient(180deg,rgba(26,26,25,
   text-shadow:none;animation:fsaHxSweep 5.5s 1.2s cubic-bezier(.45,0,.25,1) infinite}
 @keyframes fsaHxSweep{0%{background-position:100% 0}55%,100%{background-position:0% 0}}
 @media (prefers-reduced-motion:reduce){.hx h1 em{animation:none;background-position:100% 0}}
+/* partner / brand logo marquee */
+.mq-t{align-items:center}
+.mq-t .mq-lg{display:inline-flex;align-items:center;gap:12px;font-size:clamp(20px,2vw,27px);letter-spacing:-.02em;color:var(--mut);opacity:.62;filter:grayscale(1);transition:opacity .25s,color .25s}
+.mq-t .mq-lg:hover{opacity:1;color:var(--ink)}
+.mq-lg svg{width:1.35em;height:1.35em;flex:none}
+.mq-lg em{font-style:normal;font-weight:800;white-space:nowrap}
+.mq-lg.s-b em{font-weight:800;letter-spacing:-.035em}
+.mq-lg.s-l em{font-weight:300;letter-spacing:.01em}
+.mq-lg.s-m em{font-weight:600}
+.mq-lg.s-i em{font-style:italic;font-weight:800}
+.mq-lg.s-r em{font-weight:700;letter-spacing:.02em}
+.mq-lg.s-up em{text-transform:uppercase;letter-spacing:.08em;font-size:.82em}
+.mq-lg.s-mono em{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-weight:700;font-size:.85em;letter-spacing:-.02em}
+.mq-lg.s-wm em{font-weight:800;font-size:1.12em;letter-spacing:-.04em}
