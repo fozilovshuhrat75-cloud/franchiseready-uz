@@ -99,11 +99,8 @@ export function Motion() {
     const mo = new MutationObserver(() => { cancelAnimationFrame(raf); raf = requestAnimationFrame(scan); });
     mo.observe(document.body, { childList: true, subtree: true });
 
-    /* scroll progress + header state */
-    const bar = document.getElementById("sprog");
+    /* header state */
     const onScroll = () => {
-      const h = document.documentElement.scrollHeight - innerHeight;
-      if (bar) bar.style.transform = `scaleX(${h > 0 ? scrollY / h : 0})`;
       root.classList.toggle("scrolled", scrollY > 12);
     };
     onScroll();
@@ -140,5 +137,5 @@ export function Motion() {
     };
   }, [path]);
 
-  return <div id="sprog" aria-hidden="true" />;
+  return null;
 }
