@@ -126,7 +126,7 @@ export function Header({ lang }: { lang: Lang }) {
           </nav>
           <ThemeToggle lang={lang} />
           <div className="lang" role="group" aria-label={tx(lang, "Til")}>
-            {LANGS.map((l) => (
+            {(["en", "uz", "ru"] as const).filter((l) => LANGS.includes(l)).map((l) => (
               <Link key={l} href={`/${l}${rest}`} hrefLang={l} aria-current={l === lang ? "true" : undefined}>{l.toUpperCase()}</Link>
             ))}
           </div>

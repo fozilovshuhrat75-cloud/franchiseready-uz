@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { ApplyButton } from "@/components/Apply";
 import { BgVideo } from "@/components/Cinema";
 import { CopyBox, Share } from "@/components/Client";
+import { UzMap } from "@/components/UzMap";
 import type { Lang } from "@/lib/i18n";
 import { media } from "@/lib/media";
 import { tx } from "@/lib/tx";
@@ -188,6 +189,10 @@ export function ResearchPage({ lang, R, stats }: { lang: Lang; R: R; stats: Sect
             </div>
           </div>
         </div>
+      </section>
+
+      <section className="um-s">
+        <div className="w"><UzMap lang={lang} /></div>
       </section>
 
       {/* 04 network + regions */}

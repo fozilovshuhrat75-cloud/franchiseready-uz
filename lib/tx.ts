@@ -813,6 +813,22 @@ const TX: Record<string, [string, string]> = {
   "Töliq hisobotni yuklab oling": ["Скачайте полный отчёт", "Download the full report"],
   "Barça grafiklar, sohalar kesimi va metodika bir faylda.": ["Все графики, разрез по отраслям и методика в одном файле.", "All charts, the sector breakdown and methodology in one file."],
   "Hamkorlar va reytingdagi brendlar": ["Партнёры и бренды рейтинга", "Partners and rated brands"],
+  "Franşiza xaritasi": ["Карта франшиз", "Franchise map"],
+  "Özbekiston böylab": ["По всему Узбекистану", "Across Uzbekistan"],
+  "franşiza nuqtasi": ["франчайзинговых точек", "franchise outlets"],
+  "Tarmoq Toşkentdan boşlanib, viloyatlarga tarqalmoqda. Şaharni tanlang: nuqtalar va brendlar soni.": ["Сеть начинается в Ташкенте и расходится по регионам. Выберите город: число точек и брендов.", "The network starts in Tashkent and spreads to the regions. Pick a city: outlets and brands."],
+  "Şaharlar": ["Города", "Cities"],
+  "Hududlar tahlili": ["Анализ регионов", "Regional analysis"],
+  "Özbekiston franşiza xaritasi": ["Карта франшиз Узбекистана", "Uzbekistan franchise map"],
+  "nuqta": ["точек", "outlets"],
+  "Namuna maʼlumot · FSA tadqiqoti": ["Данные-образец · исследование FSA", "Sample data · FSA research"],
+  "Qarşi": ["Карши", "Qarshi"],
+  "Navoiy": ["Навои", "Navoi"],
+  "Jizzax": ["Джизак", "Jizzakh"],
+  "Termiz": ["Термез", "Termez"],
+  "Urganç": ["Ургенч", "Urgench"],
+  "Nukus": ["Нукус", "Nukus"],
+  "Tepaga": ["Наверх", "Back to top"],
 };
 
 const IX = { ru: 0, en: 1 } as const;

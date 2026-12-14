@@ -4,6 +4,7 @@ import { NAV, type Lang, t } from "@/lib/i18n";
 import { Logo } from "./Logo";
 import { SocialIcon } from "./SocialIcon";
 import { tx } from "@/lib/tx";
+import { FootLogo, ToTop } from "./ToTop";
 
 export function Footer({ lang }: { lang: Lang }) {
   return (
@@ -11,7 +12,7 @@ export function Footer({ lang }: { lang: Lang }) {
       <div className="w">
         <div className="ft">
           <div>
-            <Link className="logo" href={`/${lang}`} aria-label="FSA.UZ"><Logo height={28} /></Link>
+            <FootLogo label={tx(lang, "Tepaga")}><Logo height={28} /></FootLogo>
             <p style={{ marginTop: 18, color: "#a9a9a4" }}>{t(lang, "ftAbout")}</p>
             <div className="soc">
               {dl(lang).CONTACT.social.map(([n, , h]) => (
@@ -43,6 +44,7 @@ export function Footer({ lang }: { lang: Lang }) {
         </div>
         <div className="fb">
           <span>© {new Date().getFullYear()} {tx(lang, "FSA — Franşiza Standartlari Assotsiatsiyasi")}</span>
+          <ToTop label={tx(lang, "Tepaga")} />
           <Link href={`/${lang}/privacy`}>{t(lang, "privacy")}</Link>
         </div>
       </div>

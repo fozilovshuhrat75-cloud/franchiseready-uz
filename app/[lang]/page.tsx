@@ -9,6 +9,7 @@ import { Logo } from "@/components/Logo";
 import { BgVideo, Finale, Manifest, type Chapter } from "@/components/Cinema";
 import { Process } from "@/components/Process";
 import { MarketPulse } from "@/components/Market";
+import { UzMap } from "@/components/UzMap";
 import "../fix14.css";
 import "../fix15.css";
 import { media } from "@/lib/media";
@@ -174,6 +175,10 @@ export default async function Home({ params }: { params: Promise<{ lang: Lang }>
       <section className="band cx mpv">
         <BgVideo src={media("market-city.mp4")} poster={media("market-city.jpg")} className="mpv-vid" />
         <div className="w"><MarketPulse lang={lang} /></div>
+      </section>
+
+      <section className="um-s cx">
+        <div className="w"><UzMap lang={lang} compact /></div>
       </section>
 
       <section className="band">
