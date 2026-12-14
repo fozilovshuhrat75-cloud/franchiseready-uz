@@ -23,10 +23,10 @@ export function HeroSearch({ lang }: { lang: Lang }) {
   return (
     <form className="hs" role="search" onSubmit={go}>
       <label className="sr" htmlFor="hq">Brend nomi</label>
-      <input id="hq" type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder="Brend nomi, masalan: Choyxona Plus" autoComplete="off" />
+      <input id="hq" type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder="Brend nomi, masalan: Çoyxona Plus" autoComplete="off" />
       <label className="sr" htmlFor="hsec">Soha</label>
       <select id="hsec" value={s} onChange={(e) => setS(e.target.value)}>
-        <option value="">Barcha sohalar</option>
+        <option value="">Barça sohalar</option>
         {SECTORS.map((x) => <option key={x}>{x}</option>)}
       </select>
       <button className="btn b1" type="submit">{t(lang, "search")}</button>
@@ -79,18 +79,18 @@ export function Catalog({ lang }: { lang: Lang }) {
           <label htmlFor="fq">Qidiruv</label>
           <input id="fq" type="search" placeholder="Brend nomi yoki sertifikat raqami" value={f.q} onChange={(e) => upd("q", e.target.value)} />
         </div>
-        <Sel id="fs" label="Soha" k="s" opts={[["", "Barchasi"], ...SECTORS.map((x) => [x, x] as [string, string])]} />
-        <Sel id="fi" label="Investitsiya" k="inv" opts={[["", "Istalgan"], ["20", "$20 minggacha"], ["50", "$50 minggacha"], ["100", "$100 minggacha"]]} />
-        <Sel id="fg" label="Daraja" k="g" opts={[["", "Barchasi"], ["A", "Faqat A"], ["B", "B va yuqori"], ["C", "Sertifikatlangan (C+)"]]} />
-        <Sel id="fo" label="Saralash" k="sort" opts={[["sc", "Ball bo'yicha"], ["inv", "Investitsiya (arzonidan)"], ["pay", "Qoplanish (tezidan)"], ["gr", "O'sish bo'yicha"]]} />
+        <Sel id="fs" label="Soha" k="s" opts={[["", "Barçasi"], ...SECTORS.map((x) => [x, x] as [string, string])]} />
+        <Sel id="fi" label="Investitsiya" k="inv" opts={[["", "Istalgan"], ["20", "$20 minggaça"], ["50", "$50 minggaça"], ["100", "$100 minggaça"]]} />
+        <Sel id="fg" label="Daraja" k="g" opts={[["", "Barçasi"], ["A", "Faqat A"], ["B", "B va yuqori"], ["C", "Sertifikatlangan (C+)"]]} />
+        <Sel id="fo" label="Saralaş" k="sort" opts={[["sc", "Ball böyiça"], ["inv", "Investitsiya (arzonidan)"], ["pay", "Qoplaniş (tezidan)"], ["gr", "Ösiş böyiça"]]} />
       </div>
       <div className="rbar">
-        <span aria-live="polite">{list.length} ta franshiza topildi</span>
-        <button className="btn b2" type="button" style={{ minHeight: 44 }} onClick={() => { setF(EMPTY); history.replaceState(null, "", location.pathname); }}>Filtrlarni tozalash</button>
+        <span aria-live="polite">{list.length} ta franşiza topildi</span>
+        <button className="btn b2" type="button" style={{ minHeight: 44 }} onClick={() => { setF(EMPTY); history.replaceState(null, "", location.pathname); }}>Filtrlarni tozalaş</button>
       </div>
       <div className="grid g3">
         {list.length ? list.map((x) => <BrandCardClient key={x.id} f={x} lang={lang} />) : (
-          <div className="empty" style={{ gridColumn: "1/-1" }}>Bu filtrlarga mos franshiza topilmadi. Filtrlarni o&apos;zgartiring.</div>
+          <div className="empty" style={{ gridColumn: "1/-1" }}>Bu filtrlarga mos franşiza topilmadi. Filtrlarni özgartiring.</div>
         )}
       </div>
     </>
@@ -187,7 +187,7 @@ export function Quiz({ lang }: { lang: Lang }) {
         </div>
         <div className="btns">
           <button className="btn b2" type="button" disabled={!i} onClick={() => setI(i - 1)}>← Orqaga</button>
-          <button className="btn b1" type="button" disabled={a[i] == null} onClick={() => setI(i + 1)}>{i === QUIZ.length - 1 ? "Natijani olish" : "Keyingi →"}</button>
+          <button className="btn b1" type="button" disabled={a[i] == null} onClick={() => setI(i + 1)}>{i === QUIZ.length - 1 ? "Natijani oliş" : "Keyingi →"}</button>
         </div>
       </div>
     );
@@ -196,9 +196,9 @@ export function Quiz({ lang }: { lang: Lang }) {
     return (
       <div className="fbox">
         <div className="kick">Natija tayyor</div>
-        <h2>Natijani olish uchun raqamingizni qoldiring</h2>
-        <p className="mut">Ekspertimiz natija bo&apos;yicha bepul izoh berishi mumkin.</p>
-        <LeadForm lang={lang} source="Franshiza testi" variant="quiz" submitLabel="Natijani ko'rish" onDone={() => setDone(true)} />
+        <h2>Natijani oliş uçun raqamingizni qoldiring</h2>
+        <p className="mut">Ekspertimiz natija böyiça bepul izoh berişi mumkin.</p>
+        <LeadForm lang={lang} source="Franşiza testi" variant="quiz" submitLabel="Natijani köriş" onDone={() => setDone(true)} />
       </div>
     );
   const s = a.reduce((m, j, k) => m + QUIZ[k][1][j][1], 0);
@@ -211,16 +211,16 @@ export function Quiz({ lang }: { lang: Lang }) {
         <div className="res-score">{s}<span style={{ fontSize: ".3em", color: "var(--mut)" }}>/100</span></div>
         <div className="prog" style={{ margin: "18px 0" }}><i style={{ width: `${s}%` }} /></div>
         <h2 style={{ fontSize: 28 }}>{L.g === "—" ? "" : L.g + " — "}{L.n}</h2>
-        <p className="mut">{s >= 70 ? "Franshiza asosiy mezonlarga mos. Shartnomani imzolashdan oldin baribir mustaqil tekshiruv o'tkazing." : "Muhim xavflar bor. Sotib olishdan oldin franchayzerdan qo'shimcha hujjatlar so'rang yoki FSA tekshiruviga murojaat qiling."}</p>
+        <p className="mut">{s >= 70 ? "Franşiza asosiy mezonlarga mos. Şartnomani imzolaşdan oldin baribir mustaqil tekşiruv ötkazing." : "Muhim xavflar bor. Sotib olişdan oldin françayzerdan qöşimça hujjatlar sörang yoki FSA tekşiruviga murojaat qiling."}</p>
         <div className="btns">
-          <ApplyButton source="Test natijasi" title="Investorlar uchun franshiza tekshiruvi">Ekspert tekshiruvi</ApplyButton>
+          <ApplyButton source="Test natijasi" title="Investorlar uçun franşiza tekşiruvi">Ekspert tekşiruvi</ApplyButton>
           <button className="btn b2" type="button" onClick={reset}>Qaytadan</button>
         </div>
       </div>
       <div className="card">
-        <h3>E&apos;tibor berish kerak</h3>
-        {weak.length ? <ul style={{ paddingLeft: 18, color: "var(--mut)", margin: 0 }}>{weak.map((w) => <li key={w} style={{ marginBottom: 8 }}>{w}</li>)}</ul> : <p style={{ margin: 0 }}>Barcha javoblar yaxshi.</p>}
-        <p style={{ marginTop: 16 }}><Link className="lnk" href={`/${lang}/rating`}>Reytingdagi franshizalarni ko&apos;rish →</Link></p>
+        <h3>Eʼtibor beriş kerak</h3>
+        {weak.length ? <ul style={{ paddingLeft: 18, color: "var(--mut)", margin: 0 }}>{weak.map((w) => <li key={w} style={{ marginBottom: 8 }}>{w}</li>)}</ul> : <p style={{ margin: 0 }}>Barça javoblar yaxşi.</p>}
+        <p style={{ marginTop: 16 }}><Link className="lnk" href={`/${lang}/rating`}>Reytingdagi franşizalarni köriş →</Link></p>
       </div>
     </div>
   );

@@ -5,7 +5,7 @@ import { ResearchView } from "./view";
 
 export async function generateMetadata({ params }: { params: Promise<{ lang: Lang }> }): Promise<Metadata> {
   const { lang } = await params;
-  return { title: `O'zbekiston franshiza bozori ${RESEARCH.year} — FSA tadqiqoti`, description: RESEARCH.summary, alternates: { canonical: `/${lang}/research/${RESEARCH.year}` } };
+  return { title: `Özbekiston franşiza bozori ${RESEARCH.year} — FSA tadqiqoti`, description: RESEARCH.summary, alternates: { canonical: `/${lang}/research/${RESEARCH.year}` } };
 }
 
 export default async function Research({ params }: { params: Promise<{ lang: Lang }> }) {

@@ -28,7 +28,7 @@ export function CompareProvider({ children }: { children: ReactNode }) {
     setIds((cur) => {
       let next: string[];
       if (cur.includes(id)) next = cur.filter((x) => x !== id);
-      else if (cur.length >= MAX) { setMsg(`${MAX} tagacha franshiza solishtiriladi`); return cur; }
+      else if (cur.length >= MAX) { setMsg(`${MAX} tagaça franşiza soliştiriladi`); return cur; }
       else next = [...cur, id];
       try { localStorage.setItem(KEY, JSON.stringify(next)); } catch {}
       return next;
@@ -58,7 +58,7 @@ export function CompareBar({ lang, label }: { lang: string; label: string }) {
   return (
     <div className="cbar" role="region" aria-label={label}>
       <span className="nm">{msg || names}</span>
-      <button type="button" className="cl" onClick={clear}>Tozalash</button>
+      <button type="button" className="cl" onClick={clear}>Tozalaş</button>
       <Link className="btn b1" href={`/${lang}/compare`}>{label} ({ids.length})</Link>
     </div>
   );
@@ -73,9 +73,9 @@ export function CompareTable({ lang }: { lang: string }) {
   if (list.length < 2)
     return (
       <div className="empty">
-        Solishtirish uchun reytingdan kamida 2 ta franshiza tanlang (3 tagacha).
+        Soliştiriş uçun reytingdan kamida 2 ta franşiza tanlang (3 tagaça).
         <div className="btns" style={{ justifyContent: "center", marginTop: 20 }}>
-          <Link className="btn b3" href={`/${lang}/rating`}>Reytingga o&apos;tish</Link>
+          <Link className="btn b3" href={`/${lang}/rating`}>Reytingga ötiş</Link>
         </div>
       </div>
     );
@@ -107,7 +107,7 @@ export function CompareTable({ lang }: { lang: string }) {
                 <div style={{ marginTop: 10 }}>
                   <span className={`ring g${f.gk}`} style={{ ["--p" as string]: f.sc }}><b>{f.sc}</b></span>
                 </div>
-                <button type="button" className="cmp" aria-pressed="true" onClick={() => toggle(f.id)} style={{ marginTop: 10 }}><i />Olib tashlash</button>
+                <button type="button" className="cmp" aria-pressed="true" onClick={() => toggle(f.id)} style={{ marginTop: 10 }}><i />Olib taşlaş</button>
               </th>
             ))}
           </tr>
@@ -117,11 +117,11 @@ export function CompareTable({ lang }: { lang: string }) {
           <Text label="Daraja" get={(f) => <span className={`gr g${f.gk}`}>{f.g === "—" ? "Mos emas" : `${f.g} · ${levelOf(f).n}`}</span>} />
           <Text label="Soha" get={(f) => f.s} />
           <Row label="Investitsiya" vals={list.map((f) => f.inv[0])} fmt={(_, f) => usd(f.inv)} low />
-          <Row label="Paushal" vals={list.map((f) => f.fee)} fmt={(v) => `$${v} ming`} low />
+          <Row label="Pauşal" vals={list.map((f) => f.fee)} fmt={(v) => `$${v} ming`} low />
           <Text label="Royalti" get={(f) => f.roy} />
-          <Row label="Qoplanish" vals={list.map((f) => f.pay)} fmt={(v) => `${v} oy`} low />
+          <Row label="Qoplaniş" vals={list.map((f) => f.pay)} fmt={(v) => `${v} oy`} low />
           <Row label="Nuqtalar" vals={list.map((f) => f.loc)} fmt={(v) => v} />
-          <Row label="Yillik o'sish" vals={list.map((f) => f.gr)} fmt={(v) => `+${v}%`} />
+          <Row label="Yillik ösiş" vals={list.map((f) => f.gr)} fmt={(v) => `+${v}%`} />
           <Row label="Yopilgan nuqtalar" vals={list.map((f) => f.cl)} fmt={(v) => v} low />
           {CRIT.map((c, i) => (
             <Row key={i} label={c.t} vals={list.map((f) => f.cs[i])} fmt={(v) => `${v} / ${c.w}`} />

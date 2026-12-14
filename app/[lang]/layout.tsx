@@ -33,8 +33,8 @@ export async function generateMetadata({ params }: { params: Promise<{ lang: str
   const { lang } = await params;
   return {
     metadataBase: new URL(SITE),
-    title: { default: "FSA — Franshiza Standartlari Assotsiatsiyasi | Toshkent", template: "%s — FSA" },
-    description: "FSA — franshizalarning mustaqil reytingi va standarti. 10 ta ochiq mezon, 100 ballik baholash, sertifikatlash va O'zbekiston franshiza bozori tadqiqoti.",
+    title: { default: "FSA — Franşiza Standartlari Assotsiatsiyasi | Toşkent", template: "%s — FSA" },
+    description: "FSA — franşizalarning mustaqil reytingi va standarti. 10 ta oçiq mezon, 100 ballik baholaş, sertifikatlaş va Özbekiston franşiza bozori tadqiqoti.",
     alternates: { canonical: `/${lang}`, languages: { uz: "/uz", ru: "/ru", en: "/en", "x-default": "/uz" } },
     openGraph: { type: "website", siteName: "FSA.UZ", locale: lang },
     icons: { icon: "/icon.svg" },
@@ -57,7 +57,7 @@ export default async function LangLayout({ children, params }: { children: React
           data={{
             "@context": "https://schema.org",
             "@type": "Organization",
-            name: "FSA — Franshiza Standartlari Assotsiatsiyasi",
+            name: "FSA — Franşiza Standartlari Assotsiatsiyasi",
             alternateName: "Franchise Standards Association of Uzbekistan",
             url: SITE,
             email: CONTACT.email,
@@ -68,7 +68,7 @@ export default async function LangLayout({ children, params }: { children: React
         />
       </head>
       <body>
-        <a className="skip" href="#main">{lang === "ru" ? "К содержимому" : lang === "en" ? "Skip to content" : "Asosiy qismga o'tish"}</a>
+        <a className="skip" href="#main">{lang === "ru" ? "К содержимому" : lang === "en" ? "Skip to content" : "Asosiy qismga ötiş"}</a>
         <ApplyProvider lang={lang}>
           <CompareProvider>
             <Motion />

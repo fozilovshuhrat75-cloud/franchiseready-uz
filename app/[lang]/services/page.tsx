@@ -6,7 +6,7 @@ import { type Lang, t } from "@/lib/i18n";
 
 export async function generateMetadata({ params }: { params: Promise<{ lang: Lang }> }): Promise<Metadata> {
   const { lang } = await params;
-  return { title: t(lang, "services"), description: "Franshiza sertifikatlash, audit, konsultatsiya, investorlar uchun tekshiruv va ta'lim.", alternates: { canonical: `/${lang}/services` } };
+  return { title: t(lang, "services"), description: "Franşiza sertifikatlaş, audit, konsultatsiya, investorlar uçun tekşiruv va taʼlim.", alternates: { canonical: `/${lang}/services` } };
 }
 
 export default async function Services({ params }: { params: Promise<{ lang: Lang }> }) {
@@ -14,7 +14,7 @@ export default async function Services({ params }: { params: Promise<{ lang: Lan
   return (
     <>
       <TrnNotice lang={lang} />
-      <PageHead lang={lang} title={t(lang, "services")} lead="Sertifikatlash, audit, konsultatsiya, investorlar uchun tekshiruv va ta'lim — hammasi FSA standarti asosida." />
+      <PageHead lang={lang} title={t(lang, "services")} lead="Sertifikatlaş, audit, konsultatsiya, investorlar uçun tekşiruv va taʼlim — hammasi FSA standarti asosida." />
       <section className="band"><div className="w">
         {SERVICES.map((s) => (
           <div className="svc" id={s.id} key={s.id}>

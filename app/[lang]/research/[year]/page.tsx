@@ -10,7 +10,7 @@ export function generateStaticParams() {
 }
 export async function generateMetadata({ params }: { params: Promise<{ lang: Lang; year: string }> }): Promise<Metadata> {
   const { lang, year } = await params;
-  return { title: `O'zbekiston franshiza bozori ${year} — FSA tadqiqoti`, description: RESEARCH.summary, alternates: { canonical: `/${lang}/research/${year}` } };
+  return { title: `Özbekiston franşiza bozori ${year} — FSA tadqiqoti`, description: RESEARCH.summary, alternates: { canonical: `/${lang}/research/${year}` } };
 }
 export default async function ResearchYear({ params }: { params: Promise<{ lang: Lang; year: string }> }) {
   const { lang, year } = await params;

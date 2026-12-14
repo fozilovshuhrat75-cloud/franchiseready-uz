@@ -6,8 +6,8 @@ export default function NotFound() {
     <section className="band"><div className="w">
       <div className="big404" aria-hidden="true">4<Tri size={160} />4</div>
       <h1>Sahifa topilmadi</h1>
-      <p className="lead">Havola eskirgan yoki sahifa ko&apos;chirilgan bo&apos;lishi mumkin.</p>
-      <div className="btns"><Link className="btn b3" href="/uz">Bosh sahifaga</Link><Link className="btn b2" href="/uz/rating">Franshiza reytingi</Link></div>
+      <p className="lead">Havola eskirgan yoki sahifa köçirilgan bölişi mumkin.</p>
+      <div className="btns"><Link className="btn b3" href="/uz">Boş sahifaga</Link><Link className="btn b2" href="/uz/rating">Franşiza reytingi</Link></div>
     </div></section>
   );
 }

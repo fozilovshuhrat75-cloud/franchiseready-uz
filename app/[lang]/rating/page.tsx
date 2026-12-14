@@ -8,7 +8,7 @@ export async function generateMetadata({ params }: { params: Promise<{ lang: Lan
   const { lang } = await params;
   return {
     title: t(lang, "rating"),
-    description: "O'zbekiston franshizalarining mustaqil reytingi: 10 mezon, 100 ballik baholash, investitsiya, qoplanish muddati va sertifikat.",
+    description: "Özbekiston franşizalarining mustaqil reytingi: 10 mezon, 100 ballik baholaş, investitsiya, qoplaniş muddati va sertifikat.",
     alternates: { canonical: `/${lang}/rating` },
   };
 }
@@ -18,11 +18,11 @@ export default async function RatingPage({ params }: { params: Promise<{ lang: L
   return (
     <>
       <TrnNotice lang={lang} />
-      <PageHead lang={lang} title={t(lang, "rating")} lead="Har bir franshiza 10 mezon bo'yicha 100 ballik tizimda baholangan. Filtrlang, saralang va 3 tagacha franshizani yonma-yon solishtiring." />
+      <PageHead lang={lang} title={t(lang, "rating")} lead="Har bir franşiza 10 mezon böyiça 100 ballik tizimda baholangan. Filtrlang, saralang va 3 tagaça franşizani yonma-yon soliştiring." />
       <section className="band">
         <div className="w">
           <Suspense><Catalog lang={lang} /></Suspense>
-          <Note>{t(lang, "sample")}: brendlar va ballar shartli, haqiqiy reyting emas.</Note>
+          <Note>{t(lang, "sample")}: brendlar va ballar şartli, haqiqiy reyting emas.</Note>
         </div>
       </section>
     </>
