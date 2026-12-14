@@ -10,6 +10,7 @@ import { BgVideo, Finale, Manifest, type Chapter } from "@/components/Cinema";
 import { Process } from "@/components/Process";
 import { MarketPulse } from "@/components/Market";
 import "../fix14.css";
+import "../fix15.css";
 import { media } from "@/lib/media";
 import "../fix4.css";
 import { Icon, JsonLd, Note, PostCard, Ring, TrnNotice } from "@/components/ui";
@@ -170,7 +171,8 @@ export default async function Home({ params }: { params: Promise<{ lang: Lang }>
       </section>
 
 
-      <section className="band soft">
+      <section className="band cx mpv">
+        <BgVideo src={media("market-city.mp4")} poster={media("market-city.jpg")} className="mpv-vid" />
         <div className="w"><MarketPulse lang={lang} /></div>
       </section>
 
