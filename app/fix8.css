@@ -3,7 +3,7 @@ nav.main{align-items:center}
 nav.main .dd{position:relative}
 nav.main .dd>button{display:flex;align-items:center;gap:6px;border:0;background:none;cursor:pointer;font:600 15px/1 var(--font,Manrope),system-ui,sans-serif;color:var(--mut);padding:10px 9px;border-radius:10px;white-space:nowrap}
 nav.main .dd>button:hover,nav.main .dd.on>button{color:var(--ink);background:var(--soft)}
-nav.main .dd>button.act{color:var(--ink);box-shadow:inset 0 -2px 0 var(--or);border-radius:0}
+nav.main .dd>button.act{color:var(--ink);position:relative}nav.main .dd>button.act::after{content:"";position:absolute;left:9px;right:9px;bottom:4px;height:2px;background:var(--or)}
 nav.main .dd>button svg{width:12px;height:12px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;transition:transform .25s cubic-bezier(.2,.8,.2,1)}
 nav.main .dd.on>button svg{transform:rotate(180deg)}
 .dd-p{position:absolute;top:calc(100% + 10px);left:50%;width:340px;padding:8px;border-radius:20px;background:var(--card);border:1px solid var(--line);box-shadow:0 30px 70px -24px rgba(0,0,0,.35),0 2px 6px rgba(0,0,0,.04);transform:translateX(-50%);display:grid;gap:2px;z-index:60;animation:ddIn .22s cubic-bezier(.2,.8,.2,1) both}
@@ -61,3 +61,17 @@ html.cx-on .dd-p,html[data-theme=dark] .dd-p{background:#1b1b1a;border-color:#2e
 
 /* Chapters: shorter scroll per step, same motion */
 .ch{height:calc(var(--n) * 68vh + 100vh)}
+/* One grid for header and content: logo lines up with page titles */
+.w{max-width:1320px}
+header .w.hd{max-width:1320px}
+/* Active item: one short orange line under the text only, never two at once */
+nav.main a[aria-current]{box-shadow:none;border-radius:10px}
+nav.main a[aria-current]::after{transform:scaleX(1)}
+nav.main .dd{flex:none}
+/* Tight laptops: keep every menu word on one line */
+@media (min-width:1181px) and (max-width:1340px){
+  nav.main{gap:0}
+  nav.main a,nav.main .dd>button{padding-inline:7px;font-size:14px}
+  nav.main a::after{left:7px;right:7px}
+  .hd .lang a{padding-inline:8px}
+}

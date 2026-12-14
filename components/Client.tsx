@@ -1,11 +1,11 @@
 "use client";
 
 import Link from "next/link";
-import { useRouter, useSearchParams } from "next/navigation";
-import { useEffect, useMemo, useRef, useState, type FormEvent } from "react";
+import { useRouter } from "next/navigation";
+import { useEffect, useRef, useState, type FormEvent } from "react";
 import { dl } from "@/lib/data";
 import { type Lang, t } from "@/lib/i18n";
-import { BrandCardClient, PostCardClient } from "./cards";
+import { PostCardClient } from "./cards";
 import { LeadForm } from "./LeadForm";
 import { ApplyButton } from "./Apply";
 import { tx } from "@/lib/tx";
@@ -32,69 +32,6 @@ export function HeroSearch({ lang }: { lang: Lang }) {
       </select>
       <button className="btn b1" type="submit">{t(lang, "search")}</button>
     </form>
-  );
-}
-
-type F = { q: string; s: string; inv: string; g: string; sort: string };
-const EMPTY: F = { q: "", s: "", inv: "", g: "", sort: "sc" };
-
-export function Catalog({ lang }: { lang: Lang }) {
-  const sp = useSearchParams();
-  const [f, setF] = useState<F>(EMPTY);
-  useEffect(() => {
-    setF({ q: sp.get("q") || "", s: sp.get("s") || "", inv: sp.get("inv") || "", g: sp.get("g") || "", sort: sp.get("sort") || "sc" });
-  }, [sp]);
-  const upd = (k: keyof F, v: string) => {
-    const n = { ...f, [k]: v };
-    setF(n);
-    const p = new URLSearchParams();
-    (Object.keys(n) as (keyof F)[]).forEach((key) => { if (n[key] && !(key === "sort" && n[key] === "sc")) p.set(key, n[key]); });
-    history.replaceState(null, "", `${location.pathname}${p.size ? "?" + p : ""}`);
-  };
-  const list = useMemo(() => {
-    const q = f.q.toLowerCase();
-    const l = dl(lang).FRANCHISES.filter(
-      (x) =>
-        (!q || x.n.toLowerCase().includes(q) || x.no.toLowerCase().includes(q)) &&
-        (!f.s || x.s === f.s) &&
-        (!f.inv || x.inv[0] <= +f.inv) &&
-        (!f.g || (f.g === "A" ? x.g === "A" : f.g === "B" ? "AB".includes(x.g) : x.g !== "—")),
-    );
-    const k: Record<string, (a: (typeof l)[0], b: (typeof l)[0]) => number> = {
-      sc: (a, b) => b.sc - a.sc, inv: (a, b) => a.inv[0] - b.inv[0], pay: (a, b) => a.pay - b.pay, gr: (a, b) => b.gr - a.gr,
-    };
-    return l.slice().sort(k[f.sort] || k.sc);
-  }, [f]);
-  const Sel = ({ id, label, k, opts }: { id: string; label: string; k: keyof F; opts: [string, string][] }) => (
-    <div className="fl">
-      <label htmlFor={id}>{label}</label>
-      <select id={id} value={f[k]} onChange={(e) => upd(k, e.target.value)}>
-        {opts.map(([v, l]) => <option key={v} value={v}>{l}</option>)}
-      </select>
-    </div>
-  );
-  return (
-    <>
-      <div className="ftools">
-        <div className="fl">
-          <label htmlFor="fq">{tx(lang, "Qidiruv")}</label>
-          <input id="fq" type="search" placeholder={tx(lang, "Brend nomi yoki sertifikat raqami")} value={f.q} onChange={(e) => upd("q", e.target.value)} />
-        </div>
-        <Sel id="fs" label={tx(lang, "Soha")} k="s" opts={[["", tx(lang, "Barçasi")], ...dl(lang).SECTORS.map((x) => [x, x] as [string, string])]} />
-        <Sel id="fi" label={tx(lang, "Investitsiya")} k="inv" opts={[["", tx(lang, "Istalgan")], ["20", tx(lang, "$20 minggaça")], ["50", tx(lang, "$50 minggaça")], ["100", tx(lang, "$100 minggaça")]]} />
-        <Sel id="fg" label={tx(lang, "Daraja")} k="g" opts={[["", tx(lang, "Barçasi")], ["A", tx(lang, "Faqat A")], ["B", "B va yuqori"], ["C", tx(lang, "Sertifikatlangan (C+)")]]} />
-        <Sel id="fo" label={tx(lang, "Saralaş")} k="sort" opts={[["sc", tx(lang, "Ball böyiça")], ["inv", tx(lang, "Investitsiya (arzonidan)")], ["pay", tx(lang, "Qoplaniş (tezidan)")], ["gr", tx(lang, "Ösiş böyiça")]]} />
-      </div>
-      <div className="rbar">
-        <span aria-live="polite">{list.length} {tx(lang, "ta franşiza topildi")}</span>
-        <button className="btn b2" type="button" style={{ minHeight: 44 }} onClick={() => { setF(EMPTY); history.replaceState(null, "", location.pathname); }}>{tx(lang, "Filtrlarni tozalaş")}</button>
-      </div>
-      <div className="grid g3">
-        {list.length ? list.map((x) => <BrandCardClient key={x.id} f={x} lang={lang} />) : (
-          <div className="empty" style={{ gridColumn: "1/-1" }}>{tx(lang, "Bu filtrlarga mos franşiza topilmadi. Filtrlarni özgartiring.")}</div>
-        )}
-      </div>
-    </>
   );
 }
 

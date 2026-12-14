@@ -69,11 +69,10 @@ const MENU: Entry[] = [
   { href: "/about", t: "Biz haqimizda", d: "" },
 ];
 
-function Drop({ g, lang, cur, open, setOpen }: { g: Group; lang: Lang; cur: (h: string) => boolean; open: boolean; setOpen: (k: string | null) => void }) {
+function Drop({ g, lang, cur, open, setOpen, active }: { g: Group; lang: Lang; cur: (h: string) => boolean; open: boolean; setOpen: (k: string | null) => void; active: boolean }) {
   const t0 = useRef<ReturnType<typeof setTimeout> | null>(null);
   const enter = () => { if (t0.current) clearTimeout(t0.current); setOpen(g.k); };
   const leave = () => { t0.current = setTimeout(() => setOpen(null), 140); };
-  const active = g.items.some((i) => cur(i.href));
   return (
     <div className={`dd${open ? " on" : ""}`} onMouseEnter={enter} onMouseLeave={leave}>
       <button type="button" className={active ? "act" : undefined} aria-expanded={open} aria-controls={`dd-${g.k}`} onClick={() => setOpen(open ? null : g.k)}>
@@ -112,6 +111,9 @@ export function Header({ lang }: { lang: Lang }) {
     return () => removeEventListener("keydown", k);
   }, [open]);
   const cur = (href: string) => rest === href || rest.startsWith(href + "/") || (href === "/rating" && rest === "/compare");
+  // Only one item may look active: a direct link wins, otherwise the first group that holds the page.
+  const topHit = MENU.some((e) => !isGroup(e) && cur(e.href));
+  const actGroup = topHit ? null : (MENU.find((e) => isGroup(e) && e.items.some((i) => cur(i.href))) as Group | undefined)?.k ?? null;
   return (
     <>
       <header>
@@ -119,7 +121,7 @@ export function Header({ lang }: { lang: Lang }) {
           <Link className="logo" href={`/${lang}`} aria-label="FSA.UZ"><Logo /></Link>
           <nav className="main" aria-label={t(lang, "menu")}>
             {MENU.map((e) => isGroup(e)
-              ? <Drop key={e.k} g={e} lang={lang} cur={cur} open={dd === e.k} setOpen={setDd} />
+              ? <Drop key={e.k} g={e} lang={lang} cur={cur} open={dd === e.k} setOpen={setDd} active={actGroup === e.k} />
               : <Link key={e.href} href={`/${lang}${e.href}`} aria-current={cur(e.href) ? "page" : undefined}>{tx(lang, e.t)}</Link>)}
           </nav>
           <ThemeToggle lang={lang} />

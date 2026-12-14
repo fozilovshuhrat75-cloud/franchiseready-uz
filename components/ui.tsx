@@ -25,8 +25,8 @@ export const Deco = () => (
   </svg>
 );
 
-export const PageHead = ({ lang, title, lead, trail, children }: { lang: Lang; title: string; lead?: string; trail?: [string, string?][]; children?: ReactNode }) => (
-  <section className="ph-h">
+export const PageHead = ({ lang, title, lead, trail, children, cls }: { lang: Lang; title: string; lead?: string; trail?: [string, string?][]; children?: ReactNode; cls?: string }) => (
+  <section className={`ph-h${cls ? " " + cls : ""}`}>
     <Deco />
     <div className="w">
       <Crumb lang={lang} trail={trail || [[title]]} />
@@ -67,9 +67,10 @@ export const Grade = ({ f, lang }: { f: Franchise; lang: Lang }) => (
   <span className={`gr g${f.gk}`}>{f.g === "—" ? tx(lang, "Mos emas") : `${f.g} · ${levelOf(f, lang).n}`}</span>
 );
 
-export const BrandCard = ({ f, lang }: { f: Franchise; lang: Lang }) => (
+export const BrandCard = ({ f, lang, rank }: { f: Franchise; lang: Lang; rank?: number }) => (
   <article className="card fc">
     <Link className="cover" href={`/${lang}/rating/${f.id}`} aria-label={f.n} />
+    {rank ? <span className={`rk-n${rank <= 3 ? " top" : ""}`} aria-label={`#${rank}`}>#{rank}</span> : null}
     <div className="top">
       <span className="blogo">{f.ini}</span>
       <div>
