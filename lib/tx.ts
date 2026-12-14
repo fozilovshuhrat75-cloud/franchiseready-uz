@@ -579,11 +579,32 @@ const TX: Record<string, [string, string]> = {
   "FSA bahosi": ["Оценка FSA", "FSA score"],
   "Orqaga": ["Назад", "Back"],
   "Savolingiz bormi? Darhol javob beramiz": ["Есть вопрос? Ответим сразу", "Got a question? We reply right away"],
+  "Brend profili": ["Профиль бренда", "Brand profile"],
+  "Soha örtaçasi bilan soliştiriş": ["Сравнение со средним по отрасли", "Compared with the sector average"],
+  "Investor kalkulyatori": ["Калькулятор инвестора", "Investor calculator"],
+  "Bu franşiza sizga qança vaqtda qoplanadi?": ["За сколько окупится эта франшиза?", "How soon would this franchise pay back?"],
+  "Investitsiyangiz qança vaqtda qaytadi?": ["Когда вернутся ваши инвестиции?", "When will your investment come back?"],
+  "Oylik tuşum": ["Выручка в месяц", "Monthly revenue"],
+  "Sof marja (royaltigaça)": ["Чистая маржа (до роялти)", "Net margin (before royalty)"],
+  "Boşlanğiç qiymatlar françayzer vaʼdasidan olingan. Öz raqamlaringizni kiriting.": ["Начальные значения взяты из обещаний франчайзера. Подставьте свои цифры.", "Starting values come from the franchisor's claims. Enter your own numbers."],
+  "Oylik sof foyda": ["Чистая прибыль в месяц", "Net profit per month"],
+  "3 yildan keyin": ["Через 3 года", "After 3 years"],
+  "36 oylik pul oqimi": ["Денежный поток за 36 месяцев", "36-month cash flow"],
+  "Yaxşi: 2 yil içida qoplanadi.": ["Хорошо: окупается в течение 2 лет.", "Good: pays back within 2 years."],
+  "Örtaça: qoplaniş 2–3 yil. Raqamlarni filiallar bilan tekşiring.": ["Средне: окупаемость 2–3 года. Сверьте цифры с филиалами.", "Average: 2–3 year payback. Check the numbers with existing branches."],
+  "Xavfli: 3 yilda qoplanmaydi. Narx, marja yoki royaltini qayta körib çiqing.": ["Рискованно: не окупается за 3 года. Пересмотрите цену, маржу или роялти.", "Risky: no payback within 3 years. Revisit the price, margin or royalty."],
+  "Sizning hisobingiz françayzer vaʼdasidan uzoqroq:": ["По вашему расчёту дольше обещания франчайзера на", "Your estimate is longer than the franchisor's claim by"],
+  "Sizning hisobingiz françayzer vaʼdasidan qisqaroq:": ["По вашему расчёту быстрее обещания франчайзера на", "Your estimate is shorter than the franchisor's claim by"],
+  "vaʼda": ["обещание", "claim"],
+  "Raqamlarni ekspert bilan tekşiriş": ["Проверить цифры с экспертом", "Check the numbers with an expert"],
+  "10 mezon böyiça profil": ["профиль по 10 критериям", "profile on 10 criteria"],
+  "Soha örtaçasi": ["Среднее по отрасли", "Sector average"],
+  "mezonda brend soha örtaçasidan yuqori.": ["критериев, где бренд выше среднего по отрасли.", "criteria where the brand beats the sector average."],
 };
 
 const IX = { ru: 0, en: 1 } as const;
 
-const UNIT = { mo: ["oy", "мес.", "mo"], pts: ["ball", "баллов", "pts"], outlets: ["ta nuqta", "точек", "outlets"] } as const;
+const UNIT = { k: [" ming", " тыс.", "k"], mo: ["oy", "мес.", "mo"], pts: ["ball", "баллов", "pts"], outlets: ["ta nuqta", "точек", "outlets"] } as const;
 /** Short units after a number: 18 oy / 18 мес. / 18 mo */
 export const unit = (lang: Lang, u: keyof typeof UNIT) => UNIT[u][lang === "uz" ? 0 : lang === "ru" ? 1 : 2];
 

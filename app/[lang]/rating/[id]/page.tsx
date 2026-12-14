@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ApplyButton } from "@/components/Apply";
 import { CompareButton } from "@/components/Compare";
+import { Radar, Roi } from "@/components/Deep";
 import { BrandCard, Crumb, Grade, JsonLd, Note, Ring, TrnNotice } from "@/components/ui";
 import { getFranchise, usd, usdOne, dl } from "@/lib/data";
 import { LANGS, SITE, type Lang, t } from "@/lib/i18n";
@@ -34,6 +35,12 @@ export default async function BrandPage({ params }: { params: Promise<{ lang: La
   const rat = f.cs.map((v, i) => [i, v / dl(lang).CRIT[i].w] as const);
   const pros = rat.slice().sort((a, b) => b[1] - a[1]).slice(0, 3).filter((x) => x[1] >= 0.8);
   const cons = rat.slice().sort((a, b) => a[1] - b[1]).slice(0, 3).filter((x) => x[1] < 0.75);
+  const C = dl(lang).CRIT;
+  const peers = dl(lang).FRANCHISES.filter((x) => x.s === f.s && x !== f);
+  const pool = peers.length ? peers : dl(lang).FRANCHISES.filter((x) => x !== f);
+  const avg = C.map((c, i) => pool.reduce((a, x) => a + x.cs[i] / c.w, 0) / pool.length);
+  const roy = f.roy.trim();
+  const preset = { name: f.n, inv: Math.round((f.inv[0] + f.inv[1]) / 2), payClaim: f.pay, ...(roy.endsWith("%") ? { royPct: parseFloat(roy) / 100 } : { royFixed: (parseFloat(roy.replace(/[^0-9.]/g, "")) || 0) / 1000 }) };
   const sim = [...dl(lang).FRANCHISES.filter((x) => x !== f && x.s === f.s), ...dl(lang).FRANCHISES.filter((x) => x !== f && x.s !== f.s)].slice(0, 3);
   return (
     <>
@@ -84,6 +91,18 @@ export default async function BrandPage({ params }: { params: Promise<{ lang: La
             <div><span>{tx(lang, "Yopilgan (yil)")}</span><b>{f.cl}</b></div>
           </div>
           <Note>{tx(lang, "Raqamlar françayzer hujjatlari va FSA auditi asosida ·")} {t(lang, "sample")}</Note>
+        </div>
+      </section>
+      <section className="band">
+        <div className="w">
+          <div className="sh"><div><div className="kick">{tx(lang, "Brend profili")}</div><h2>{tx(lang, "Soha örtaçasi bilan soliştiriş")}</h2></div></div>
+          <Radar lang={lang} name={f.n} sector={f.s} labels={C.map((c) => c.t)} brand={f.cs.map((v, i) => v / C[i].w)} avg={avg} />
+        </div>
+      </section>
+      <section className="band soft">
+        <div className="w">
+          <div className="sh"><div><div className="kick">{tx(lang, "Investor kalkulyatori")}</div><h2>{tx(lang, "Bu franşiza sizga qança vaqtda qoplanadi?")}</h2></div></div>
+          <Roi lang={lang} preset={preset} />
         </div>
       </section>
       <section className="band">
