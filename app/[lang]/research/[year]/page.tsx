@@ -1,19 +1,20 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { RESEARCH } from "@/lib/data";
+import { dl } from "@/lib/data";
 import { LANGS, type Lang } from "@/lib/i18n";
+import { tx } from "@/lib/tx";
 import { ResearchView } from "../view";
 
 export const dynamicParams = false;
 export function generateStaticParams() {
-  return LANGS.map((lang) => ({ lang, year: String(RESEARCH.year) }));
+  return LANGS.map((lang) => ({ lang, year: String(dl(lang).RESEARCH.year) }));
 }
 export async function generateMetadata({ params }: { params: Promise<{ lang: Lang; year: string }> }): Promise<Metadata> {
   const { lang, year } = await params;
-  return { title: `Özbekiston franşiza bozori ${year} — FSA tadqiqoti`, description: RESEARCH.summary, alternates: { canonical: `/${lang}/research/${year}` } };
+  return { title: `${tx(lang, "Özbekiston franşiza bozori")} ${year} — ${tx(lang, "FSA tadqiqoti")}`, description: dl(lang).RESEARCH.summary, alternates: { canonical: `/${lang}/research/${year}` } };
 }
 export default async function ResearchYear({ params }: { params: Promise<{ lang: Lang; year: string }> }) {
   const { lang, year } = await params;
-  if (+year !== RESEARCH.year) notFound();
+  if (+year !== dl(lang).RESEARCH.year) notFound();
   return <ResearchView lang={lang} />;
 }

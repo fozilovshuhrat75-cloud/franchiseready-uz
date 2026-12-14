@@ -1,6 +1,9 @@
 // NAMUNA MA'LUMOT: barcha brendlar, ballar, raqamlar va yangiliklar shartli.
 // Haqiqiy ma'lumot CMS / admin paneldan keladi (TZ 4.3).
 
+import type { Lang } from "./i18n";
+import { loc } from "./tx";
+
 export type Criterion = { t: string; w: number; d: string; l: string[] };
 
 export const CRIT: Criterion[] = [
@@ -58,9 +61,11 @@ export const FRANCHISES: Franchise[] = RAW.map((f) => {
 }).sort((a, b) => b.sc - a.sc);
 
 export const SECTORS = [...new Set(FRANCHISES.map((f) => f.s))];
-export const usd = (a: [number, number]) => `$${a[0]}–${a[1]} ming`;
-export const levelOf = (f: Franchise) => LEVELS[f.g === "—" ? 3 : "ABC".indexOf(f.g)];
-export const getFranchise = (id: string) => FRANCHISES.find((f) => f.id === id);
+const THOUSAND: Record<Lang, string> = { uz: " ming", ru: " тыс.", en: "k" };
+export const usd = (a: [number, number], lang: Lang = "uz") => `$${a[0]}–${a[1]}${THOUSAND[lang]}`;
+export const usdOne = (v: number, lang: Lang = "uz") => `$${v}${THOUSAND[lang]}`;
+export const levelOf = (f: Franchise, lang: Lang = "uz") => dl(lang).LEVELS[f.g === "—" ? 3 : "ABC".indexOf(f.g)];
+export const getFranchise = (id: string, lang: Lang = "uz") => dl(lang).FRANCHISES.find((f) => f.id === id);
 
 export const SERVICES = [
   { id: "cert", icon: "cert", t: "Franşiza sertifikatlaş", d: "Brendni FSA standartining 10 mezoni böyiça baholaymiz va mos kelsa, sertifikat beramiz.", who: "Franşiza sotayotgan yoki sotmoqçi bölgan brendlar", res: "FSA sertifikati, ball va daraja, reytingga kiritiş", time: "3–4 hafta" },
@@ -123,3 +128,15 @@ export const CONTACT = {
     ["Facebook", "FB", "https://facebook.com/"],
   ] as [string, string, string][],
 };
+
+/* All sample data in one language (Uzbek text is translated through lib/tx). Cached per language. */
+const ALL = () => ({ CRIT, LEVELS, FRANCHISES, SECTORS, SERVICES, RESEARCH, NEWS, QUIZ, CONTACT });
+const CACHE: Partial<Record<Lang, ReturnType<typeof ALL>>> = {};
+export function dl(lang: Lang) {
+  if (!CACHE[lang]) {
+    const d = loc(lang, ALL());
+    d.FRANCHISES = d.FRANCHISES.map((f) => ({ ...f, ini: f.n.split(" ").map((w) => w[0]).join("").slice(0, 2) }));
+    CACHE[lang] = d;
+  }
+  return CACHE[lang]!;
+}

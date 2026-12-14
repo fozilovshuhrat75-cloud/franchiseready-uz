@@ -12,8 +12,9 @@ import { Header } from "@/components/Header";
 import { Motion } from "@/components/Motion";
 import { Assistant, Notice } from "@/components/Extras";
 import { JsonLd } from "@/components/ui";
-import { CONTACT } from "@/lib/data";
-import { LANGS, SITE, isLang, t } from "@/lib/i18n";
+import { dl } from "@/lib/data";
+import { LANGS, SITE, isLang, t, type Lang } from "@/lib/i18n";
+import { tx } from "@/lib/tx";
 
 export const dynamicParams = false;
 export function generateStaticParams() {
@@ -30,11 +31,12 @@ export const viewport: Viewport = {
 };
 
 export async function generateMetadata({ params }: { params: Promise<{ lang: string }> }): Promise<Metadata> {
-  const { lang } = await params;
+  const { lang: raw } = await params;
+  const lang: Lang = isLang(raw) ? raw : "uz";
   return {
     metadataBase: new URL(SITE),
-    title: { default: "FSA — Franşiza Standartlari Assotsiatsiyasi | Toşkent", template: "%s — FSA" },
-    description: "FSA — franşizalarning mustaqil reytingi va standarti. 10 ta oçiq mezon, 100 ballik baholaş, sertifikatlaş va Özbekiston franşiza bozori tadqiqoti.",
+    title: { default: tx(lang, "FSA — Franşiza Standartlari Assotsiatsiyasi | Toşkent"), template: "%s — FSA" },
+    description: tx(lang, "FSA — franşizalarning mustaqil reytingi va standarti. 10 ta oçiq mezon, 100 ballik baholaş, sertifikatlaş va Özbekiston franşiza bozori tadqiqoti."),
     alternates: { canonical: `/${lang}`, languages: { uz: "/uz", ru: "/ru", en: "/en", "x-default": "/uz" } },
     openGraph: { type: "website", siteName: "FSA.UZ", locale: lang },
     icons: { icon: "/icon.svg" },
@@ -57,18 +59,18 @@ export default async function LangLayout({ children, params }: { children: React
           data={{
             "@context": "https://schema.org",
             "@type": "Organization",
-            name: "FSA — Franşiza Standartlari Assotsiatsiyasi",
+            name: tx(lang, "FSA — Franşiza Standartlari Assotsiatsiyasi"),
             alternateName: "Franchise Standards Association of Uzbekistan",
             url: SITE,
-            email: CONTACT.email,
-            telephone: CONTACT.phone,
-            founder: { "@type": "Person", name: "Jurabek Kulnazarov" },
-            sameAs: CONTACT.social.map((s) => s[2]),
+            email: dl(lang).CONTACT.email,
+            telephone: dl(lang).CONTACT.phone,
+            founder: { "@type": "Person", name: tx(lang, "Jurabek Kulnazarov") },
+            sameAs: dl(lang).CONTACT.social.map((s) => s[2]),
           }}
         />
       </head>
       <body>
-        <a className="skip" href="#main">{lang === "ru" ? "К содержимому" : lang === "en" ? "Skip to content" : "Asosiy qismga ötiş"}</a>
+        <a className="skip" href="#main">{lang === "ru" ? "К содержимому" : lang === "en" ? "Skip to content" : tx(lang, "Asosiy qismga ötiş")}</a>
         <ApplyProvider lang={lang}>
           <CompareProvider>
             <Motion />

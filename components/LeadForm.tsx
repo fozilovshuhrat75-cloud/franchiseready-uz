@@ -3,8 +3,9 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useId, useState, type FormEvent } from "react";
-import { RESEARCH } from "@/lib/data";
+import { dl } from "@/lib/data";
 import { type Lang, t } from "@/lib/i18n";
+import { tx } from "@/lib/tx";
 
 export function maskPhone(v: string) {
   let d = v.replace(/\D/g, "");
@@ -90,7 +91,7 @@ export function LeadForm({ lang, source, variant = "lead", submitLabel, onDone }
 
   return (
     <form className="f" noValidate onSubmit={submit}>
-      {member && <F n="company" label="Kompaniya nomi" full />}
+      {member && <F n="company" label={tx(lang, "Kompaniya nomi")} full />}
       <F n="name" label={t(lang, "name")} />
       <div className={`fl${errs.phone ? " err" : ""}`}>
         <label htmlFor={id("phone")}>{t(lang, "phone")}<i> *</i></label>
@@ -106,19 +107,19 @@ export function LeadForm({ lang, source, variant = "lead", submitLabel, onDone }
       {member && <F n="email" label="Email" type="email" />}
       {member && (
         <div className={`fl${errs.sector ? " err" : ""}`}>
-          <label htmlFor={id("sector")}>Faoliyat sohasi<i> *</i></label>
+          <label htmlFor={id("sector")}>{tx(lang, "Faoliyat sohasi")}<i> *</i></label>
           <select id={id("sector")} name="sector" defaultValue="">
-            <option value="">Tanlang</option>
-            {RESEARCH.sectors.map(([s]) => <option key={s}>{s}</option>)}
+            <option value="">{tx(lang, "Tanlang")}</option>
+            {dl(lang).RESEARCH.sectors.map(([s]) => <option key={s}>{s}</option>)}
           </select>
           <div className="em" role="alert">{errs.sector}</div>
         </div>
       )}
       {member && (
         <div className="fl">
-          <label htmlFor={id("branches")}>Filiallar soni</label>
+          <label htmlFor={id("branches")}>{tx(lang, "Filiallar soni")}</label>
           <select id={id("branches")} name="branches">
-            {["1", "2–5", "6–20", "20+", "Hali yöq (investor)"].map((o) => <option key={o}>{o}</option>)}
+            {["1", "2–5", "6–20", "20+", tx(lang, "Hali yöq (investor)")].map((o) => <option key={o}>{o}</option>)}
           </select>
         </div>
       )}

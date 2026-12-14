@@ -2,10 +2,11 @@ import type { Metadata } from "next";
 import { LeadForm } from "@/components/LeadForm";
 import { Note, PageHead, TrnNotice } from "@/components/ui";
 import { type Lang, t } from "@/lib/i18n";
+import { loc, tx } from "@/lib/tx";
 
 export async function generateMetadata({ params }: { params: Promise<{ lang: Lang }> }): Promise<Metadata> {
   const { lang } = await params;
-  return { title: t(lang, "membership"), description: "FSA aʼzolik turlari: françayzer, investor va hamkor. Afzalliklar va qabul bosqiçlari.", alternates: { canonical: `/${lang}/membership` } };
+  return { title: t(lang, "membership"), description: tx(lang, "FSA aʼzolik turlari: françayzer, investor va hamkor. Afzalliklar va qabul bosqiçlari."), alternates: { canonical: `/${lang}/membership` } };
 }
 
 const TIERS: [string, string, string[], boolean][] = [
@@ -19,30 +20,30 @@ export default async function Membership({ params }: { params: Promise<{ lang: L
   return (
     <>
       <TrnNotice lang={lang} />
-      <PageHead lang={lang} title={t(lang, "membership")} lead="FSA aʼzolari standartni birga rivojlantiradi, tadqiqotlarga birinçi bölib ega böladi va hamjamiyatdan foydalanadi." />
+      <PageHead lang={lang} title={t(lang, "membership")} lead={tx(lang, "FSA aʼzolari standartni birga rivojlantiradi, tadqiqotlarga birinçi bölib ega böladi va hamjamiyatdan foydalanadi.")} />
       <section className="band"><div className="w">
         <div className="grid g3">
-          {TIERS.map(([h, p, l, pop]) => (
+          {loc(lang, TIERS).map(([h, p, l, pop]) => (
             <div key={h} className={`card tier${pop ? " pop" : ""}`}>
-              {pop && <span className="chip o rib">Ommabop</span>}
+              {pop && <span className="chip o rib">{tx(lang, "Ommabop")}</span>}
               <h3 style={{ fontSize: 26 }}>{h}</h3><p style={{ margin: 0 }}>{p}</p>
-              <div className="pr">Kelişiladi</div>
+              <div className="pr">{tx(lang, "Kelişiladi")}</div>
               <ul>{l.map((x) => <li key={x}>{x}</li>)}</ul>
               <a className={`btn ${pop ? "b1" : "b3"}`} href="#form">{t(lang, "apply")}</a>
             </div>
           ))}
         </div>
-        <Note>Narxlar oçiq körsatilişi buyurtmaçi bilan kelişiladi.</Note>
+        <Note>{tx(lang, "Narxlar oçiq körsatilişi buyurtmaçi bilan kelişiladi.")}</Note>
       </div></section>
-      <section className="band soft"><div className="w"><div className="sh"><h2>Qabul qiliş bosqiçlari</h2></div>
+      <section className="band soft"><div className="w"><div className="sh"><h2>{tx(lang, "Qabul qiliş bosqiçlari")}</h2></div>
         <div className="steps">
-          {[["Ariza", "Saytdagi formani töldirasiz."], ["Suhbat", "Menejer 1 iş kunida boğlanadi va hujjatlarni söraydi."], ["Körib çiqiş", "Kengaş arizani 5 iş kunida körib çiqadi."], ["Aʼzolik", "Şartnoma, aʼzolik guvohnomasi va reestrga kiritiş."]].map(([h, p], i) => (
+          {[[tx(lang, "Ariza"), tx(lang, "Saytdagi formani töldirasiz.")], [tx(lang, "Suhbat"), tx(lang, "Menejer 1 iş kunida boğlanadi va hujjatlarni söraydi.")], [tx(lang, "Körib çiqiş"), tx(lang, "Kengaş arizani 5 iş kunida körib çiqadi.")], [tx(lang, "Aʼzolik"), tx(lang, "Şartnoma, aʼzolik guvohnomasi va reestrga kiritiş.")]].map(([h, p], i) => (
             <div key={h}><span className="sn">{i + 1}</span><h3>{h}</h3><p>{p}</p></div>
           ))}
         </div></div></section>
       <section className="band" id="form"><div className="w formwrap">
-        <div><div className="kick">{t(lang, "apply")}</div><h2>Aʼzolik uçun ariza</h2><p className="lead">Ariza Telegram va emailga darhol yetadi.</p></div>
-        <div className="fbox"><LeadForm lang={lang} source="Aʼzolik" variant="membership" /></div>
+        <div><div className="kick">{t(lang, "apply")}</div><h2>{tx(lang, "Aʼzolik uçun ariza")}</h2><p className="lead">{tx(lang, "Ariza Telegram va emailga darhol yetadi.")}</p></div>
+        <div className="fbox"><LeadForm lang={lang} source={tx(lang, "Aʼzolik")} variant="membership" /></div>
       </div></section>
     </>
   );

@@ -3,6 +3,7 @@
 import { createContext, useContext, useEffect, useRef, useState, type ReactNode } from "react";
 import { type Lang, t } from "@/lib/i18n";
 import { LeadForm } from "./LeadForm";
+import { tx } from "@/lib/tx";
 
 type Open = { title?: string; source: string; gate?: string };
 const C = createContext<(o: Open) => void>(() => {});
@@ -27,16 +28,16 @@ export function ApplyProvider({ lang, children }: { lang: Lang; children: ReactN
       <dialog ref={ref} onClose={() => setO(null)} onClick={(e) => { if (e.target === ref.current) close(); }} aria-labelledby="dlg-t">
         {o && (
           <div className="dlg">
-            <button className="x" type="button" onClick={close} aria-label="Yopiş">×</button>
+            <button className="x" type="button" onClick={close} aria-label={tx(lang, "Yopiş")}>×</button>
             <div className="kick">{o.gate ? "PDF" : t(lang, "apply")}</div>
             <h2 id="dlg-t" style={{ fontSize: 26, paddingRight: 40 }}>{o.title || t(lang, "formT")}</h2>
-            {o.gate && <p className="mut">Yuklab oliş uçun ism va telefonni kiriting.</p>}
+            {o.gate && <p className="mut">{tx(lang, "Yuklab oliş uçun ism va telefonni kiriting.")}</p>}
             <LeadForm
               lang={lang}
               source={o.source}
               variant={o.gate ? "gate" : "lead"}
               submitLabel={o.gate ? t(lang, "dlPdf") : undefined}
-              onDone={o.gate ? () => { const g = o.gate!; close(); if (g.startsWith("/")) window.location.href = g; else setToast("PDF fayl tez orada joylanadi"); } : undefined}
+              onDone={o.gate ? () => { const g = o.gate!; close(); if (g.startsWith("/")) window.location.href = g; else setToast(tx(lang, "PDF fayl tez orada joylanadi")); } : undefined}
             />
           </div>
         )}

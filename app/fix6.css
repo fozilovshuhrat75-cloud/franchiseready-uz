@@ -32,7 +32,7 @@
 :root[data-theme=dark] .fab i{border:0}
 :root[data-theme=dark] .fab::after{border-color:#f4f4f1}
 /* one-time hint bubble */
-.fab::before{content:"Savolingiz bormi? Darhol javob beramiz";position:absolute;right:0;bottom:calc(100% + 12px);white-space:nowrap;padding:10px 14px;border-radius:14px 14px 4px 14px;background:#fff;color:#171717;font:600 13px/1.2 var(--font,Manrope),system-ui,sans-serif;box-shadow:0 14px 34px -12px rgba(0,0,0,.35);opacity:0;transform:translateY(6px);pointer-events:none;animation:fsaHint 7s 3.5s both}
+.fab::before{content:attr(data-hint);position:absolute;right:0;bottom:calc(100% + 12px);white-space:nowrap;padding:10px 14px;border-radius:14px 14px 4px 14px;background:#fff;color:#171717;font:600 13px/1.2 var(--font,Manrope),system-ui,sans-serif;box-shadow:0 14px 34px -12px rgba(0,0,0,.35);opacity:0;transform:translateY(6px);pointer-events:none;animation:fsaHint 7s 3.5s both}
 .fab.on::before{display:none}
 @keyframes fsaHint{0%{opacity:0;transform:translateY(6px)}8%,88%{opacity:1;transform:none}100%{opacity:0;transform:translateY(-4px)}}
 @keyframes fsaFabPing{0%{transform:scale(.9);opacity:.9}70%,100%{transform:scale(1.45);opacity:0}}
@@ -75,3 +75,5 @@
 .slider::-webkit-scrollbar{display:none}
 .slider>*{height:112px;border-radius:20px;letter-spacing:-.01em;background:linear-gradient(160deg,rgba(127,127,127,.06),transparent 60%),var(--card)}
 .slider>*:hover{border-color:var(--or);color:var(--ink);transform:translateY(-3px);box-shadow:0 18px 36px -22px rgba(255,82,0,.55)}
+/* Stat values stay on one line in every language */
+.kv b{white-space:nowrap;font-size:clamp(20px,1.9vw,28px)}

@@ -1,11 +1,12 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
-import { type Franchise, levelOf, usd, type NewsItem } from "@/lib/data";
+import { type Franchise, levelOf, usd, type NewsItem, dl } from "@/lib/data";
 import { type Lang, t, fmtDate } from "@/lib/i18n";
 import { CompareButton } from "./Compare";
+import { tx, unit } from "@/lib/tx";
 
 export const Crumb = ({ lang, trail }: { lang: Lang; trail: [string, string?][] }) => (
-  <nav className="crumb" aria-label="Breadcrumb">
+  <nav className="crumb" aria-label={tx(lang, "Breadcrumb")}>
     <Link href={`/${lang}`}>{t(lang, "home")}</Link>
     {trail.map(([label, href], i) => (
       <span key={i} style={{ display: "contents" }}>
@@ -36,12 +37,8 @@ export const PageHead = ({ lang, title, lead, trail, children }: { lang: Lang; t
   </section>
 );
 
-export const TrnNotice = ({ lang }: { lang: Lang }) =>
-  lang === "uz" ? null : (
-    <div className="trn">
-      <div className="w">{t(lang, "trn")}</div>
-    </div>
-  );
+// Pages are fully translated now; kept as a no-op so page imports stay valid.
+export const TrnNotice = (_: { lang: Lang }) => null;
 
 const IC: Record<string, ReactNode> = {
   cert: (<><path d="M12 15a6 6 0 1 0 0-12 6 6 0 0 0 0 12Z" /><path d="M8.5 13.5 7 22l5-3 5 3-1.5-8.5" /></>),
@@ -66,8 +63,8 @@ export const Ring = ({ f, xl }: { f: Franchise; xl?: boolean }) => (
   </span>
 );
 
-export const Grade = ({ f }: { f: Franchise }) => (
-  <span className={`gr g${f.gk}`}>{f.g === "—" ? "Mos emas" : `${f.g} · ${levelOf(f).n}`}</span>
+export const Grade = ({ f, lang }: { f: Franchise; lang: Lang }) => (
+  <span className={`gr g${f.gk}`}>{f.g === "—" ? tx(lang, "Mos emas") : `${f.g} · ${levelOf(f, lang).n}`}</span>
 );
 
 export const BrandCard = ({ f, lang }: { f: Franchise; lang: Lang }) => (
@@ -82,12 +79,12 @@ export const BrandCard = ({ f, lang }: { f: Franchise; lang: Lang }) => (
       <Ring f={f} />
     </div>
     <div className="fm">
-      <div><span>Investitsiya</span><b>{usd(f.inv)}</b></div>
-      <div><span>Qoplaniş</span><b>{f.pay} oy</b></div>
-      <div><span>Nuqtalar</span><b>{f.loc}</b></div>
+      <div><span>{tx(lang, "Investitsiya")}</span><b>{usd(f.inv, lang)}</b></div>
+      <div><span>{tx(lang, "Qoplaniş")}</span><b>{f.pay} {unit(lang, "mo")}</b></div>
+      <div><span>{tx(lang, "Nuqtalar")}</span><b>{f.loc}</b></div>
     </div>
     <div className="ft2">
-      <Grade f={f} />
+      <Grade f={f} lang={lang} />
       <CompareButton id={f.id} label={t(lang, "compare")} />
     </div>
   </article>

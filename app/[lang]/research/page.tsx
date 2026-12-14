@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
-import { RESEARCH } from "@/lib/data";
+import { dl } from "@/lib/data";
 import type { Lang } from "@/lib/i18n";
+import { tx } from "@/lib/tx";
 import { ResearchView } from "./view";
 
 export async function generateMetadata({ params }: { params: Promise<{ lang: Lang }> }): Promise<Metadata> {
   const { lang } = await params;
-  return { title: `Özbekiston franşiza bozori ${RESEARCH.year} — FSA tadqiqoti`, description: RESEARCH.summary, alternates: { canonical: `/${lang}/research/${RESEARCH.year}` } };
+  return { title: `${tx(lang, "Özbekiston franşiza bozori")} ${dl(lang).RESEARCH.year} — ${tx(lang, "FSA tadqiqoti")}`, description: dl(lang).RESEARCH.summary, alternates: { canonical: `/${lang}/research/${dl(lang).RESEARCH.year}` } };
 }
 
 export default async function Research({ params }: { params: Promise<{ lang: Lang }> }) {

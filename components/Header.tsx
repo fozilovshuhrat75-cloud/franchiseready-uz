@@ -6,6 +6,7 @@ import { useEffect, useState } from "react";
 import { LANGS, NAV, type Lang, t } from "@/lib/i18n";
 import { Logo } from "./Logo";
 import { useApply } from "./Apply";
+import { tx } from "@/lib/tx";
 
 type Mode = "light" | "dark";
 const ML = { light: "themeLight", dark: "themeDark" } as const;
@@ -69,7 +70,7 @@ export function Header({ lang }: { lang: Lang }) {
             ))}
           </nav>
           <ThemeToggle lang={lang} />
-          <div className="lang" role="group" aria-label="Til">
+          <div className="lang" role="group" aria-label={tx(lang, "Til")}>
             {LANGS.map((l) => (
               <Link key={l} href={`/${l}${rest}`} hrefLang={l} aria-current={l === lang ? "true" : undefined}>{l.toUpperCase()}</Link>
             ))}
@@ -86,7 +87,7 @@ export function Header({ lang }: { lang: Lang }) {
             <em aria-hidden="true">{String(i + 1).padStart(2, "0")}</em>{t(lang, n.k)}<span aria-hidden="true">→</span>
           </Link>
         ))}
-        <button className="btn b1 arrow" style={{ ["--i" as string]: 11 }} type="button" onClick={() => { setOpen(false); apply({ source: "Mobil menyu" }); }}>{t(lang, "apply")}</button>
+        <button className="btn b1 arrow" style={{ ["--i" as string]: 11 }} type="button" onClick={() => { setOpen(false); apply({ source: tx(lang, "Mobil menyu") }); }}>{t(lang, "apply")}</button>
       </div>
     </>
   );

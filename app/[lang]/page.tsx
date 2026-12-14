@@ -9,8 +9,9 @@ import { BgVideo, Chapters, Finale, Manifest, type Chapter } from "@/components/
 import { media } from "@/lib/media";
 import "../fix4.css";
 import { BrandCard, Icon, JsonLd, Note, PostCard, Ring, TrnNotice } from "@/components/ui";
-import { CONTACT, FRANCHISES, NEWS, RESEARCH, SECTORS, SERVICES, usd } from "@/lib/data";
+import { usd, dl } from "@/lib/data";
 import { type Lang, t } from "@/lib/i18n";
+import { loc, tx } from "@/lib/tx";
 
 const CHAPTERS: Chapter[] = [
   { t: "Hujjatlar", v: "doc", alt: "Franşiza hujjatlari tahlili", href: "/standards", p: "Franşiza paketi, şartnoma va P&L: har bir band yuridik va moliyaviy jihatdan tekşiriladi. Yaşirin tölov va bir tomonlama şartlar şu yerda çiqadi." },
@@ -48,7 +49,7 @@ const FAQ: [string, string][] = [
 
 export default async function Home({ params }: { params: Promise<{ lang: Lang }> }) {
   const { lang } = await params;
-  const certified = FRANCHISES.filter((f) => f.g !== "—").length;
+  const certified = dl(lang).FRANCHISES.filter((f) => f.g !== "—").length;
   return (
     <>
       <TrnNotice lang={lang} />
@@ -69,32 +70,32 @@ export default async function Home({ params }: { params: Promise<{ lang: Lang }>
         </div>
         <div className="w hx-in">
           <div className="hx-tags">
-            <span className="hx-tag"><i />Mustaqil franşiza reytingi</span>
-            <span className="hx-tag">10 mezon · 100 ball</span>
+            <span className="hx-tag"><i />{tx(lang, "Mustaqil franşiza reytingi")}</span>
+            <span className="hx-tag">{tx(lang, "10 mezon · 100 ball")}</span>
           </div>
           <h1 id="hx-h">{(() => { const w = t(lang, "heroT").split(" "); return <>{w.slice(0, -2).join(" ")} <em>{w.slice(-2).join(" ")}</em></>; })()}</h1>
           <p className="lead">{t(lang, "heroL")}</p>
           <HeroSearch lang={lang} />
           <div className="hx-cta">
-            <Link className="pill pw" href={`/${lang}/check`}>Franşizani tekşiriş<span aria-hidden="true">↗</span></Link>
-            <Link className="pill pg" href={`/${lang}/services`}>Brendimni baholatiş</Link>
+            <Link className="pill pw" href={`/${lang}/check`}>{tx(lang, "Franşizani tekşiriş")}<span aria-hidden="true">↗</span></Link>
+            <Link className="pill pg" href={`/${lang}/services`}>{tx(lang, "Brendimni baholatiş")}</Link>
           </div>
           <div className="qchips">
-            {SECTORS.slice(0, 4).map((x) => <Link key={x} href={`/${lang}/rating?s=${encodeURIComponent(x)}`}>{x}</Link>)}
-            <Link href={`/${lang}/rating?inv=20`}>$20 minggaça</Link>
+            {dl(lang).SECTORS.slice(0, 4).map((x) => <Link key={x} href={`/${lang}/rating?s=${encodeURIComponent(x)}`}>{x}</Link>)}
+            <Link href={`/${lang}/rating?inv=20`}>{tx(lang, "$20 minggaça")}</Link>
           </div>
         </div>
-        <div className="hx-float f1" aria-hidden="true"><b className="fi">★</b><span>Reytingda<strong>{FRANCHISES.length} brend</strong></span></div>
-        <div className="hx-float f2" aria-hidden="true"><b className="fi">✓</b><span>Sertifikat<strong>A · B · C</strong></span></div>
+        <div className="hx-float f1" aria-hidden="true"><b className="fi">★</b><span>{tx(lang, "Reytingda")}<strong>{dl(lang).FRANCHISES.length} {{ uz: "brend", ru: "брендов", en: "brands" }[lang]}</strong></span></div>
+        <div className="hx-float f2" aria-hidden="true"><b className="fi">✓</b><span>{tx(lang, "Sertifikat")}<strong>A · B · C</strong></span></div>
       </section>
 
-      <section className="w hx-sheet" aria-label="Franşiza reytingi: eng yuqori ball olgan brendlar">
+      <section className="w hx-sheet" aria-label={tx(lang, "Franşiza reytingi: eng yuqori ball olgan brendlar")}>
         <div className="hs-head">
-          <div className="hs-t"><Logo height={16} /><span>Reyting · {RESEARCH.year}</span></div>
-          <Link className="lnk" href={`/${lang}/rating`}>Töliq reyting →</Link>
+          <div className="hs-t"><Logo height={16} /><span>{tx(lang, "Reyting ·")} {dl(lang).RESEARCH.year}</span></div>
+          <Link className="lnk" href={`/${lang}/rating`}>{tx(lang, "Töliq reyting →")}</Link>
         </div>
         <div className="hs-row">
-          {FRANCHISES.slice(0, 5).map((f, i) => (
+          {dl(lang).FRANCHISES.slice(0, 5).map((f, i) => (
             <Link className="hs-it" key={f.id} href={`/${lang}/rating/${f.id}`}>
               <span className="rk">{String(i + 1).padStart(2, "0")}</span>
               <span className="blogo">{f.ini}</span>
@@ -107,37 +108,37 @@ export default async function Home({ params }: { params: Promise<{ lang: Lang }>
 
       <div className="tick" aria-hidden="true">
         <div className="tick-in">
-          {[...FRANCHISES, ...FRANCHISES].map((f, i) => (
+          {[...dl(lang).FRANCHISES, ...dl(lang).FRANCHISES].map((f, i) => (
             <span key={i}><b>{f.n}</b><em>{f.sc}</em><i className={`gr g${f.gk}`}>{f.g}</i></span>
           ))}
         </div>
       </div>
 
-      <section className="w" aria-label="FSA raqamlarda">
+      <section className="w" aria-label={tx(lang, "FSA raqamlarda")}>
         <div className="stats">
-          <div className="stat"><b>{FRANCHISES.length}</b><span>baholangan franşiza</span></div>
-          <div className="stat"><b>{certified}</b><span>sertifikatlangan brend</span></div>
-          <div className="stat"><b>10</b><span>oçiq baholaş mezoni</span></div>
-          <div className="stat"><b>100</b><span>ballik şkala</span></div>
+          <div className="stat"><b>{dl(lang).FRANCHISES.length}</b><span>{tx(lang, "baholangan franşiza")}</span></div>
+          <div className="stat"><b>{certified}</b><span>{tx(lang, "sertifikatlangan brend")}</span></div>
+          <div className="stat"><b>10</b><span>{tx(lang, "oçiq baholaş mezoni")}</span></div>
+          <div className="stat"><b>100</b><span>{tx(lang, "ballik şkala")}</span></div>
         </div>
-        <Note>{t(lang, "sample")}: brendlar va ballar şartli, haqiqiy reyting emas.</Note>
+        <Note>{t(lang, "sample")}{tx(lang, ": brendlar va ballar şartli, haqiqiy reyting emas.")}</Note>
       </section>
 
       <Manifest
-        text="Franşiza — bu tayyor biznes emas, tayyor tizim. Tizimni esa ölçaş mumkin."
+        text={tx(lang, "Franşiza — bu tayyor biznes emas, tayyor tizim. Tizimni esa ölçaş mumkin.")}
         accent={2}
-        by="Jurabek Kulnazarov, FSA asosçisi"
+        by={tx(lang, "Jurabek Kulnazarov, FSA asosçisi")}
         video={media("manifest-globe.mp4")}
         poster={media("manifest-globe.jpg")}
       />
-      <Chapters items={CHAPTERS.map((c) => ({ ...c, href: `/${lang}${c.href}` }))} cta="Batafsil" />
+      <Chapters lang={lang} items={loc(lang, CHAPTERS).map((c) => ({ ...c, href: `/${lang}${c.href}` }))} cta={tx(lang, "Batafsil")} />
 
       <section className="w hub" aria-labelledby="hub-h">
         <div className="hub-in">
           <div className="hub-hd">
-            <div className="kick">Bitta tizim</div>
-            <h2 id="hub-h">Franşizaning töliq bahosi — bitta joyda</h2>
-            <p>Hujjatlardan tortib joyidagi auditgaça: har bir bosqiç bitta standart böyiça ölçanadi va oçiq ballga aylanadi.</p>
+            <div className="kick">{tx(lang, "Bitta tizim")}</div>
+            <h2 id="hub-h">{tx(lang, "Franşizaning töliq bahosi — bitta joyda")}</h2>
+            <p>{tx(lang, "Hujjatlardan tortib joyidagi auditgaça: har bir bosqiç bitta standart böyiça ölçanadi va oçiq ballga aylanadi.")}</p>
           </div>
           <div className="hub-map">
             <svg className="hub-lines" viewBox="0 0 1000 360" preserveAspectRatio="none" aria-hidden="true">
@@ -145,11 +146,11 @@ export default async function Home({ params }: { params: Promise<{ lang: Lang }>
               {[60, 180, 300].map((y) => <path key={`r${y}`} d={`M625 ${y} C 575 ${y}, 595 180, 560 180`} />)}
             </svg>
             <ul className="hub-col">
-              {HUB_L.map(([h, p]) => <li key={h}><b>{h}</b><span>{p}</span></li>)}
+              {loc(lang, HUB_L).map(([h, p]) => <li key={h}><b>{h}</b><span>{p}</span></li>)}
             </ul>
-            <div className="hub-core"><span className="hub-logo"><Logo height={18} /></span><small>Standart FSA-1</small></div>
+            <div className="hub-core"><span className="hub-logo"><Logo height={18} /></span><small>{tx(lang, "Standart FSA-1")}</small></div>
             <ul className="hub-col">
-              {HUB_R.map(([h, p]) => <li key={h}><b>{h}</b><span>{p}</span></li>)}
+              {loc(lang, HUB_R).map(([h, p]) => <li key={h}><b>{h}</b><span>{p}</span></li>)}
             </ul>
           </div>
         </div>
@@ -157,13 +158,13 @@ export default async function Home({ params }: { params: Promise<{ lang: Lang }>
 
       <section className="band">
         <div className="w">
-          <div className="sh"><h2>Eng yuqori ball olgan franşizalar</h2><Link className="lnk" href={`/${lang}/rating`}>Töliq reyting →</Link></div>
-          <div className="grid g3">{FRANCHISES.slice(0, 6).map((f) => <BrandCard key={f.id} f={f} lang={lang} />)}</div>
+          <div className="sh"><h2>{tx(lang, "Eng yuqori ball olgan franşizalar")}</h2><Link className="lnk" href={`/${lang}/rating`}>{tx(lang, "Töliq reyting →")}</Link></div>
+          <div className="grid g3">{dl(lang).FRANCHISES.slice(0, 6).map((f) => <BrandCard key={f.id} f={f} lang={lang} />)}</div>
         </div>
       </section>
 
       <section className="band">
-        <div className="w"><Gauge /></div>
+        <div className="w"><Gauge lang={lang} /></div>
       </section>
 
       <section className="band dark hcheck">
@@ -173,15 +174,15 @@ export default async function Home({ params }: { params: Promise<{ lang: Lang }>
       <section className="band">
         <div className="w aud">
           <div className="a1">
-            <h3 style={{ fontSize: "clamp(24px,2.6vw,32px)" }}>Françayzerlar uçun</h3>
-            <p>Brendingiz franşizaga tayyorligini mustaqil tasdiqlang.</p>
-            <ul><li>Standartga moslik böyiça baholaş va sertifikat</li><li>Reytingda işonçli brend sifatida çiqiş</li><li>Franşiza paketi va şartnoma böyiça audit</li></ul>
-            <ApplyButton className="btn b3 arrow" source="Boş sahifa — françayzer" title="Brendimni baholatiş">Brendimni baholatiş</ApplyButton>
+            <h3 style={{ fontSize: "clamp(24px,2.6vw,32px)" }}>{tx(lang, "Françayzerlar uçun")}</h3>
+            <p>{tx(lang, "Brendingiz franşizaga tayyorligini mustaqil tasdiqlang.")}</p>
+            <ul><li>{tx(lang, "Standartga moslik böyiça baholaş va sertifikat")}</li><li>{tx(lang, "Reytingda işonçli brend sifatida çiqiş")}</li><li>{tx(lang, "Franşiza paketi va şartnoma böyiça audit")}</li></ul>
+            <ApplyButton className="btn b3 arrow" source={tx(lang, "Boş sahifa — françayzer")} title={tx(lang, "Brendimni baholatiş")}>{tx(lang, "Brendimni baholatiş")}</ApplyButton>
           </div>
           <div className="a2">
-            <h3 style={{ fontSize: "clamp(24px,2.6vw,32px)" }}>Investorlar uçun</h3>
-            <p style={{ color: "#bdbdb8" }}>Franşizani sotib olişdan oldin xavflarni köring.</p>
-            <ul><li>Oçiq reyting va 10 mezon böyiça ballar</li><li>3 tagaça franşizani yonma-yon soliştiriş</li><li>Bepul onlayn test: franşizani özingiz baholang</li></ul>
+            <h3 style={{ fontSize: "clamp(24px,2.6vw,32px)" }}>{tx(lang, "Investorlar uçun")}</h3>
+            <p style={{ color: "#bdbdb8" }}>{tx(lang, "Franşizani sotib olişdan oldin xavflarni köring.")}</p>
+            <ul><li>{tx(lang, "Oçiq reyting va 10 mezon böyiça ballar")}</li><li>{tx(lang, "3 tagaça franşizani yonma-yon soliştiriş")}</li><li>{tx(lang, "Bepul onlayn test: franşizani özingiz baholang")}</li></ul>
             <Link className="btn b1 arrow" href={`/${lang}/check`}>{t(lang, "check")}</Link>
           </div>
         </div>
@@ -190,25 +191,25 @@ export default async function Home({ params }: { params: Promise<{ lang: Lang }>
       <section className="band soft">
         <div className="w mkt">
           <div>
-            <div className="kick">Tadqiqot · {RESEARCH.year}</div>
-            <h2>Özbekiston franşiza bozori {RESEARCH.year}</h2>
-            <p className="lead">{RESEARCH.summary}</p>
-            <Link className="btn b3 arrow" href={`/${lang}/research`}>Tadqiqotni öqiş</Link>
+            <div className="kick">{tx(lang, "Tadqiqot ·")} {dl(lang).RESEARCH.year}</div>
+            <h2>{tx(lang, "Özbekiston franşiza bozori")} {dl(lang).RESEARCH.year}</h2>
+            <p className="lead">{dl(lang).RESEARCH.summary}</p>
+            <Link className="btn b3 arrow" href={`/${lang}/research`}>{tx(lang, "Tadqiqotni öqiş")}</Link>
           </div>
           <div className="kpis">
-            {RESEARCH.kpis.slice(0, 4).map(([v, l, h]) => (<div key={l} className={`kpi${h ? " hl" : ""}`}><b>{v}</b><span>{l}</span></div>))}
+            {dl(lang).RESEARCH.kpis.slice(0, 4).map(([v, l, h]) => (<div key={l} className={`kpi${h ? " hl" : ""}`}><b>{v}</b><span>{l}</span></div>))}
           </div>
         </div>
       </section>
 
       <section className="band">
         <div className="w">
-          <div className="sh"><div><div className="kick">Resurs markazi</div><h2>Qöllanmalar, keyslar va şablonlar</h2></div></div>
+          <div className="sh"><div><div className="kick">{tx(lang, "Resurs markazi")}</div><h2>{tx(lang, "Qöllanmalar, keyslar va şablonlar")}</h2></div></div>
           <div className="grid g3">
-            {RES.map(([tag, h, p, m], i) => (
+            {loc(lang, RES).map(([tag, h, p, m], i) => (
               <ApplyButton key={h} className={`res${i === 1 ? " alt" : ""}`} source={`Resurs: ${h}`} title={h} gate="pdf">
                 <span className="thumb" aria-hidden="true"><span className="rt">{tag}</span></span>
-                <span className="rb"><span className="rh">{h}</span><span className="mut">{p}</span><span className="meta">{m} · Yuklab oliş ↓</span></span>
+                <span className="rb"><span className="rh">{h}</span><span className="mut">{p}</span><span className="meta">{m} {tx(lang, "· Yuklab oliş ↓")}</span></span>
               </ApplyButton>
             ))}
           </div>
@@ -217,9 +218,9 @@ export default async function Home({ params }: { params: Promise<{ lang: Lang }>
 
       <section className="band">
         <div className="w">
-          <div className="sh"><h2>Biz nima qilamiz</h2><Link className="lnk" href={`/${lang}/services`}>{t(lang, "services")} →</Link></div>
+          <div className="sh"><h2>{tx(lang, "Biz nima qilamiz")}</h2><Link className="lnk" href={`/${lang}/services`}>{t(lang, "services")} →</Link></div>
           <div className="grid g4">
-            {SERVICES.slice(0, 4).map((s) => (
+            {dl(lang).SERVICES.slice(0, 4).map((s) => (
               <Link key={s.id} className="card" href={`/${lang}/services#${s.id}`}><Icon k={s.icon} /><h3>{s.t}</h3><p>{s.d}</p><span className="lnk">{t(lang, "more")}</span></Link>
             ))}
           </div>
@@ -229,15 +230,15 @@ export default async function Home({ params }: { params: Promise<{ lang: Lang }>
       <section className="band dark">
         <div className="w lead-b">
           <div className="ph">
-            <Image src="/jk.webp" alt="Jurabek Kulnazarov, FSA asosçisi" fill sizes="(max-width:820px) 90vw, 40vw" style={{ objectFit: "cover", objectPosition: "50% 20%" }} />
+            <Image src="/jk.webp" alt={tx(lang, "Jurabek Kulnazarov, FSA asosçisi")} fill sizes="(max-width:820px) 90vw, 40vw" style={{ objectFit: "cover", objectPosition: "50% 20%" }} />
             <span className="tri" />
           </div>
           <div>
-            <div className="kick">Rahbariyat</div>
-            <blockquote>«Franşiza — bu tayyor biznes emas, tayyor tizim. Tizimni esa ölçaş mumkin.»</blockquote>
-            <h3 style={{ marginBottom: 4 }}>Jurabek Kulnazarov</h3>
-            <p className="mut">FSA asosçisi · inFran asosçisi</p>
-            <div className="badges"><span className="bd"><i />IFA aʼzosi</span><span className="bd"><i />inFran asosçisi</span></div>
+            <div className="kick">{tx(lang, "Rahbariyat")}</div>
+            <blockquote>{tx(lang, "«Franşiza — bu tayyor biznes emas, tayyor tizim. Tizimni esa ölçaş mumkin.»")}</blockquote>
+            <h3 style={{ marginBottom: 4 }}>{tx(lang, "Jurabek Kulnazarov")}</h3>
+            <p className="mut">{tx(lang, "FSA asosçisi · inFran asosçisi")}</p>
+            <div className="badges"><span className="bd"><i />{tx(lang, "IFA aʼzosi")}</span><span className="bd"><i />{tx(lang, "inFran asosçisi")}</span></div>
             <Link className="btn b2 arrow" href={`/${lang}/about`}>{t(lang, "about")}</Link>
           </div>
         </div>
@@ -245,39 +246,39 @@ export default async function Home({ params }: { params: Promise<{ lang: Lang }>
 
       <section className="band">
         <div className="w">
-          <Slider label="Hamkorlar" items={["inFran", "IFA", "Hamkor 1", "Hamkor 2", "Hamkor 3", "Hamkor 4", "Hamkor 5"]} />
+          <Slider lang={lang} label={tx(lang, "Hamkorlar")} items={["inFran", "IFA", tx(lang, "Hamkor 1"), tx(lang, "Hamkor 2"), tx(lang, "Hamkor 3"), tx(lang, "Hamkor 4"), tx(lang, "Hamkor 5")]} />
         </div>
       </section>
 
       <section className="band soft">
         <div className="w">
-          <div className="sh"><h2>Sönggi yangiliklar</h2><Link className="lnk" href={`/${lang}/news`}>Barça yangiliklar →</Link></div>
-          <div className="news">{NEWS.slice(0, 3).map((n, i) => <PostCard key={n.s} n={n} i={i} lang={lang} />)}</div>
+          <div className="sh"><h2>{tx(lang, "Sönggi yangiliklar")}</h2><Link className="lnk" href={`/${lang}/news`}>{tx(lang, "Barça yangiliklar →")}</Link></div>
+          <div className="news">{dl(lang).NEWS.slice(0, 3).map((n, i) => <PostCard key={n.s} n={n} i={i} lang={lang} />)}</div>
         </div>
       </section>
 
       <section className="band">
         <div className="w grid g2" style={{ gap: "clamp(28px,5vw,80px)", alignItems: "start" }}>
-          <div><div className="kick">Savol-javob</div><h2>Köp beriladigan savollar</h2><p className="lead">Javob topmadingizmi? Telegramga yozing: {CONTACT.telegram}</p></div>
+          <div><div className="kick">{tx(lang, "Savol-javob")}</div><h2>{tx(lang, "Köp beriladigan savollar")}</h2><p className="lead">{tx(lang, "Javob topmadingizmi? Telegramga yozing:")} {dl(lang).CONTACT.telegram}</p></div>
           <div className="acc">
-            {FAQ.map(([q, a], i) => (
+            {loc(lang, FAQ).map(([q, a], i) => (
               <details key={q} open={i === 0}>
                 <summary><span className="n">{String(i + 1).padStart(2, "0")}</span><span>{q}</span><span className="wt" /><span className="pl" aria-hidden="true" /></summary>
                 <div className="body" style={{ gridTemplateColumns: "minmax(0,1fr)" }}><p className="mut" style={{ margin: 0 }}>{a}</p></div>
               </details>
             ))}
           </div>
-          <JsonLd data={{ "@context": "https://schema.org", "@type": "FAQPage", mainEntity: FAQ.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })) }} />
+          <JsonLd data={{ "@context": "https://schema.org", "@type": "FAQPage", mainEntity: loc(lang, FAQ).map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })) }} />
         </div>
       </section>
 
       <Finale
-        kick="Taxminlar davri tugadi"
-        a="Taxmin bilan tanlaş"
-        b="şu yerda tugaydi."
-        p="Franşizani sotib olişdan oldin uning ballini bilib oling. Yoki öz brendingizni baholatib, investorlar işonçini qozoning."
+        kick={tx(lang, "Taxminlar davri tugadi")}
+        a={tx(lang, "Taxmin bilan tanlaş")}
+        b={tx(lang, "şu yerda tugaydi.")}
+        p={tx(lang, "Franşizani sotib olişdan oldin uning ballini bilib oling. Yoki öz brendingizni baholatib, investorlar işonçini qozoning.")}
         href={`/${lang}/check`}
-        cta="Franşizani tekşiriş"
+        cta={tx(lang, "Franşizani tekşiriş")}
         video={media("finale-city.mp4")}
         poster={media("finale-city.jpg")}
       />
@@ -287,13 +288,13 @@ export default async function Home({ params }: { params: Promise<{ lang: Lang }>
           <div>
             <div className="kick">{t(lang, "apply")}</div>
             <h2>{t(lang, "formT")}</h2>
-            <p className="lead">Baholaş, sertifikatlaş, aʼzolik yoki konsultatsiya böyiça savolingizni qoldiring.</p>
+            <p className="lead">{tx(lang, "Baholaş, sertifikatlaş, aʼzolik yoki konsultatsiya böyiça savolingizni qoldiring.")}</p>
             <dl className="cl-list">
-              <div><dt>Telefon</dt><dd><a href={CONTACT.phoneHref}>{CONTACT.phone}</a></dd></div>
-              <div><dt>Telegram</dt><dd><a href={CONTACT.telegramHref}>{CONTACT.telegram}</a></dd></div>
+              <div><dt>{tx(lang, "Telefon")}</dt><dd><a href={dl(lang).CONTACT.phoneHref}>{dl(lang).CONTACT.phone}</a></dd></div>
+              <div><dt>Telegram</dt><dd><a href={dl(lang).CONTACT.telegramHref}>{dl(lang).CONTACT.telegram}</a></dd></div>
             </dl>
           </div>
-          <div className="fbox"><LeadForm lang={lang} source="Boş sahifa" /></div>
+          <div className="fbox"><LeadForm lang={lang} source={tx(lang, "Boş sahifa")} /></div>
         </div>
       </section>
     </>

@@ -1,8 +1,9 @@
 import Link from "next/link";
-import { CONTACT } from "@/lib/data";
+import { dl } from "@/lib/data";
 import { NAV, type Lang, t } from "@/lib/i18n";
 import { Logo } from "./Logo";
 import { SocialIcon } from "./SocialIcon";
+import { tx } from "@/lib/tx";
 
 export function Footer({ lang }: { lang: Lang }) {
   return (
@@ -13,7 +14,7 @@ export function Footer({ lang }: { lang: Lang }) {
             <Link className="logo" href={`/${lang}`} aria-label="FSA.UZ"><Logo height={28} /></Link>
             <p style={{ marginTop: 18, color: "#a9a9a4" }}>{t(lang, "ftAbout")}</p>
             <div className="soc">
-              {CONTACT.social.map(([n, , h]) => (
+              {dl(lang).CONTACT.social.map(([n, , h]) => (
                 <a key={n} href={h} aria-label={n} title={n} target="_blank" rel="noopener noreferrer"><SocialIcon name={n} /></a>
               ))}
             </div>
@@ -33,15 +34,15 @@ export function Footer({ lang }: { lang: Lang }) {
           <div>
             <h4>{t(lang, "contacts")}</h4>
             <ul>
-              <li><a href={CONTACT.phoneHref}>{CONTACT.phone}</a></li>
-              <li><a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a></li>
-              <li><a href={CONTACT.telegramHref}>Telegram: {CONTACT.telegram}</a></li>
+              <li><a href={dl(lang).CONTACT.phoneHref}>{dl(lang).CONTACT.phone}</a></li>
+              <li><a href={`mailto:${dl(lang).CONTACT.email}`}>{dl(lang).CONTACT.email}</a></li>
+              <li><a href={dl(lang).CONTACT.telegramHref}>Telegram: {dl(lang).CONTACT.telegram}</a></li>
               <li>{t(lang, "addr")}</li>
             </ul>
           </div>
         </div>
         <div className="fb">
-          <span>© {new Date().getFullYear()} FSA — Franşiza Standartlari Assotsiatsiyasi</span>
+          <span>© {new Date().getFullYear()} {tx(lang, "FSA — Franşiza Standartlari Assotsiatsiyasi")}</span>
           <Link href={`/${lang}/privacy`}>{t(lang, "privacy")}</Link>
         </div>
       </div>

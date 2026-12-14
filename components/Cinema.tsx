@@ -2,6 +2,8 @@
 import Link from "next/link";
 import { Fragment, useEffect, useRef, useState } from "react";
 import "@/app/fix5.css";
+import { tx, unit } from "@/lib/tx";
+import type { Lang } from "@/lib/i18n";
 
 /* progress (0..1) of an element passing through the viewport */
 function useProgress(ref: React.RefObject<HTMLElement | null>, mode: "through" | "sticky" = "through") {
@@ -77,7 +79,7 @@ export function Manifest({ text, accent, by, video, poster }: { text: string; ac
     return () => { removeEventListener("scroll", on); cancelAnimationFrame(raf); root.classList.remove("cx-on"); };
   }, []);
   return (
-    <section ref={ref} className="cx mf" aria-label="Manifest">
+    <section ref={ref} className="cx mf" aria-label="FSA">
       {video && <BgVideo src={video} poster={poster || ""} className="mf-vid" />}
       <div className="mf-in">
         <div className="cx-eb">Manifest</div>
@@ -112,20 +114,20 @@ const BARS = [9, 8, 10, 7, 9, 8, 9, 10, 8, 9];
 const clamp01 = (x: number) => Math.max(0, Math.min(1, x));
 
 /* Brand-built visuals for each chapter; lp (0..1) is how far the chapter has been scrolled */
-function Vis({ v, lp }: { v: Chapter["v"]; lp: number }) {
+function Vis({ v, lp, lang }: { v: Chapter["v"]; lp: number; lang: Lang }) {
   if (v === "doc") return (
     <div className="vz vz-doc" style={{ "--lp": lp } as React.CSSProperties}>
       {[0, 1, 2].map((i) => (
         <div key={i} className={`sheet s${i}`}><b /><i /><i className={lp > 0.35 ? "hl" : undefined} /><i /><i className="sh" /><i className={lp > 0.5 ? "hl" : undefined} /><i className="sh" /></div>
       ))}
-      <div className={`stamp${lp > 0.55 ? " hit" : ""}`}><span>FSA</span><small>tekşirildi</small></div>
-      <div className={`vz-note${lp > 0.75 ? " on" : ""}`}><em>!</em>2 ta xavfli band belgilandi</div>
+      <div className={`stamp${lp > 0.55 ? " hit" : ""}`}><span>FSA</span><small>{tx(lang, "tekşirildi")}</small></div>
+      <div className={`vz-note${lp > 0.75 ? " on" : ""}`}><em>!</em>{tx(lang, "2 ta xavfli band belgilandi")}</div>
     </div>
   );
   if (v === "fin") return (
     <div className="vz vz-fin">
-      <div className="fin-k"><small>Qoplaniş</small><b>{Math.round(18 * lp)} oy</b></div>
-      <div className="fin-k r"><small>Marja</small><b>{Math.round(24 * lp)}%</b></div>
+      <div className="fin-k"><small>{tx(lang, "Qoplaniş")}</small><b>{Math.round(18 * lp)} {unit(lang, "mo")}</b></div>
+      <div className="fin-k r"><small>{tx(lang, "Marja")}</small><b>{Math.round(24 * lp)}%</b></div>
       <svg viewBox="0 0 400 220" preserveAspectRatio="none" aria-hidden="true">
         <defs><linearGradient id="fg" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stopColor="#FF5200" stopOpacity=".45" /><stop offset="1" stopColor="#FF5200" stopOpacity="0" /></linearGradient></defs>
         {[40, 90, 140, 190].map((y) => <line key={y} x1="0" x2="400" y1={y} y2={y} />)}
@@ -141,12 +143,12 @@ function Vis({ v, lp }: { v: Chapter["v"]; lp: number }) {
       <div className="vz vz-aud">
         <div className="pin"><span /></div>
         <div className="aud-card">
-          <div className="aud-hd"><span>Joyida audit</span><b>{done}/{AUDIT.length}</b></div>
+          <div className="aud-hd"><span>{tx(lang, "Joyida audit")}</span><b>{done}/{AUDIT.length}</b></div>
           <div className="aud-pr"><i style={{ transform: `scaleX(${done / AUDIT.length})` }} /></div>
           <ul>
-            {AUDIT.map((x, i) => (
+            {AUDIT.map((x0, i) => { const x = tx(lang, x0); return (
               <li key={x} className={i < done ? "on" : undefined}><em>✓</em>{x}</li>
-            ))}
+            ); })}
           </ul>
           <i className="aud-scan" aria-hidden="true" />
         </div>
@@ -165,9 +167,9 @@ function Vis({ v, lp }: { v: Chapter["v"]; lp: number }) {
   return (
     <div className="vz vz-cert" style={{ "--lp": lp } as React.CSSProperties}>
       <div className={`cert-c${lp > 0.6 ? " on" : ""}`}>
-        <div className="cert-top"><span>FSA.UZ</span><small>Sertifikat № 0042</small></div>
+        <div className="cert-top"><span>FSA.UZ</span><small>{tx(lang, "Sertifikat № 0042")}</small></div>
         <div className="cert-g">A</div>
-        <div className="cert-n">Franşiza standartiga muvofiq</div>
+        <div className="cert-n">{tx(lang, "Franşiza standartiga muvofiq")}</div>
         <div className="cert-f"><span>2026</span><span className="seal" /></div>
       </div>
     </div>
@@ -175,7 +177,7 @@ function Vis({ v, lp }: { v: Chapter["v"]; lp: number }) {
 }
 
 /* Sticky chapters: step rail + big number left, live visual right; title letters fill in with scroll */
-export function Chapters({ items, cta }: { items: Chapter[]; cta: string }) {
+export function Chapters({ items, cta, lang }: { items: Chapter[]; cta: string; lang: Lang }) {
   const ref = useRef<HTMLElement>(null);
   const media = useRef<HTMLDivElement>(null);
   const p = useProgress(ref, "sticky");
@@ -203,7 +205,7 @@ export function Chapters({ items, cta }: { items: Chapter[]; cta: string }) {
   };
   const untilt = () => { media.current?.style.setProperty("--mx", "0"); media.current?.style.setProperty("--my", "0"); };
   return (
-    <section ref={ref} className="cx ch" style={{ "--n": n } as React.CSSProperties} aria-label="Baholaş bosqiçlari">
+    <section ref={ref} className="cx ch" style={{ "--n": n } as React.CSSProperties} aria-label={tx(lang, "Baholaş bosqiçlari")}>
       <div className="ch-st">
         <div className="ch-txt">
           <div className="ch-num"><b>{pad(idx + 1)}</b> / {pad(n)}</div>
@@ -226,14 +228,14 @@ export function Chapters({ items, cta }: { items: Chapter[]; cta: string }) {
             const letters = [...c.t];
             return (
               <div key={c.t} className={`ch-item ${st}`} aria-hidden={i !== idx}>
-                <div className="cx-eb">Bosqiç {pad(i + 1)}</div>
+                <div className="cx-eb">{tx(lang, "Bosqiç")} {pad(i + 1)}</div>
                 <h3 className="ch-h" aria-label={c.t}>
                   {letters.map((l, j) => (
                     <span key={j} aria-hidden="true" className={j / letters.length < fill ? "on" : undefined} style={{ "--j": j } as React.CSSProperties}>{l}</span>
                   ))}
                 </h3>
                 <p>{c.p}</p>
-                <div className="ch-tags">{TAGS[c.v].map((x, k) => <span key={x} style={{ "--t": k } as React.CSSProperties}>{x}</span>)}</div>
+                <div className="ch-tags">{TAGS[c.v].map((x, k) => <span key={x} style={{ "--t": k } as React.CSSProperties}>{tx(lang, x)}</span>)}</div>
                 <Link className="cx-cta" href={c.href} tabIndex={i === idx ? 0 : -1}>{cta}<i /></Link>
               </div>
             );
@@ -249,7 +251,7 @@ export function Chapters({ items, cta }: { items: Chapter[]; cta: string }) {
                 {c.img
                   // eslint-disable-next-line @next/next/no-img-element
                   ? <img src={c.img} alt={c.alt} loading={i === 0 ? "eager" : "lazy"} decoding="async" />
-                  : <Vis v={c.v} lp={lp} />}
+                  : <Vis v={c.v} lp={lp} lang={lang} />}
               </figure>
             );
           })}

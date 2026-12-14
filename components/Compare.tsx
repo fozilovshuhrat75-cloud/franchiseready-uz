@@ -3,7 +3,9 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { createContext, useCallback, useContext, useEffect, useState, type ReactNode } from "react";
-import { CRIT, FRANCHISES, levelOf, usd, type Franchise } from "@/lib/data";
+import { levelOf, usd, usdOne, type Franchise, dl } from "@/lib/data";
+import { tx, unit } from "@/lib/tx";
+import type { Lang } from "@/lib/i18n";
 
 type Ctx = { ids: string[]; toggle: (id: string) => void; clear: () => void; msg: string };
 const C = createContext<Ctx>({ ids: [], toggle: () => {}, clear: () => {}, msg: "" });
@@ -16,7 +18,7 @@ export function CompareProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     try {
       const v = JSON.parse(localStorage.getItem(KEY) || "[]");
-      if (Array.isArray(v)) setIds(v.filter((id) => FRANCHISES.some((f) => f.id === id)).slice(0, MAX));
+      if (Array.isArray(v)) setIds(v.filter((id) => dl("uz").FRANCHISES.some((f) => f.id === id)).slice(0, MAX));
     } catch {}
   }, []);
   const save = (v: string[]) => {
@@ -28,7 +30,7 @@ export function CompareProvider({ children }: { children: ReactNode }) {
     setIds((cur) => {
       let next: string[];
       if (cur.includes(id)) next = cur.filter((x) => x !== id);
-      else if (cur.length >= MAX) { setMsg(`${MAX} tagaça franşiza soliştiriladi`); return cur; }
+      else if (cur.length >= MAX) { setMsg("3 tagaça franşiza soliştiriladi"); return cur; }
       else next = [...cur, id];
       try { localStorage.setItem(KEY, JSON.stringify(next)); } catch {}
       return next;
@@ -50,32 +52,32 @@ export function CompareButton({ id, label, big, removeLabel }: { id: string; lab
   );
 }
 
-export function CompareBar({ lang, label }: { lang: string; label: string }) {
+export function CompareBar({ lang, label }: { lang: Lang; label: string }) {
   const { ids, clear, msg } = useCompare();
   const path = usePathname();
   if (!ids.length || path.endsWith("/compare")) return null;
-  const names = ids.map((id) => FRANCHISES.find((f) => f.id === id)?.n).join(", ");
+  const names = ids.map((id) => dl(lang).FRANCHISES.find((f) => f.id === id)?.n).join(", ");
   return (
     <div className="cbar" role="region" aria-label={label}>
-      <span className="nm">{msg || names}</span>
-      <button type="button" className="cl" onClick={clear}>Tozalaş</button>
+      <span className="nm">{msg ? tx(lang, msg) : names}</span>
+      <button type="button" className="cl" onClick={clear}>{tx(lang, "Tozalaş")}</button>
       <Link className="btn b1" href={`/${lang}/compare`}>{label} ({ids.length})</Link>
     </div>
   );
 }
 
-export function CompareTable({ lang }: { lang: string }) {
+export function CompareTable({ lang }: { lang: Lang }) {
   const { ids, toggle } = useCompare();
   const [ready, setReady] = useState(false);
   useEffect(() => setReady(true), []);
-  const list = ids.map((id) => FRANCHISES.find((f) => f.id === id)).filter(Boolean) as Franchise[];
+  const list = ids.map((id) => dl(lang).FRANCHISES.find((f) => f.id === id)).filter(Boolean) as Franchise[];
   if (!ready) return null;
   if (list.length < 2)
     return (
       <div className="empty">
-        Soliştiriş uçun reytingdan kamida 2 ta franşiza tanlang (3 tagaça).
+        {tx(lang, "Soliştiriş uçun reytingdan kamida 2 ta franşiza tanlang (3 tagaça).")}
         <div className="btns" style={{ justifyContent: "center", marginTop: 20 }}>
-          <Link className="btn b3" href={`/${lang}/rating`}>Reytingga ötiş</Link>
+          <Link className="btn b3" href={`/${lang}/rating`}>{tx(lang, "Reytingga ötiş")}</Link>
         </div>
       </div>
     );
@@ -107,23 +109,23 @@ export function CompareTable({ lang }: { lang: string }) {
                 <div style={{ marginTop: 10 }}>
                   <span className={`ring g${f.gk}`} style={{ ["--p" as string]: f.sc }}><b>{f.sc}</b></span>
                 </div>
-                <button type="button" className="cmp" aria-pressed="true" onClick={() => toggle(f.id)} style={{ marginTop: 10 }}><i />Olib taşlaş</button>
+                <button type="button" className="cmp" aria-pressed="true" onClick={() => toggle(f.id)} style={{ marginTop: 10 }}><i />{tx(lang, "Olib taşlaş")}</button>
               </th>
             ))}
           </tr>
         </thead>
         <tbody>
-          <Row label="Umumiy ball" vals={list.map((f) => f.sc)} fmt={(v) => `${v} / 100`} />
-          <Text label="Daraja" get={(f) => <span className={`gr g${f.gk}`}>{f.g === "—" ? "Mos emas" : `${f.g} · ${levelOf(f).n}`}</span>} />
-          <Text label="Soha" get={(f) => f.s} />
-          <Row label="Investitsiya" vals={list.map((f) => f.inv[0])} fmt={(_, f) => usd(f.inv)} low />
-          <Row label="Pauşal" vals={list.map((f) => f.fee)} fmt={(v) => `$${v} ming`} low />
-          <Text label="Royalti" get={(f) => f.roy} />
-          <Row label="Qoplaniş" vals={list.map((f) => f.pay)} fmt={(v) => `${v} oy`} low />
-          <Row label="Nuqtalar" vals={list.map((f) => f.loc)} fmt={(v) => v} />
-          <Row label="Yillik ösiş" vals={list.map((f) => f.gr)} fmt={(v) => `+${v}%`} />
-          <Row label="Yopilgan nuqtalar" vals={list.map((f) => f.cl)} fmt={(v) => v} low />
-          {CRIT.map((c, i) => (
+          <Row label={tx(lang, "Umumiy ball")} vals={list.map((f) => f.sc)} fmt={(v) => `${v} / 100`} />
+          <Text label={tx(lang, "Daraja")} get={(f) => <span className={`gr g${f.gk}`}>{f.g === "—" ? tx(lang, "Mos emas") : `${f.g} · ${levelOf(f, lang).n}`}</span>} />
+          <Text label={tx(lang, "Soha")} get={(f) => f.s} />
+          <Row label={tx(lang, "Investitsiya")} vals={list.map((f) => f.inv[0])} fmt={(_, f) => usd(f.inv, lang)} low />
+          <Row label={tx(lang, "Pauşal")} vals={list.map((f) => f.fee)} fmt={(v) => usdOne(v, lang)} low />
+          <Text label={tx(lang, "Royalti")} get={(f) => f.roy} />
+          <Row label={tx(lang, "Qoplaniş")} vals={list.map((f) => f.pay)} fmt={(v) => `${v} ${unit(lang, "mo")}`} low />
+          <Row label={tx(lang, "Nuqtalar")} vals={list.map((f) => f.loc)} fmt={(v) => v} />
+          <Row label={tx(lang, "Yillik ösiş")} vals={list.map((f) => f.gr)} fmt={(v) => `+${v}%`} />
+          <Row label={tx(lang, "Yopilgan nuqtalar")} vals={list.map((f) => f.cl)} fmt={(v) => v} low />
+          {dl(lang).CRIT.map((c, i) => (
             <Row key={i} label={c.t} vals={list.map((f) => f.cs[i])} fmt={(v) => `${v} / ${c.w}`} />
           ))}
         </tbody>
