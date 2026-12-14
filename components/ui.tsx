@@ -103,7 +103,8 @@ export const Thumb = ({ h, i = 0 }: { h: number; i?: number }) => (
 
 export const PostCard = ({ n, i, lang }: { n: NewsItem; i: number; lang: Lang }) => (
   <Link className="post" href={`/${lang}/news/${n.s}`}>
-    <div className="thumb"><Thumb h={n.h} i={i} /></div>
+    {/* eslint-disable-next-line @next/next/no-img-element */}
+    <div className="thumb">{n.img ? <img src={`/img/ph/${n.img}.webp`} alt="" loading="lazy" /> : <Thumb h={n.h} i={i} />}</div>
     <div className="meta">
       <span className={`chip${n.c === "events" ? " o" : ""}`}>{t(lang, `c${n.c}` as "cnews")}</span>
       <time dateTime={n.d}>{fmtDate(lang, n.d)}</time>

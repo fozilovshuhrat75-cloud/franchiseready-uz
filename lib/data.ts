@@ -88,16 +88,23 @@ export const RESEARCH = {
   years: [["2021", 182], ["2022", 226], ["2023", 271], ["2024", 318], ["2025", 332], ["2026", 412]] as [string, number][],
 };
 
-export type NewsItem = { s: string; c: "news" | "articles" | "events"; d: string; t: string; x: string; h: number };
+export type NewsItem = { s: string; c: "news" | "articles" | "events"; d: string; t: string; x: string; h: number; tm?: string; r?: string; img?: string; v?: number; m?: number };
 export const NEWS: NewsItem[] = [
-  { s: "standart-v1", c: "news", d: "2026-11-28", t: "FSA franşiza standartining birinçi versiyasini eʼlon qildi", x: "10 ta mezon va 100 ballik baholaş tizimi jamoatçilik muhokamasiga çiqarildi.", h: 12 },
-  { s: "tadqiqot-2026", c: "articles", d: "2026-11-14", t: "Özbekiston franşiza bozori 2026: asosiy xulosalar", x: "Tadqiqotdan 8 ta raqam: içki brendlar uluşi, sohalar va hududlar böyiça taqsimot.", h: 25 },
-  { s: "forum-dekabr", c: "events", d: "2026-12-19", t: "Toşkentda françayzerlar uçun oçiq uçraşuv", x: "Standart mezonlari böyiça savol-javob va sertifikatlaş jarayoni taqdimoti.", h: 200 },
-  { s: "investor-xato", c: "articles", d: "2026-10-30", t: "Franşiza sotib olişda investorlarning 5 ta xatosi", x: "Şartnoma, qoplaniş muddati va qöllab-quvvatlaşni qanday tekşiriş kerak.", h: 340 },
-  { s: "ifa", c: "news", d: "2026-10-12", t: "Xalqaro tajriba: IFA standartlaridan nimani örganamiz", x: "Xalqaro franşiza assotsiatsiyasi amaliyoti va mahalliy bozorga moslaştiriş.", h: 18 },
-  { s: "seminar-paket", c: "events", d: "2026-09-25", t: "Seminar: franşiza paketini qanday yiğiş kerak", x: "Operatsion qöllanma, brendbuk va öquv dasturi — amaliy seminar yozuvi.", h: 300 },
-  { s: "shartnoma", c: "articles", d: "2026-09-10", t: "Adolatli franşiza şartnomasi: 7 ta muhim band", x: "Hudud, royalti, eksklyuzivlik va çiqiş şartlari — nimaga eʼtibor beriş kerak.", h: 8 },
-  { s: "azolik", c: "news", d: "2026-08-29", t: "FSA aʼzoligiga qabul boşlandi", x: "Françayzer, investor va hamkorlar uçun aʼzolik turlari va qabul bosqiçlari.", h: 30 },
+  { s: "reyting-dekabr", c: "news", d: "2026-12-14", tm: "18:20", r: "Reyting", img: "cafe-wide", v: 4820, m: 3, t: "Dekabr reytingi: 3 ta brend A darajaga kötarildi", x: "Yangi audit natijalari bilan reyting yangilandi: kim ösdi, kim tuşdi va nima uçun.", h: 22 },
+  { s: "royalti-ortacha", c: "articles", d: "2026-12-14", tm: "11:05", r: "Investorlarga", img: "counter", v: 2310, m: 6, t: "Royalti qança böliş kerak? Sohalar böyiça örtaça körsatkiçlar", x: "Umumiy ovqatlaniş, taʼlim va xizmatlarda royalti va marketing yiğimlari taqqoslandi.", h: 30 },
+  { s: "audit-qanday", c: "articles", d: "2026-12-13", tm: "16:40", r: "Françayzerlarga", img: "barista", v: 1975, m: 7, t: "Joyida audit qanday ötadi: bir kunlik tekşiruv içidan", x: "Ekspertlar nuqtada nimalarni tekşiradi va françayzer qanday tayyorlaniş kerak.", h: 16 },
+  { s: "hududlar-osish", c: "news", d: "2026-12-13", tm: "10:15", r: "Bozor", img: "cafe-serve", v: 1540, m: 2, t: "Viloyatlarda franşiza nuqtalari uluşi 31% ga yetdi", x: "Toşkentdan taşqarida eng tez ösayotgan sohalar — taʼlim va qahvaxonalar.", h: 24 },
+  { s: "tovar-belgisi", c: "articles", d: "2026-12-10", tm: "14:00", r: "Huquq", img: "guest", v: 3120, m: 5, t: "Tovar belgisini röyxatdan ötkazmasdan franşiza sotiş mumkinmi?", x: "Huquqiy xavflar va röyxatdan ötkaziş bosqiçlari — qisqa qöllanma.", h: 10 },
+  { s: "standart-v1", c: "news", d: "2026-11-28", tm: "12:00", r: "Standart", img: "cafe-meet", v: 5210, m: 4, t: "FSA franşiza standartining birinçi versiyasini eʼlon qildi", x: "10 ta mezon va 100 ballik baholaş tizimi jamoatçilik muhokamasiga çiqarildi.", h: 12 },
+  { s: "tadqiqot-2026", c: "articles", d: "2026-11-14", tm: "09:30", r: "Tadqiqot", v: 3870, m: 8, t: "Özbekiston franşiza bozori 2026: asosiy xulosalar", x: "Tadqiqotdan 8 ta raqam: içki brendlar uluşi, sohalar va hududlar böyiça taqsimot.", h: 25 },
+  { s: "forum-dekabr", c: "events", d: "2026-12-19", tm: "15:00", v: 960, m: 2, t: "Toşkentda françayzerlar uçun oçiq uçraşuv", x: "Standart mezonlari böyiça savol-javob va sertifikatlaş jarayoni taqdimoti.", h: 200 },
+  { s: "investor-xato", c: "articles", d: "2026-10-30", tm: "17:10", r: "Investorlarga", v: 6140, m: 6, t: "Franşiza sotib olişda investorlarning 5 ta xatosi", x: "Şartnoma, qoplaniş muddati va qöllab-quvvatlaşni qanday tekşiriş kerak.", h: 340 },
+  { s: "ifa", c: "news", d: "2026-10-12", tm: "13:45", r: "Standart", v: 1210, m: 4, t: "Xalqaro tajriba: IFA standartlaridan nimani örganamiz", x: "Xalqaro franşiza assotsiatsiyasi amaliyoti va mahalliy bozorga moslaştiriş.", h: 18 },
+  { s: "seminar-paket", c: "events", d: "2026-09-25", tm: "10:00", v: 1430, m: 3, t: "Seminar: franşiza paketini qanday yiğiş kerak", x: "Operatsion qöllanma, brendbuk va öquv dasturi — amaliy seminar yozuvi.", h: 300 },
+  { s: "shartnoma", c: "articles", d: "2026-09-10", tm: "11:20", r: "Huquq", v: 2760, m: 7, t: "Adolatli franşiza şartnomasi: 7 ta muhim band", x: "Hudud, royalti, eksklyuzivlik va çiqiş şartlari — nimaga eʼtibor beriş kerak.", h: 8 },
+  { s: "azolik", c: "news", d: "2026-08-29", tm: "16:00", r: "FSA", v: 880, m: 2, t: "FSA aʼzoligiga qabul boşlandi", x: "Françayzer, investor va hamkorlar uçun aʼzolik turlari va qabul bosqiçlari.", h: 30 },
+  { s: "investor-uchrashuv", c: "events", d: "2026-12-26", tm: "15:00", v: 540, m: 2, t: "Investorlar uçun yopiq uçraşuv: reytingdagi brendlar taqdimoti", x: "A va B darajali brendlar asosçilari bilan töğridan-töğri savol-javob.", h: 180 },
+  { s: "sertifikat-taqdimot", c: "events", d: "2027-01-16", tm: "11:00", v: 310, m: 2, t: "Birinçi FSA sertifikatlarini topşiriş marosimi", x: "Audit va baholaşdan ötgan brendlarga sertifikatlar topşiriladi.", h: 200 },
 ];
 
 export const QUIZ: [string, [string, number][]][] = [

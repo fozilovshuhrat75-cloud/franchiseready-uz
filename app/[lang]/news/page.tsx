@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
-import { NewsList } from "@/components/Client";
-import { Note, PageHead, TrnNotice } from "@/components/ui";
-import { type Lang, t } from "@/lib/i18n";
+import { NewsHub } from "@/components/News";
+import { Note } from "@/components/ui";
+import { type Lang, fmtDate, t } from "@/lib/i18n";
 import { tx } from "@/lib/tx";
 
 export async function generateMetadata({ params }: { params: Promise<{ lang: Lang }> }): Promise<Metadata> {
@@ -11,11 +11,15 @@ export async function generateMetadata({ params }: { params: Promise<{ lang: Lan
 
 export default async function News({ params }: { params: Promise<{ lang: Lang }> }) {
   const { lang } = await params;
+  const built = new Date(Date.now() + 5 * 36e5).toISOString().slice(0, 10);
   return (
     <>
-      <TrnNotice lang={lang} />
-      <PageHead lang={lang} title={t(lang, "news")} lead={tx(lang, "Assotsiatsiya yangiliklari, bozor böyiça maqolalar va tadbirlar.")} />
-      <section className="band"><div className="w"><NewsList lang={lang} /><Note>{t(lang, "sample")}</Note></div></section>
+      <section className="ph-h nw-h"><div className="w">
+        <h1>{t(lang, "news")}</h1>
+        <p className="lead" style={{ maxWidth: "60ch" }}>{tx(lang, "Franşiza bozori, reyting yangilanişlari, investor va françayzerlar uçun maqolalar.")}</p>
+        <span className="nw-date">{tx(lang, "Yangilandi")}: {fmtDate(lang, built)}</span>
+      </div></section>
+      <section className="band nw-band"><div className="w"><NewsHub lang={lang} built={built} /><Note>{t(lang, "sample")}</Note></div></section>
     </>
   );
 }

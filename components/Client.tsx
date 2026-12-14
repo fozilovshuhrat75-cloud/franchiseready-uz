@@ -5,7 +5,6 @@ import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { dl } from "@/lib/data";
 import { type Lang, t } from "@/lib/i18n";
-import { PostCardClient } from "./cards";
 import { LeadForm } from "./LeadForm";
 import { ApplyButton } from "./Apply";
 import { tx } from "@/lib/tx";
@@ -51,27 +50,6 @@ export function Slider({ items, label, lang }: { items: string[]; label: string;
         onKeyDown={(e) => { if (e.key === "ArrowRight" || e.key === "ArrowLeft") { e.preventDefault(); by(e.key === "ArrowRight" ? 1 : -1); } }}>
         {items.map((n, i) => <div key={i}>{n}</div>)}
       </div>
-    </>
-  );
-}
-
-export function NewsList({ lang }: { lang: Lang }) {
-  const [cat, setCat] = useState<string>("all");
-  const [n, setN] = useState(6);
-  const l = dl(lang).NEWS.filter((x) => cat === "all" || x.c === cat);
-  return (
-    <>
-      <div className="filters" role="group" aria-label={tx(lang, "Kategoriya")}>
-        {(["all", "news", "articles", "events"] as const).map((c) => (
-          <button key={c} type="button" aria-pressed={cat === c} onClick={() => { setCat(c); setN(6); }}>
-            {c === "all" ? t(lang, "all") : t(lang, `c${c}` as "cnews")}
-          </button>
-        ))}
-      </div>
-      <div className="news">{l.slice(0, n).map((x, i) => <PostCardClient key={x.s} n={x} i={i} lang={lang} />)}</div>
-      {l.length > n && (
-        <div className="center"><button className="btn b2" type="button" onClick={() => setN(n + 3)}>{t(lang, "showMore")}</button></div>
-      )}
     </>
   );
 }
