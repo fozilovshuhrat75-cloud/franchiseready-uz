@@ -22,3 +22,4 @@
 .mf-in,.fn>*:not(.bgv){position:relative;z-index:1}
 .mf-vid{filter:brightness(.42) saturate(1.12) contrast(1.06)}
 @media (prefers-reduced-motion:reduce){.mf::after,.fn::after{animation:none}}
+.mf,.fn{overflow:clip}
