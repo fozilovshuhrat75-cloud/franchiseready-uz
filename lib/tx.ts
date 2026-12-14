@@ -675,6 +675,20 @@ const TX: Record<string, [string, string]> = {
   "bosqiç audit": ["этапа аудита", "audit stages"],
   "mezon": ["критериев", "criteria"],
   "Örtaça": ["Средний", "Average"],
+  "10 mezon · har bir ball qayerdan kelgani körinadi": ["10 критериев · видно, откуда каждый балл", "10 criteria · every point is traceable"],
+  "5 bosqiç. Bitta oçiq natija.": ["5 этапов. Один открытый результат.", "5 steps. One open result."],
+  "Filiallar raqamlari böyiça": ["По цифрам действующих точек", "By real outlet numbers"],
+  "Françayzer vaʼdasi": ["Обещание франчайзера", "Franchisor's promise"],
+  "Har bir franşiza bir xil yöldan ötadi: hujjatdan sertifikatgaça. Bosqiçni tanlang yoki özi almaşişini kuting.": ["Каждая франшиза проходит один и тот же путь: от документов до сертификата. Выберите этап или подождите — они переключаются сами.", "Every franchise goes the same way: from documents to certificate. Pick a step, or wait and they switch on their own."],
+  "Investor sertifikatni raqami böyiça bir bosişda tekşiradi.": ["Инвестор проверяет сертификат по номеру в один клик.", "Investors verify a certificate by its number in one click."],
+  "Qanday baholaymiz": ["Как мы оцениваем", "How we evaluate"],
+  "Qoplaniş muddati": ["Срок окупаемости", "Payback period"],
+  "Raqamlar vaʼda bilan emas, amaldagi filiallar hisoboti bilan tekşiriladi.": ["Цифры проверяются не по обещаниям, а по отчётам действующих точек.", "Numbers are checked against real outlet reports, not promises."],
+  "Yaşirin tölov topildi": ["Найден скрытый платёж", "Hidden fee found"],
+  "Franşiza şartnomasi": ["Договор франшизы", "Franchise agreement"],
+  "Bir nuqtaning P&L hisoboti": ["P&L одной точки", "Single-outlet P&L"],
+  "Operatsion qöllanma": ["Операционное руководство", "Operations manual"],
+  "Royalti va qöşimça tölovlar": ["Роялти и доп. платежи", "Royalty and extra fees"],
 };
 
 const IX = { ru: 0, en: 1 } as const;

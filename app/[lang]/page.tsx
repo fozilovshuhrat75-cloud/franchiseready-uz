@@ -6,7 +6,8 @@ import { Bento, Marquee } from "@/components/Bento";
 import { LeadForm } from "@/components/LeadForm";
 import { CertCheck, Gauge } from "@/components/Extras";
 import { Logo } from "@/components/Logo";
-import { BgVideo, Chapters, Finale, Manifest, type Chapter } from "@/components/Cinema";
+import { BgVideo, Finale, Manifest, type Chapter } from "@/components/Cinema";
+import { Process } from "@/components/Process";
 import { media } from "@/lib/media";
 import "../fix4.css";
 import { Icon, JsonLd, Note, PostCard, Ring, TrnNotice } from "@/components/ui";
@@ -153,7 +154,7 @@ export default async function Home({ params }: { params: Promise<{ lang: Lang }>
         video={media("manifest-globe.mp4")}
         poster={media("manifest-globe.jpg")}
       />
-      <Chapters lang={lang} items={loc(lang, CHAPTERS).map((c) => ({ ...c, href: `/${lang}${c.href}` }))} cta={tx(lang, "Batafsil")} />
+      <Process lang={lang} steps={loc(lang, CHAPTERS).map((c) => ({ t: c.t, p: c.p, href: `/${lang}${c.href}` }))} cta={tx(lang, "Batafsil")} />
 
 
       <Bento lang={lang} />
