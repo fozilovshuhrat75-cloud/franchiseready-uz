@@ -6,6 +6,7 @@ import { useEffect, useRef, useState, type FormEvent } from "react";
 import { dl } from "@/lib/data";
 import type { Lang } from "@/lib/i18n";
 import { tx } from "@/lib/tx";
+import "../app/fix20.css";
 
 /* ---------- Ball shkalasi (spidometr) ---------- */
 const GAUGE = [
@@ -161,6 +162,23 @@ const QA: { k: RegExp; a: string; l?: [string, string] }[] = [
 ];
 const CHIPS = ["Franşiza sotib olişdan oldin nimani tekşiray?", "Biznesim franşizaga tayyormi?", "Aʼzolik qanday böladi?"];
 
+/* Quloqçinli operator belgisi (yordamçi avatari) */
+function HelpMark() {
+  return (
+    <svg className="hm" viewBox="0 0 48 48" aria-hidden="true" focusable="false">
+      <path className="hm-band" pathLength={1} d="M9 26v-2.5C9 15 15.7 8.5 24 8.5S39 15 39 23.5V26" />
+      <rect className="hm-cup hm-l" x="5.5" y="21.5" width="7.4" height="12.5" rx="3.3" />
+      <rect className="hm-cup hm-r" x="35.1" y="21.5" width="7.4" height="12.5" rx="3.3" />
+      <path className="hm-boom" pathLength={1} d="M38.8 34v.6c0 3.9-3.1 7-7 7h-3.6" />
+      <rect className="hm-mic" x="22.6" y="39.3" width="6.4" height="4.6" rx="2.3" />
+      <path className="hm-bub" d="M24 15.5a9.5 9.5 0 1 1-4.6 17.8l-4.4 1.4 1.4-4.1A9.5 9.5 0 0 1 24 15.5z" />
+      <circle className="hm-d" cx="19.8" cy="25" r="1.75" />
+      <circle className="hm-d" cx="24" cy="25" r="1.75" />
+      <circle className="hm-d" cx="28.2" cy="25" r="1.75" />
+    </svg>
+  );
+}
+
 export function Assistant({ lang }: { lang: Lang }) {
   const [open, setOpen] = useState(false);
   const [msgs, setMsgs] = useState<Msg[]>([{ b: true, t: tx(lang, "Salom! Franşiza, FSA standarti yoki aʼzolik haqida sörang.") }]);
@@ -183,10 +201,10 @@ export function Assistant({ lang }: { lang: Lang }) {
   return (
     <>
       <button type="button" className={`fab${open ? " on" : ""}`} data-hint={tx(lang, "Savolingiz bormi? Darhol javob beramiz")} aria-expanded={open} aria-controls="fsa-ai" onClick={() => setOpen((o) => !o)}>
-        <i aria-hidden="true" /><span>{open ? tx(lang, "Yopiş") : tx(lang, "Savol beriş")}</span>
+        <i className="sup" aria-hidden="true"><HelpMark /></i><span>{open ? tx(lang, "Yopiş") : tx(lang, "Savol beriş")}</span>
       </button>
       <div className={`panel${open ? " on" : ""}`} id="fsa-ai" role="dialog" aria-label={tx(lang, "FSA yordamçisi")} aria-hidden={!open}>
-        <div className="ph2"><b><span className="tri2" />{tx(lang, "FSA yordamçisi")}</b><button type="button" onClick={() => setOpen(false)} aria-label={tx(lang, "Yopiş")}>×</button></div>
+        <div className="ph2"><b><span className="tri2 sup"><HelpMark /></span>{tx(lang, "FSA yordamçisi")}</b><button type="button" onClick={() => setOpen(false)} aria-label={tx(lang, "Yopiş")}>×</button></div>
         <div className="msgs" ref={box} aria-live="polite">
           {msgs.map((m, k) => (
             <div key={k} className={`msg${m.b ? " bot" : ""}`}>

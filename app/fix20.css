@@ -1,0 +1,40 @@
+/* FSA yordamçisi: quloqçinli operator belgisi (SVG) */
+.hm{display:block;width:100%;height:100%;overflow:visible}
+.hm .hm-band,.hm .hm-boom{fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round}
+.hm .hm-band{stroke-width:3.3}
+.hm .hm-boom{stroke-width:2.6}
+.hm .hm-cup,.hm .hm-mic,.hm .hm-bub{fill:currentColor}
+.hm .hm-d{fill:var(--or,#ff5200)}
+.hm .hm-cup,.hm .hm-bub,.hm .hm-mic,.hm .hm-d{transform-box:fill-box;transform-origin:50% 50%}
+
+/* tugma ichida */
+.fab i.sup{color:#171717}
+.fab i.sup::before{content:none}
+.fab i.sup .hm{width:30px;height:30px}
+.fab.on i.sup .hm{display:none}
+.fab.on i.sup::before{content:""}
+.fab:hover i.sup .hm-d{animation:fsaHmType 1.1s ease-in-out infinite}
+.fab:hover i.sup .hm-d:nth-of-type(2){animation-delay:.14s}
+.fab:hover i.sup .hm-d:nth-of-type(3){animation-delay:.28s}
+
+/* panel sarlavhasidagi avatar */
+.panel .tri2.sup{width:40px;height:40px;flex:none;display:grid;place-items:center;color:#171717;background:var(--or,#ff5200);border-radius:50%}
+.panel .tri2.sup .hm{width:31px;height:31px}
+.panel .tri2.sup::after{z-index:1}
+/* panel ochilganda belgi özi çiziladi */
+.panel.on .tri2.sup .hm-band{stroke-dasharray:1;stroke-dashoffset:1;animation:fsaHmDraw .7s .12s cubic-bezier(.6,.05,.25,1) forwards}
+.panel.on .tri2.sup .hm-boom{stroke-dasharray:1;stroke-dashoffset:1;animation:fsaHmDraw .45s .62s cubic-bezier(.6,.05,.25,1) forwards}
+.panel.on .tri2.sup .hm-cup{transform:scale(0);animation:fsaHmPop .42s .36s cubic-bezier(.3,1.6,.5,1) forwards}
+.panel.on .tri2.sup .hm-r{animation-delay:.46s}
+.panel.on .tri2.sup .hm-mic{transform:scale(0);animation:fsaHmPop .35s .98s cubic-bezier(.3,1.6,.5,1) forwards}
+.panel.on .tri2.sup .hm-bub{transform:scale(0);animation:fsaHmPop .5s .2s cubic-bezier(.3,1.5,.5,1) forwards}
+.panel.on .tri2.sup .hm-d{transform:scale(0);animation:fsaHmPop .3s .7s cubic-bezier(.3,1.6,.5,1) forwards,fsaHmType 1.1s 1.2s ease-in-out 3}
+.panel.on .tri2.sup .hm-d:nth-of-type(2){animation-delay:.8s,1.34s}
+.panel.on .tri2.sup .hm-d:nth-of-type(3){animation-delay:.9s,1.48s}
+@keyframes fsaHmDraw{to{stroke-dashoffset:0}}
+@keyframes fsaHmPop{from{transform:scale(0)}to{transform:scale(1)}}
+@keyframes fsaHmType{0%,60%,100%{transform:translateY(0)}30%{transform:translateY(-2.2px)}}
+@media (prefers-reduced-motion:reduce){
+  .panel.on .tri2.sup .hm-band,.panel.on .tri2.sup .hm-boom{animation:none;stroke-dashoffset:0}
+  .panel.on .tri2.sup .hm-cup,.panel.on .tri2.sup .hm-mic,.panel.on .tri2.sup .hm-bub,.panel.on .tri2.sup .hm-d,.fab:hover i.sup .hm-d{animation:none;transform:none}
+}
