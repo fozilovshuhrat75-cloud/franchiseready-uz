@@ -1,0 +1,67 @@
+/* Apple-style glass (frosted, saturated blur, hairline light edge, inner highlight) */
+:root{
+  --gl-bg:rgba(255,255,255,.09);
+  --gl-bd:rgba(255,255,255,.22);
+  --gl-blur:blur(24px) saturate(180%);
+  --gl-sh:inset 0 1px 0 rgba(255,255,255,.28),inset 0 -1px 0 rgba(255,255,255,.06),0 18px 50px -22px rgba(0,0,0,.6);
+}
+.hx .hs,.hx .pill.pg,.hx .qchips a{position:relative}
+.hx .hs,.hx .pill.pg,.hx .qchips a,.hx-tag,.hx-float,.fab{
+  background:var(--gl-bg)!important;border:1px solid var(--gl-bd)!important;
+  -webkit-backdrop-filter:var(--gl-blur);backdrop-filter:var(--gl-blur);box-shadow:var(--gl-sh)}
+/* specular sheen on the top-left edge */
+.hx .hs::before,.hx .pill.pg::before,.hx-float::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+  background:linear-gradient(135deg,rgba(255,255,255,.16),rgba(255,255,255,0) 38%,rgba(255,255,255,0) 70%,rgba(255,255,255,.05))}
+.hx .hs{border-radius:22px;background:rgba(255,255,255,.08)!important}
+.hx .hs>*{position:relative}
+.hx .hs input,.hx .hs select{color:#fff}
+.hx .hs input::placeholder{color:rgba(255,255,255,.55)}
+.hx .hs select{border-left-color:rgba(255,255,255,.16)}
+.hx .hs select option{background:#1c1c1b;color:#fff}
+.hx .hs .btn{border-radius:16px}
+/* primary pill: bright frosted white like Apple's light glass */
+.hx .pill.pw{background:rgba(255,255,255,.9);color:#171717;border:1px solid rgba(255,255,255,.6);
+  -webkit-backdrop-filter:var(--gl-blur);backdrop-filter:var(--gl-blur);
+  box-shadow:inset 0 1px 0 #fff,0 18px 44px -18px rgba(0,0,0,.55)}
+.hx .pill.pw:hover{background:#fff}
+.hx .pill.pg:hover{background:rgba(255,255,255,.16)!important;border-color:rgba(255,255,255,.34)!important}
+.hx .qchips a{color:#f1f1ec}
+.hx .qchips a:hover{background:rgba(255,255,255,.92)!important;color:#171717}
+.hx-float .fi{box-shadow:inset 0 -1px 0 rgba(0,0,0,.08)}
+/* chat button: dark glass */
+.fab{background:rgba(28,28,27,.58)!important;border-color:rgba(255,255,255,.16)!important;color:#fff}
+:root[data-theme=dark] .fab{background:rgba(250,250,247,.74)!important;border-color:rgba(255,255,255,.5)!important;color:#171717}
+/* header: Apple nav glass instead of solid */
+header{background:color-mix(in srgb,var(--bg) 72%,transparent)!important;
+  -webkit-backdrop-filter:blur(20px) saturate(180%)!important;backdrop-filter:blur(20px) saturate(180%)!important}
+html.cx-on header{background:rgba(11,11,11,.62)!important}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+  .hx .hs,.hx .pill.pg,.hx .qchips a,.hx-tag,.hx-float,.fab{background:rgba(28,28,27,.85)!important}
+  header{background:var(--bg)!important}}
+
+/* ---- site-wide glass surfaces ---- */
+:root{--gls-bg:color-mix(in srgb,var(--card) 58%,transparent);--gls-bd:color-mix(in srgb,var(--ink) 9%,transparent);--gls-hi:rgba(255,255,255,.75)}
+html[data-theme=dark]{--gls-hi:rgba(255,255,255,.07)}
+.card,.gauge,.fbox,.hx-sheet,.dc-stage{
+  background:var(--gls-bg)!important;border:1px solid var(--gls-bd)!important;
+  -webkit-backdrop-filter:blur(22px) saturate(170%);backdrop-filter:blur(22px) saturate(170%);
+  box-shadow:inset 0 1px 0 var(--gls-hi),0 24px 60px -34px rgba(0,0,0,.28)}
+.hx-sheet{background:color-mix(in srgb,var(--card) 78%,transparent)!important;-webkit-backdrop-filter:blur(30px) saturate(180%);backdrop-filter:blur(30px) saturate(180%)}
+.hs-it{background:color-mix(in srgb,var(--soft) 55%,transparent);border:1px solid var(--gls-bd)}
+.hs-it:hover{background:color-mix(in srgb,var(--card) 80%,transparent)}
+.card:hover{box-shadow:inset 0 1px 0 var(--gls-hi),0 30px 70px -34px rgba(0,0,0,.34)}
+/* soft, static ambient light behind light sections so the glass has something to refract */
+main .band:not(.dark):not(.cx),main .paths,main .formwrap{position:relative;isolation:isolate}
+main .band:not(.dark):not(.cx)::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+  background:radial-gradient(38% 46% at 88% 18%,rgba(255,82,0,.10),transparent 70%),radial-gradient(34% 40% at 6% 86%,rgba(255,160,64,.09),transparent 70%)}
+/* dark glass panels */
+.bt,.pr-stage,.hc-card,.pr-tabs button[aria-selected=true]{
+  background:rgba(255,255,255,.045)!important;border-color:rgba(255,255,255,.11)!important;
+  -webkit-backdrop-filter:blur(22px) saturate(160%);backdrop-filter:blur(22px) saturate(160%);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.09),0 30px 70px -40px rgba(0,0,0,.8)}
+.bento-s::after,.pr-s::after{content:"";position:absolute;pointer-events:none;z-index:0;width:900px;aspect-ratio:1;border-radius:50%;
+  background:radial-gradient(closest-side,rgba(255,82,0,.16),transparent)}
+.bento-s::after{left:-300px;bottom:-200px}
+.pr-s{position:relative;overflow:clip}
+.pr-s::after{right:-320px;top:10%}
+.bento-s>.w,.pr-s>.w{position:relative;z-index:1}
