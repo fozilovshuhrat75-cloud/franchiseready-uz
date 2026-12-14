@@ -1,0 +1,102 @@
+export const LANGS = ["uz", "ru", "en"] as const;
+export type Lang = (typeof LANGS)[number];
+export const isLang = (l: string): l is Lang => (LANGS as readonly string[]).includes(l);
+
+const D = {
+  home: ["Bosh sahifa", "Главная", "Home"],
+  rating: ["Franshiza reytingi", "Рейтинг франшиз", "Franchise rating"],
+  ratingShort: ["Reyting", "Рейтинг", "Rating"],
+  compare: ["Solishtirish", "Сравнение", "Compare"],
+  about: ["Biz haqimizda", "О нас", "About"],
+  standards: ["Standartlar", "Стандарты", "Standards"],
+  research: ["Bozor tadqiqoti", "Исследование рынка", "Market research"],
+  researchShort: ["Tadqiqot", "Исследование", "Research"],
+  membership: ["A'zolik", "Членство", "Membership"],
+  services: ["Xizmatlar", "Услуги", "Services"],
+  news: ["Yangiliklar", "Новости", "News"],
+  contact: ["Aloqa", "Контакты", "Contact"],
+  check: ["Franshiza tekshiruvi", "Проверка франшизы", "Franchise check"],
+  privacy: ["Maxfiylik siyosati", "Политика конфиденциальности", "Privacy policy"],
+  apply: ["Ariza qoldirish", "Оставить заявку", "Apply"],
+  join: ["A'zo bo'lish", "Стать членом", "Become a member"],
+  search: ["Qidirish", "Найти", "Search"],
+  heroT: ["Franshizani sotib olishdan oldin bahosini ko'ring", "Узнайте оценку франшизы до покупки", "See a franchise's score before you buy"],
+  heroL: [
+    "FSA franshizalarni 10 ta ochiq mezon bo'yicha mustaqil baholaydi: investitsiya, qoplanish muddati, shartnoma, qo'llab-quvvatlash. Ball, daraja va xavflar — hammasi bir sahifada.",
+    "FSA независимо оценивает франшизы по 10 открытым критериям: инвестиции, окупаемость, договор, поддержка. Балл, уровень и риски — на одной странице.",
+    "FSA independently scores franchises on 10 open criteria: investment, payback, contract, support. Score, grade and risks on one page.",
+  ],
+  name: ["Ism", "Имя", "Name"],
+  phone: ["Telefon", "Телефон", "Phone"],
+  who: ["Siz kimsiz", "Кто вы", "You are"],
+  comment: ["Izoh", "Комментарий", "Comment"],
+  oFrz: ["Franchayzer", "Франчайзер", "Franchisor"],
+  oInv: ["Investor", "Инвестор", "Investor"],
+  oOth: ["Boshqa", "Другое", "Other"],
+  send: ["Yuborish", "Отправить", "Send"],
+  sending: ["Yuborilmoqda…", "Отправка…", "Sending…"],
+  req: ["Majburiy maydon", "Обязательное поле", "Required field"],
+  badPhone: ["Raqamni to'liq kiriting", "Введите номер полностью", "Enter the full number"],
+  badMail: ["Email noto'g'ri", "Неверный email", "Invalid email"],
+  sendErr: ["Yuborib bo'lmadi. Telegram orqali yozing.", "Не удалось отправить. Напишите в Telegram.", "Could not send. Please message us on Telegram."],
+  consent: ["Yuborish orqali maxfiylik siyosatiga rozilik bildirasiz.", "Отправляя, вы соглашаетесь с политикой конфиденциальности.", "By sending you agree to the privacy policy."],
+  formT: ["Ariza qoldiring — 1 ish kunida bog'lanamiz", "Оставьте заявку — свяжемся в течение 1 рабочего дня", "Leave a request — we reply within 1 business day"],
+  more: ["Batafsil", "Подробнее", "Learn more"],
+  showMore: ["Yana ko'rsatish", "Показать ещё", "Show more"],
+  all: ["Barchasi", "Все", "All"],
+  cnews: ["Yangiliklar", "Новости", "News"],
+  carticles: ["Maqolalar", "Статьи", "Articles"],
+  cevents: ["Tadbirlar", "Мероприятия", "Events"],
+  dlPdf: ["PDF yuklab olish", "Скачать PDF", "Download PDF"],
+  copy: ["Nusxa olish", "Копировать", "Copy"],
+  copied: ["Nusxa olindi", "Скопировано", "Copied"],
+  pages: ["Sahifalar", "Страницы", "Pages"],
+  moreP: ["Qo'shimcha", "Дополнительно", "More"],
+  contacts: ["Kontaktlar", "Контакты", "Contacts"],
+  addr: ["Toshkent sh., Shota Rustaveli ko'chasi, 142, 26A-uy", "г. Ташкент, ул. Шота Руставели, 142, дом 26A", "142 Shota Rustaveli St., bldg 26A, Tashkent"],
+  ftAbout: [
+    "Franshiza Standartlari Assotsiatsiyasi — Markaziy Osiyo uchun ochiq franshiza standarti va mustaqil reyting.",
+    "Ассоциация стандартов франчайзинга — открытый стандарт и независимый рейтинг франшиз Центральной Азии.",
+    "Franchise Standards Association — an open standard and independent franchise rating for Central Asia.",
+  ],
+  trn: ["", "Полный перевод страницы будет добавлен на этапе контента; ниже — текст на узбекском.", "The full translation will be added at the content stage; the text below is in Uzbek."],
+  thanks: ["Rahmat! Arizangiz qabul qilindi", "Спасибо! Заявка принята", "Thank you! Your request was received"],
+  back: ["Bosh sahifaga", "На главную", "Back to home"],
+  nf: ["Sahifa topilmadi", "Страница не найдена", "Page not found"],
+  sample: ["Namuna ma'lumot", "Примерные данные", "Sample data"],
+  share: ["Ulashish", "Поделиться", "Share"],
+  related: ["O'xshash maqolalar", "Похожие статьи", "Related articles"],
+  themeLight: ["Kun", "День", "Day"],
+  themeMorning: ["Tong", "Утро", "Morning"],
+  themeDark: ["Tun", "Ночь", "Night"],
+  menu: ["Menyu", "Меню", "Menu"],
+} as const;
+
+export type Key = keyof typeof D;
+const IDX: Record<Lang, number> = { uz: 0, ru: 1, en: 2 };
+export const t = (lang: Lang, k: Key): string => D[k][IDX[lang]] || D[k][0];
+export const tr = (lang: Lang) => (k: Key) => t(lang, k);
+
+const MONTHS: Record<Lang, string[]> = {
+  uz: ["yanvar", "fevral", "mart", "aprel", "may", "iyun", "iyul", "avgust", "sentabr", "oktabr", "noyabr", "dekabr"],
+  ru: ["января", "февраля", "марта", "апреля", "мая", "июня", "июля", "августа", "сентября", "октября", "ноября", "декабря"],
+  en: ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"],
+};
+export const fmtDate = (lang: Lang, iso: string) => {
+  const [y, m, d] = iso.split("-").map(Number);
+  const M = MONTHS[lang][m - 1];
+  return lang === "en" ? `${M} ${d}, ${y}` : lang === "ru" ? `${d} ${M} ${y}` : `${d}-${M}, ${y}`;
+};
+
+export const NAV: { k: Key; short?: Key; href: string }[] = [
+  { k: "rating", short: "ratingShort", href: "/rating" },
+  { k: "standards", href: "/standards" },
+  { k: "research", short: "researchShort", href: "/research" },
+  { k: "services", href: "/services" },
+  { k: "membership", href: "/membership" },
+  { k: "news", href: "/news" },
+  { k: "about", href: "/about" },
+  { k: "contact", href: "/contact" },
+];
+
+export const SITE = process.env.NEXT_PUBLIC_SITE_URL || "https://fsa.uz";

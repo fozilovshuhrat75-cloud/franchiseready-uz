@@ -1,0 +1,122 @@
+import Link from "next/link";
+import type { ReactNode } from "react";
+import { type Franchise, levelOf, usd, type NewsItem } from "@/lib/data";
+import { type Lang, t, fmtDate } from "@/lib/i18n";
+import { CompareButton } from "./Compare";
+
+export const Crumb = ({ lang, trail }: { lang: Lang; trail: [string, string?][] }) => (
+  <nav className="crumb" aria-label="Breadcrumb">
+    <Link href={`/${lang}`}>{t(lang, "home")}</Link>
+    {trail.map(([label, href], i) => (
+      <span key={i} style={{ display: "contents" }}>
+        <span aria-hidden="true">/</span>
+        {href ? <Link href={`/${lang}${href}`}>{label}</Link> : <span aria-current="page">{label}</span>}
+      </span>
+    ))}
+  </nav>
+);
+
+export const Deco = () => (
+  <svg className="deco" viewBox="0 0 340 340" aria-hidden="true">
+    {[0, 1, 2, 3].map((k) => (
+      <path key={k} d={`M${120 + k * 48} 340 L${300 + k * 48} 0 L${336 + k * 48} 0 L${156 + k * 48} 340Z`} fill="#FF5200" opacity={0.18 + k * 0.2} />
+    ))}
+  </svg>
+);
+
+export const PageHead = ({ lang, title, lead, trail, children }: { lang: Lang; title: string; lead?: string; trail?: [string, string?][]; children?: ReactNode }) => (
+  <section className="ph-h">
+    <Deco />
+    <div className="w">
+      <Crumb lang={lang} trail={trail || [[title]]} />
+      <h1>{title}</h1>
+      {lead && <p className="lead">{lead}</p>}
+      {children}
+    </div>
+  </section>
+);
+
+export const TrnNotice = ({ lang }: { lang: Lang }) =>
+  lang === "uz" ? null : (
+    <div className="trn">
+      <div className="w">{t(lang, "trn")}</div>
+    </div>
+  );
+
+const IC: Record<string, ReactNode> = {
+  cert: (<><path d="M12 15a6 6 0 1 0 0-12 6 6 0 0 0 0 12Z" /><path d="M8.5 13.5 7 22l5-3 5 3-1.5-8.5" /></>),
+  audit: (<><path d="M9 11l3 3 8-8" /><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9" /></>),
+  talk: <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2Z" />,
+  search: (<><circle cx="11" cy="11" r="7" /><path d="m21 21-4.3-4.3" /></>),
+  learn: (<><path d="M22 10 12 5 2 10l10 5 10-5Z" /><path d="M6 12v5c3 2 9 2 12 0v-5" /></>),
+  chart: (<><path d="M3 3v18h18" /><path d="M8 17V9M13 17V5M18 17v-6" /></>),
+};
+export const Icon = ({ k }: { k: string }) => (
+  <div className="ic">
+    <svg viewBox="0 0 24 24" aria-hidden="true">{IC[k]}</svg>
+  </div>
+);
+
+export const Ring = ({ f, xl }: { f: Franchise; xl?: boolean }) => (
+  <span className={`ring g${f.gk}${xl ? " xl" : ""}`} style={{ ["--p" as string]: f.sc }} aria-label={`${f.sc} / 100`}>
+    <b>
+      {f.sc}
+      {xl && <small>/ 100</small>}
+    </b>
+  </span>
+);
+
+export const Grade = ({ f }: { f: Franchise }) => (
+  <span className={`gr g${f.gk}`}>{f.g === "—" ? "Mos emas" : `${f.g} · ${levelOf(f).n}`}</span>
+);
+
+export const BrandCard = ({ f, lang }: { f: Franchise; lang: Lang }) => (
+  <article className="card fc">
+    <Link className="cover" href={`/${lang}/rating/${f.id}`} aria-label={f.n} />
+    <div className="top">
+      <span className="blogo">{f.ini}</span>
+      <div>
+        <h3>{f.n}</h3>
+        <p><span className="sec">{f.s}</span><span className="city">{f.c}</span></p>
+      </div>
+      <Ring f={f} />
+    </div>
+    <div className="fm">
+      <div><span>Investitsiya</span><b>{usd(f.inv)}</b></div>
+      <div><span>Qoplanish</span><b>{f.pay} oy</b></div>
+      <div><span>Nuqtalar</span><b>{f.loc}</b></div>
+    </div>
+    <div className="ft2">
+      <Grade f={f} />
+      <CompareButton id={f.id} label={t(lang, "compare")} />
+    </div>
+  </article>
+);
+
+export const Thumb = ({ h, i = 0 }: { h: number; i?: number }) => (
+  <svg viewBox="0 0 400 250" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <rect width="400" height="250" fill={i % 2 ? "#171717" : "#262624"} />
+    {[0, 1, 2, 3, 4].map((k) => (
+      <path key={k} d={`M${180 + k * 46} 250 L${330 + k * 46} 0 L${376 + k * 46} 0 L${226 + k * 46} 250Z`} fill={`hsl(${h} 100% ${28 + k * 7}%)`} />
+    ))}
+    <path d="M60 190 L104 100 L148 190Z" fill="#FF5200" />
+  </svg>
+);
+
+export const PostCard = ({ n, i, lang }: { n: NewsItem; i: number; lang: Lang }) => (
+  <Link className="post" href={`/${lang}/news/${n.s}`}>
+    <div className="thumb"><Thumb h={n.h} i={i} /></div>
+    <div className="meta">
+      <span className={`chip${n.c === "events" ? " o" : ""}`}>{t(lang, `c${n.c}` as "cnews")}</span>
+      <time dateTime={n.d}>{fmtDate(lang, n.d)}</time>
+    </div>
+    <h3>{n.t}</h3>
+    <p className="mut" style={{ margin: 0 }}>{n.x}</p>
+  </Link>
+);
+
+export const Note = ({ children }: { children: ReactNode }) => <p className="note">{children}</p>;
+
+export const JsonLd = ({ data }: { data: object }) => (
+  <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(data).replace(/</g, "\\u003c") }} />
+);
