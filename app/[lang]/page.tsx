@@ -21,17 +21,6 @@ const CHAPTERS: Chapter[] = [
   { t: "Sertifikat", v: "cert", alt: "FSA sertifikati", href: "/membership", p: "A, B yoki C darajali sertifikat beriladi va har yili qayta tekşiriladi. Investor buni bir bosişda tekşira oladi." },
 ];
 
-const HUB_L: [string, string][] = [
-  ["Hujjatlar tahlili", "Şartnoma, P&L, franşiza paketi"],
-  ["Moliyaviy model", "Investitsiya, qoplaniş, marja"],
-  ["Joyida audit", "Nuqtalar va françayzilar bilan suhbat"],
-];
-const HUB_R: [string, string][] = [
-  ["10 mezon böyiça ball", "100 ballik oçiq şkala"],
-  ["Reyting va sertifikat", "A, B, C darajalari"],
-  ["Yillik monitoring", "Daraja har yili qayta tasdiqlanadi"],
-];
-
 const RES: [string, string, string, string][] = [
   ["Qöllanma", "Franşiza şartnomasida nimani tekşiriş kerak", "Imzolaşdan oldin investor beradigan asosiy savollar.", "PDF · 12 bet"],
   ["Şablon", "Franşiza paketining minimal tarkibi", "Françayzer investorga beradigan hujjatlar röyxati.", "DOCX · tahrirlanadi"],
@@ -106,6 +95,38 @@ export default async function Home({ params }: { params: Promise<{ lang: Lang }>
         </div>
       </section>
 
+
+      <section className="w paths" aria-labelledby="paths-h">
+        <div className="paths-hd">
+          <div className="kick">{tx(lang, "Siz kimsiz?")}</div>
+          <h2 id="paths-h">{tx(lang, "Yölingizni tanlang — qolganini biz körsatamiz")}</h2>
+        </div>
+        <div className="paths-g">
+          <article className="path inv">
+            <div className="path-top"><span className="path-ic" aria-hidden="true">↗</span><span className="path-tag">{tx(lang, "Investorlarga")}</span></div>
+            <h3>{tx(lang, "Franşiza sotib olmoqçiman")}</h3>
+            <p>{tx(lang, "Pulni tikişdan oldin franşizaning haqiqiy holatini biling.")}</p>
+            <ol>
+              <li><Link href={`/${lang}/rating`}><em>1</em><span><b>{tx(lang, "Reytingdan tanlang")}</b><small>{tx(lang, "Ball, daraja va asosiy raqamlar")}</small></span><i aria-hidden="true">→</i></Link></li>
+              <li><Link href={`/${lang}/check`}><em>2</em><span><b>{tx(lang, "Qoplanişni hisoblang")}</b><small>{tx(lang, "Kalkulyator va 10 savollik bepul test")}</small></span><i aria-hidden="true">→</i></Link></li>
+              <li><Link href={`/${lang}/services`}><em>3</em><span><b>{tx(lang, "Ekspertga tekşirtiring")}</b><small>{tx(lang, "Sotib olişdan oldin mustaqil xulosa")}</small></span><i aria-hidden="true">→</i></Link></li>
+            </ol>
+            <Link className="btn b1 arrow" href={`/${lang}/rating`}>{tx(lang, "Reytingni oçiş")}</Link>
+          </article>
+          <article className="path frz">
+            <div className="path-top"><span className="path-ic" aria-hidden="true">★</span><span className="path-tag">{tx(lang, "Françayzerlarga")}</span></div>
+            <h3>{tx(lang, "Franşiza sotaman")}</h3>
+            <p>{tx(lang, "Brendingiz sifatini mustaqil tasdiqlang va investorlar işonçini qozoning.")}</p>
+            <ol>
+              <li><Link href={`/${lang}/standards`}><em>1</em><span><b>{tx(lang, "Standartni örganing")}</b><small>{tx(lang, "10 mezon, 100 ball, darajalar")}</small></span><i aria-hidden="true">→</i></Link></li>
+              <li><Link href={`/${lang}/services`}><em>2</em><span><b>{tx(lang, "Baholaşdan öting")}</b><small>{tx(lang, "Hujjatlar, moliya va joyida audit")}</small></span><i aria-hidden="true">→</i></Link></li>
+              <li><Link href={`/${lang}/membership`}><em>3</em><span><b>{tx(lang, "Sertifikat va reyting")}</b><small>{tx(lang, "A, B yoki C daraja, reytingda brend sahifasi")}</small></span><i aria-hidden="true">→</i></Link></li>
+            </ol>
+            <ApplyButton className="btn b3 arrow" source={tx("uz", "Boş sahifa — françayzer")} title={tx(lang, "Brendimni baholatiş")}>{tx(lang, "Brendimni baholatiş")}</ApplyButton>
+          </article>
+        </div>
+      </section>
+
       <div className="tick" aria-hidden="true">
         <div className="tick-in">
           {[...dl(lang).FRANCHISES, ...dl(lang).FRANCHISES].map((f, i) => (
@@ -133,28 +154,6 @@ export default async function Home({ params }: { params: Promise<{ lang: Lang }>
       />
       <Chapters lang={lang} items={loc(lang, CHAPTERS).map((c) => ({ ...c, href: `/${lang}${c.href}` }))} cta={tx(lang, "Batafsil")} />
 
-      <section className="w hub" aria-labelledby="hub-h">
-        <div className="hub-in">
-          <div className="hub-hd">
-            <div className="kick">{tx(lang, "Bitta tizim")}</div>
-            <h2 id="hub-h">{tx(lang, "Franşizaning töliq bahosi — bitta joyda")}</h2>
-            <p>{tx(lang, "Hujjatlardan tortib joyidagi auditgaça: har bir bosqiç bitta standart böyiça ölçanadi va oçiq ballga aylanadi.")}</p>
-          </div>
-          <div className="hub-map">
-            <svg className="hub-lines" viewBox="0 0 1000 360" preserveAspectRatio="none" aria-hidden="true">
-              {[60, 180, 300].map((y) => <path key={`l${y}`} d={`M375 ${y} C 425 ${y}, 405 180, 440 180`} />)}
-              {[60, 180, 300].map((y) => <path key={`r${y}`} d={`M625 ${y} C 575 ${y}, 595 180, 560 180`} />)}
-            </svg>
-            <ul className="hub-col">
-              {loc(lang, HUB_L).map(([h, p]) => <li key={h}><b>{h}</b><span>{p}</span></li>)}
-            </ul>
-            <div className="hub-core"><span className="hub-logo"><Logo height={18} /></span><small>{tx(lang, "Standart FSA-1")}</small></div>
-            <ul className="hub-col">
-              {loc(lang, HUB_R).map(([h, p]) => <li key={h}><b>{h}</b><span>{p}</span></li>)}
-            </ul>
-          </div>
-        </div>
-      </section>
 
       <section className="band">
         <div className="w">
@@ -171,22 +170,6 @@ export default async function Home({ params }: { params: Promise<{ lang: Lang }>
         <div className="w"><CertCheck lang={lang} /></div>
       </section>
 
-      <section className="band">
-        <div className="w aud">
-          <div className="a1">
-            <h3 style={{ fontSize: "clamp(24px,2.6vw,32px)" }}>{tx(lang, "Françayzerlar uçun")}</h3>
-            <p>{tx(lang, "Brendingiz franşizaga tayyorligini mustaqil tasdiqlang.")}</p>
-            <ul><li>{tx(lang, "Standartga moslik böyiça baholaş va sertifikat")}</li><li>{tx(lang, "Reytingda işonçli brend sifatida çiqiş")}</li><li>{tx(lang, "Franşiza paketi va şartnoma böyiça audit")}</li></ul>
-            <ApplyButton className="btn b3 arrow" source={tx(lang, "Boş sahifa — françayzer")} title={tx(lang, "Brendimni baholatiş")}>{tx(lang, "Brendimni baholatiş")}</ApplyButton>
-          </div>
-          <div className="a2">
-            <h3 style={{ fontSize: "clamp(24px,2.6vw,32px)" }}>{tx(lang, "Investorlar uçun")}</h3>
-            <p style={{ color: "#bdbdb8" }}>{tx(lang, "Franşizani sotib olişdan oldin xavflarni köring.")}</p>
-            <ul><li>{tx(lang, "Oçiq reyting va 10 mezon böyiça ballar")}</li><li>{tx(lang, "3 tagaça franşizani yonma-yon soliştiriş")}</li><li>{tx(lang, "Bepul onlayn test: franşizani özingiz baholang")}</li></ul>
-            <Link className="btn b1 arrow" href={`/${lang}/check`}>{t(lang, "check")}</Link>
-          </div>
-        </div>
-      </section>
 
       <section className="band soft">
         <div className="w mkt">
