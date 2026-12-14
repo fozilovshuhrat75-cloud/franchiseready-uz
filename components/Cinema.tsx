@@ -60,7 +60,8 @@ export function Manifest({ text, accent, by, video, poster }: { text: string; ac
   const ref = useRef<HTMLElement>(null);
   const p = useProgress(ref);
   const words = text.split(" ");
-  const lit = p * (words.length + 2);
+  // every word is fully lit by the time the quote reaches the middle of the screen
+  const lit = Math.min(1, p / 0.5) * (words.length + 1);
   /* header turns dark while a cinematic section is under it */
   useEffect(() => {
     const root = document.documentElement;
