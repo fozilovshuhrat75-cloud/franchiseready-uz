@@ -13,7 +13,7 @@ const REVEAL = [
 const COUNT = ".stat b, .kpi b, .kv b, .lv b, .tier .pr, .res-score, .cert .sc b";
 const TILT = ".fc, a.card, .tier, .aud>div, .chart, .lb";
 /* orange spotlight that follows the pointer (inner pages) */
-const SPOT = ".rs-card, .rs-k, .rs-t, .ab-s, .ab-v, .ab-doc, .ab-why>*, .ab-ifa-c, .st-wc, .st-l, .st-it, .st-ps, .st-kp>div, .st-rep, div.card";
+const SPOT = ".rs-card, .rs-k, .rs-t, .ab-s, .ab-v, .ab-doc, .ab-why>*, .ab-ifa-c, .st-wc, .st-l, .st-it, .st-ps, .st-kp>div, .st-rep, .ip-path, .ip-svc, .ip-tier, .ip-tile, .ip-fbox, div.card";
 
 function stagger(el: Element) {
   const p = el.parentElement;
