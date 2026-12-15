@@ -6,3 +6,6 @@
 .st-ps::after{inset:-14px -6px;border-radius:24px}
 /* dark-surface cards get a stronger glow */
 :is(.rs-dark,.ab-dark,.st-dark,.st-hero,.cx) :is(.rs-card,.rs-k,.rs-t,.ab-v,.ab-ifa-c,.st-kp>div)::after{background:radial-gradient(360px circle at var(--mx,50%) var(--my,50%),rgba(255,82,0,.24),rgba(255,82,0,.07) 40%,transparent 66%)}
+/* gradient-text headings: give glyphs room above/below so accents and tall letters are never clipped */
+:is(.ip-hin,.st-hin,.ab-hin,.hx,.rs-hin) h1 em{padding-top:.16em;margin-top:-.16em;padding-bottom:.14em;margin-bottom:-.14em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.ph-h h1 .wd{padding-top:.14em;margin-top:-.14em}
