@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NIKOZA — ayollar kiyim do'koni</title>
+<link rel="artifact-thumbnail" href="thumb.jpg">
+<meta name="claude:search" content="NIKOZA ayollar kiyim do'konining internet-do'koni: Blender Cycles'da render qilingan 3D do'kon bo'ylab scroll orqali sayohat, kiyimlar ustida narx yorliqlari, ilgichdagi kolleksiya reyli, katalog, mahsulot oynasi va savat. Qaymoq, oltin va shokolad ranglarida nafis moda sayti, lookbook va onlayn magazin.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:wght@300;400;500;600;700&family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500&family=Pinyon+Script&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="promo"><div class="promo-track"><span>Toshkent bo'ylab bepul yetkazib berish — 500 000 so'mdan ortiq xaridlarda</span><span>✦</span><span>Kuz kolleksiyasi do'konda va saytda</span><span>✦</span><span>Kiyinish xonasida sinab ko'ring, 14 kun ichida qaytarish</span><span>✦</span><span>Toshkent bo'ylab bepul yetkazib berish — 500 000 so'mdan ortiq xaridlarda</span><span>✦</span><span>Kuz kolleksiyasi do'konda va saytda</span><span>✦</span><span>Kiyinish xonasida sinab ko'ring, 14 kun ichida qaytarish</span><span>✦</span></div></div>
+
+<header class="hdr" id="hdr">
+  <div class="hdr-in">
+    <button class="icon-btn burger" id="burger" aria-label="Menyu"><svg viewBox="0 0 24 24"><path d="M3 7h18M3 12h18M3 17h12"/></svg></button>
+    <nav class="nav" aria-label="Asosiy">
+      <a href="#tour">3D do'kon</a>
+      <a href="#kolleksiya">Yangi kolleksiya</a>
+      <a href="#katalog">Katalog</a>
+      <a href="#look">Obrazlar</a>
+      <a href="#aloqa">Do'kon</a>
+    </nav>
+    <a class="logo" href="#tour" aria-label="NIKOZA bosh sahifa"><img src="assets/brand/logo_choc.webp" alt="NIKOZA"></a>
+    <div class="hdr-act">
+      <button class="icon-btn" id="openSearch" aria-label="Qidiruv"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button>
+      <button class="icon-btn" id="openFav" aria-label="Sevimlilar"><svg viewBox="0 0 24 24"><path d="M12 20.3 4.9 13.4C3 11.6 2.5 10.5 2.5 8.7 2.5 6 4.6 4 7.2 4c1.9 0 3.4.9 4.8 2.7C13.4 4.9 14.9 4 16.8 4c2.6 0 4.7 2 4.7 4.7 0 1.8-.5 2.9-2.4 4.7z"/></svg><b class="cnt" id="favCnt">0</b></button>
+      <button class="icon-btn" id="openCart" aria-label="Savat"><svg viewBox="0 0 24 24"><path d="M5 8h14l-1.2 11.2a2 2 0 0 1-2 1.8H8.2a2 2 0 0 1-2-1.8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><b class="cnt" id="cartCnt">0</b></button>
+    </div>
+  </div>
+</header>
+
+<!-- ============ 3D TOUR ============ -->
+<section id="tour" class="tour" aria-label="3D do'kon bo'ylab sayohat">
+  <div class="stage" id="stage">
+    <canvas id="tourCanvas"></canvas>
+    <div class="shade"></div>
+    <div class="hot-layer" id="hotLayer"></div>
+
+    <div class="intro" id="intro">
+      <p class="script">Nafislik shu yerdan boshlanadi</p>
+      <h1><img src="assets/brand/logo_cream.webp" alt="NIKOZA"></h1>
+      <p class="intro-sub">Do'konimizga xush kelibsiz. Pastga aylantiring: kamera zal bo'ylab yuradi, har bir kiyim ustida narxi turadi.</p>
+      <div class="intro-cta">
+        <button class="btn gold" id="startTour">Do'konga kirish</button>
+        <a class="btn ghost-light" href="#kolleksiya">Kolleksiyani ko'rish</a>
+      </div>
+      <div class="scroll-hint"><span></span>aylantiring</div>
+    </div>
+
+    <div class="chapter" id="chapter"><small id="chapNo">01 / 06</small><strong id="chapName">Kirish</strong><span id="chapText">Yorug' vitrina va ochiq zal</span></div>
+    <nav class="chap-dots" id="chapDots" aria-label="Zonalar"></nav>
+    <div class="tour-progress"><i id="tourBar"></i></div>
+    <a class="skip" href="#kolleksiya">Sayohatni o'tkazib yuborish ↓</a>
+    <div class="loader" id="loader"><div><img src="assets/brand/logo_gold.webp" alt=""><p id="loadTxt">3D do'kon yuklanmoqda… 0%</p><i><b id="loadBar"></b></i></div></div>
+  </div>
+</section>
+
+<!-- ============ VALUES STRIP ============ -->
+<section class="perks" aria-label="Afzalliklar">
+  <div class="wrap perks-in">
+    <div><svg viewBox="0 0 24 24"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7z"/><circle cx="7" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/></svg><p><b>Bepul yetkazish</b>500 000 so'mdan ortiq xaridda, Toshkent bo'ylab 1 kunda</p></div>
+    <div><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.3-5.6M4 4v4h4"/></svg><p><b>14 kun qaytarish</b>Yorlig'i saqlangan kiyim pulini to'liq qaytaramiz</p></div>
+    <div><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M3 10h18M7 15h4"/></svg><p><b>Qulay to'lov</b>Click, Payme, Uzum yoki yetkazilganda naqd</p></div>
+    <div><svg viewBox="0 0 24 24"><path d="M12 3 14 9l6 .5-4.6 4 1.4 6L12 16.4 7.2 19.5l1.4-6L4 9.5 10 9z"/></svg><p><b>Nafis sifat</b>Tabiiy matolar, puxta tikuv, har bir chok tekshiriladi</p></div>
+  </div>
+</section>
+
+<!-- ============ RAIL ============ -->
+<section id="kolleksiya" class="rail-sec">
+  <div class="wrap sec-head">
+    <div>
+      <p class="eyebrow">Yangi kolleksiya · Kuz 2026</p>
+      <h2>Ilgichdan tanlang</h2>
+    </div>
+    <div class="rail-nav">
+      <button class="round" id="railPrev" aria-label="Oldingi">←</button>
+      <button class="round" id="railNext" aria-label="Keyingi">→</button>
+    </div>
+  </div>
+  <div class="rail-wrap">
+    <div class="rail-bar"></div>
+    <div class="rail" id="rail" tabindex="0" aria-label="Kolleksiya reyli"></div>
+  </div>
+  <div class="wrap rail-foot" id="railFoot">
+    <div class="rf-name" id="rfName">Terra ko'ylagi</div>
+    <div class="rf-meta" id="rfMeta">Krep · Terrakota</div>
+    <div class="rf-price price" id="rfPrice">589 000 so'm</div>
+    <button class="btn dark" id="rfOpen">Batafsil ko'rish</button>
+  </div>
+</section>
+
+<!-- ============ MARQUEE ============ -->
+<section class="loop-sec" aria-label="Eng ko'p sotilganlar">
+  <div class="wrap"><p class="eyebrow light">Eng ko'p sotilganlar</p><h2 class="light">Hammaning sevimlisi</h2></div>
+  <div class="loop"><div class="loop-track" id="loopTrack"></div></div>
+</section>
+
+<!-- ============ CATALOG ============ -->
+<section id="katalog" class="cat-sec">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><p class="eyebrow">Katalog</p><h2>Barcha kiyimlar</h2></div>
+      <label class="sort">Saralash
+        <select id="sort">
+          <option value="new">Avval yangilari</option>
+          <option value="asc">Arzonroq</option>
+          <option value="desc">Qimmatroq</option>
+        </select>
+      </label>
+    </div>
+    <div class="chips" id="chips" role="tablist"></div>
+    <div class="grid" id="grid"></div>
+  </div>
+</section>
+
+<!-- ============ TOTAL LOOK ============ -->
+<section id="look" class="look-sec">
+  <div class="wrap look-in">
+    <div class="look-art" id="lookArt"></div>
+    <div class="look-info">
+      <p class="eyebrow light">Total look</p>
+      <h2 class="light">Kuz oqshomi obrazi</h2>
+      <p class="muted-l">Stilistlarimiz tanlagan to'plam: karamel trench, shoyi bluzka va asal rang plise yubka. Bir bosishda butun obrazni savatga qo'shing.</p>
+      <ul class="look-list" id="lookList"></ul>
+      <div class="look-total"><span>Obraz narxi</span><b class="price" id="lookTotal"></b></div>
+      <button class="btn gold wide" id="lookAdd">Butun obrazni savatga</button>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ZONES ============ -->
+<section id="zonalar" class="zones-sec">
+  <div class="wrap">
+    <div class="sec-head"><div><p class="eyebrow">Do'kon ichida</p><h2>Har bir zona — alohida tajriba</h2></div></div>
+    <div class="zones" id="zones"></div>
+  </div>
+</section>
+
+<!-- ============ ABOUT ============ -->
+<section id="haqida" class="about-sec">
+  <div class="wrap about-in">
+    <div>
+      <p class="script big">Nafislik shu yerdan boshlanadi</p>
+      <p class="lead">NIKOZA — zamonaviy ayollar uchun kiyim do'koni. Logotipimizdagi nafis “n” harfi brendning boshlanish nuqtasi: har bir ko'ylak, abaya va ro'mol kundalik hayotga nafislik olib kirish uchun tanlanadi.</p>
+      <div class="stats">
+        <div><b>6</b><span>zona: kassa, zal, fasl, foto, kiyinish, aksessuar</span></div>
+        <div><b>15+</b><span>yangi model shu mavsumda</span></div>
+        <div><b>14</b><span>kun ichida bemalol qaytarish</span></div>
+      </div>
+    </div>
+    <img class="about-img" src="assets/zones/kassa.jpg" alt="NIKOZA kassa zonasi va logo devori" loading="lazy">
+  </div>
+</section>
+
+<!-- ============ CONTACT ============ -->
+<section id="aloqa" class="contact-sec">
+  <div class="wrap contact-in">
+    <div class="hours">
+      <p class="eyebrow">Ish vaqti · Время работы</p>
+      <div class="hrs"><b>10:00</b><span>—</span><b>22:00</b></div>
+      <p>Har kuni, dam olish kunlarisiz</p>
+      <ul class="contacts">
+        <li><svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><div><b>+998 90 123 45 67</b><span>Qo'ng'iroq va Telegram</span></div></li>
+        <li><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1"/></svg><div><b>@nikoza.uz</b><span>Instagram: yangi kelganlar har kuni</span></div></li>
+        <li><svg viewBox="0 0 24 24"><path d="m21 4-18 7 6 2 2 6 3-4 5 4z"/></svg><div><b>@nikoza_uz</b><span>Telegram kanal</span></div></li>
+      </ul>
+      <p class="note">Kontaktlar brendbukdagi namunaviy ma'lumot, haqiqiysiga almashtiriladi.</p>
+    </div>
+    <div class="map">
+      <svg viewBox="0 0 600 420" aria-label="Do'kon xaritasi" role="img">
+        <rect width="600" height="420" fill="#f3ead8"/>
+        <path d="M0 300 C150 280 260 330 600 250" stroke="#cfe0c4" stroke-width="40" fill="none"/>
+        <g stroke="#fffaf0" stroke-width="16" fill="none" stroke-linecap="round"><path d="M-10 120H610"/><path d="M180 -10V430"/><path d="M420 -10 380 430"/><path d="M-10 360 610 330"/></g>
+        <g stroke="#fffaf0" stroke-width="7" fill="none"><path d="M60 -10 90 430"/><path d="M300 -10V430"/><path d="M-10 220H610"/><path d="M520 -10 500 430"/></g>
+        <g fill="#e8dcc6"><rect x="200" y="135" width="80" height="70" rx="6"/><rect x="320" y="140" width="80" height="62" rx="6"/><rect x="200" y="240" width="80" height="90" rx="6"/><rect x="100" y="30" width="60" height="75" rx="6"/><rect x="440" y="240" width="140" height="70" rx="6"/><rect x="320" y="20" width="85" height="82" rx="6"/></g>
+        <g transform="translate(300 170)"><circle r="34" fill="#dea06e" opacity=".25"/><path d="M0 18c-10-14-18-22-18-32a18 18 0 0 1 36 0c0 10-8 18-18 32z" fill="#492013"/><circle cy="-14" r="6" fill="#fff9e8"/></g>
+        <text x="330" y="148" font-family="Google Sans Flex, sans-serif" font-weight="600" font-size="18" fill="#492013">NIKOZA</text>
+      </svg>
+      <div class="map-card">
+        <b>NIKOZA do'koni</b>
+        <span>Toshkent shahri · aniq manzil qo'shiladi</span>
+        <a class="btn dark sm" href="https://maps.google.com/?q=NIKOZA%20Tashkent" target="_blank" rel="noopener">Yo'nalish olish</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer class="ftr">
+  <div class="wrap">
+    <div class="news">
+      <div><h3>Yangi kolleksiyalardan birinchi bo'lib xabardor bo'ling</h3><p>Har oyda bir marta: yangi kelganlar, yopiq chegirmalar va stilist maslahatlari.</p></div>
+      <form id="newsForm" class="news-form"><input type="email" required placeholder="Email manzilingiz" aria-label="Email"><button class="btn gold">Obuna bo'lish</button></form>
+    </div>
+    <div class="ftr-cols">
+      <div class="ftr-brand"><img src="assets/brand/logo_cream.webp" alt="NIKOZA"><p class="script">Nafislik shu yerdan boshlanadi</p></div>
+      <div><h4>Xaridorlarga</h4><a href="#katalog">Katalog</a><a href="#" data-info="delivery">Yetkazib berish</a><a href="#" data-info="return">Qaytarish va almashtirish</a><a href="#" data-info="size">O'lchamlar jadvali</a></div>
+      <div><h4>Kolleksiya</h4><a href="#" data-cat="dress">Ko'ylaklar</a><a href="#" data-cat="abaya">Abayalar</a><a href="#" data-cat="outer">Ustki kiyim</a><a href="#" data-cat="top">Bluzka va yubkalar</a></div>
+      <div><h4>Do'kon</h4><a href="#tour">3D sayohat</a><a href="#zonalar">Zonalar</a><a href="#haqida">Biz haqimizda</a><a href="#aloqa">Manzil va ish vaqti</a></div>
+    </div>
+    <div class="ftr-bot">
+      <span>© 2026 NIKOZA. Barcha huquqlar himoyalangan.</span>
+      <div class="pays"><i>Click</i><i>Payme</i><i>Uzum</i><i>Naqd</i></div>
+    </div>
+  </div>
+</footer>
+
+<!-- mobile tab bar -->
+<nav class="tabbar" aria-label="Mobil menyu">
+  <a href="#tour"><svg viewBox="0 0 24 24"><path d="M4 11 12 4l8 7v9h-5v-6H9v6H4z"/></svg>Do'kon</a>
+  <a href="#katalog"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg>Katalog</a>
+  <a href="#kolleksiya"><svg viewBox="0 0 24 24"><path d="M12 5a2 2 0 1 1 2 2c-1 0-2 .8-2 2v1M3 18l9-6 9 6z"/></svg>Yangi</a>
+  <button data-open="fav"><svg viewBox="0 0 24 24"><path d="M12 20.3 4.9 13.4C3 11.6 2.5 10.5 2.5 8.7 2.5 6 4.6 4 7.2 4c1.9 0 3.4.9 4.8 2.7C13.4 4.9 14.9 4 16.8 4c2.6 0 4.7 2 4.7 4.7 0 1.8-.5 2.9-2.4 4.7z"/></svg>Sevimli</button>
+  <button data-open="cart"><svg viewBox="0 0 24 24"><path d="M5 8h14l-1.2 11.2a2 2 0 0 1-2 1.8H8.2a2 2 0 0 1-2-1.8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>Savat<b class="cnt" id="cartCnt2">0</b></button>
+</nav>
+
+<!-- overlays -->
+<div class="scrim" id="scrim"></div>
+<aside class="sheet" id="pSheet" role="dialog" aria-modal="true" aria-label="Mahsulot"></aside>
+<aside class="drawer" id="cartDrawer" role="dialog" aria-modal="true" aria-label="Savat"></aside>
+<aside class="drawer" id="favDrawer" role="dialog" aria-modal="true" aria-label="Sevimlilar"></aside>
+<aside class="drawer left" id="menuDrawer" role="dialog" aria-modal="true" aria-label="Menyu"></aside>
+<div class="modal" id="modal" role="dialog" aria-modal="true"></div>
+<div class="search" id="search" role="dialog" aria-modal="true" aria-label="Qidiruv">
+  <div class="wrap">
+    <div class="search-bar"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="q" placeholder="Ko'ylak, abaya, trench…" autocomplete="off"><button class="icon-btn" id="closeSearch" aria-label="Yopish">✕</button></div>
+    <div class="search-res" id="qRes"></div>
+  </div>
+</div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>document.addEventListener("error",e=>{const t=e.target;if(t&&t.tagName==="IMG"){t.classList.add("imgfail")}},true)</script>
+<script src="data.js"></script>
+<script src="tour-data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
