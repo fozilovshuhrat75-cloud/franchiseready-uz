@@ -8,10 +8,10 @@ import "../app/fix18.css";
 
 /* sample outlet counts per city (sum = 3 200); final values come from the research */
 const NET: [string, number, number][] = [
-  ["Toşkent", 2210, 214], ["Samarqand", 230, 41], ["Farğona", 160, 33], ["Andijon", 140, 28], ["Namangan", 120, 26], ["Buxoro", 110, 24],
-  ["Qarşi", 60, 15], ["Navoiy", 50, 13], ["Jizzax", 40, 11], ["Termiz", 35, 9], ["Urganç", 30, 9], ["Nukus", 15, 6],
+  ["Toshkent", 2210, 214], ["Samarqand", 230, 41], ["Fargʻona", 160, 33], ["Andijon", 140, 28], ["Namangan", 120, 26], ["Buxoro", 110, 24],
+  ["Qarshi", 60, 15], ["Navoiy", 50, 13], ["Jizzax", 40, 11], ["Termiz", 35, 9], ["Urganch", 30, 9], ["Nukus", 15, 6],
 ];
-const HUB = "Toşkent";
+const HUB = "Toshkent";
 const total = NET.reduce((a, [, n]) => a + n, 0);
 
 export function UzMap({ lang, compact }: { lang: Lang; compact?: boolean }) {
@@ -40,10 +40,10 @@ export function UzMap({ lang, compact }: { lang: Lang; compact?: boolean }) {
   return (
     <div className={`um${on ? " on" : ""}${compact ? " um-c" : ""}`} ref={ref}>
       <div className="um-l">
-        <div className="kick">{tx(lang, "Franşiza xaritasi")}</div>
-        <h2>{tx(lang, "Özbekiston böylab")} <em className="nw">{total.toLocaleString("ru-RU").replace(/ /g, " ")}+</em> {tx(lang, "franşiza nuqtasi")}</h2>
-        <p className="um-p">{tx(lang, "Tarmoq Toşkentdan boşlanib, viloyatlarga tarqalmoqda. Şaharni tanlang: nuqtalar va brendlar soni.")}</p>
-        <ul className="um-list" role="listbox" aria-label={tx(lang, "Şaharlar")}>
+        <div className="kick">{tx(lang, "Franshiza xaritasi")}</div>
+        <h2>{tx(lang, "Oʻzbekiston boʻylab")} <em className="nw">{total.toLocaleString("ru-RU").replace(/ /g, " ")}+</em> {tx(lang, "franshiza nuqtasi")}</h2>
+        <p className="um-p">{tx(lang, "Tarmoq Toshkentdan boshlanib, viloyatlarga tarqalmoqda. Shaharni tanlang: nuqtalar va brendlar soni.")}</p>
+        <ul className="um-list" role="listbox" aria-label={tx(lang, "Shaharlar")}>
           {NET.slice(0, compact ? 6 : 8).map(([n, o], i) => (
             <li key={n}>
               <button type="button" role="option" aria-selected={i === sel} onClick={() => setSel(i)} onMouseEnter={() => setSel(i)}>
@@ -58,7 +58,7 @@ export function UzMap({ lang, compact }: { lang: Lang; compact?: boolean }) {
       </div>
 
       <div className="um-r">
-        <svg viewBox={`-20 -20 ${UZ_W + 40} ${UZ_H + 40}`} role="img" aria-label={tx(lang, "Özbekiston franşiza xaritasi")}>
+        <svg viewBox={`-20 -20 ${UZ_W + 40} ${UZ_H + 40}`} role="img" aria-label={tx(lang, "Oʻzbekiston franshiza xaritasi")}>
           <defs>
             <linearGradient id="umG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#ffb36b" /><stop offset=".55" stopColor="#ff7a2e" /><stop offset="1" stopColor="#ff5200" /></linearGradient>
             <radialGradient id="umH"><stop offset="0" stopColor="#ff5200" stopOpacity=".55" /><stop offset="1" stopColor="#ff5200" stopOpacity="0" /></radialGradient>

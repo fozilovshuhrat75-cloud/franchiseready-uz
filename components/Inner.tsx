@@ -94,11 +94,11 @@ export function ServicesPage({ lang }: { lang: Lang }) {
         <div className="w ip-hg" ref={hRef}>
           <div className="ip-hin">
             <div className="kick">{t(lang, "services")}</div>
-            <h1>{tx(lang, "Baholaşdan")} <em>{tx(lang, "sertifikatgaça.")}</em></h1>
-            <p className="ip-lead">{tx(lang, "Sertifikatlaş, audit, konsultatsiya, françayzilar uçun tekşiruv va taʼlim — hammasi FSA standarti asosida.")}</p>
+            <h1>{tx(lang, "Baholashdan")} <em>{tx(lang, "sertifikatgacha.")}</em></h1>
+            <p className="ip-lead">{tx(lang, "Sertifikatlash, audit, konsultatsiya, franchayzilar uchun tekshiruv va taʼlim — hammasi FSA standarti asosida.")}</p>
             <div className="ip-btns">
-              <a className="pill pw" href="#xizmatlar">{tx(lang, "Xizmatni tanlaş")}<span aria-hidden="true">↓</span></a>
-              <ApplyButton className="pill pg" source={tx(lang, "Xizmatlar — maslahat")} title={tx(lang, "Maslahat oliş")}>{tx(lang, "Maslahat oliş")}</ApplyButton>
+              <a className="pill pw" href="#xizmatlar">{tx(lang, "Xizmatni tanlash")}<span aria-hidden="true">↓</span></a>
+              <ApplyButton className="pill pg" source={tx(lang, "Xizmatlar — maslahat")} title={tx(lang, "Maslahat olish")}>{tx(lang, "Maslahat olish")}</ApplyButton>
             </div>
           </div>
           <div className="ip-art"><Orbit on={hOn} keys={S.map((s) => s.icon)} /></div>
@@ -109,7 +109,7 @@ export function ServicesPage({ lang }: { lang: Lang }) {
         <div className="w">
           <div className="ip-hd"><div className="kick">{tx(lang, "Siz kimsiz?")}</div><h2>{tx(lang, "Sizga qaysi xizmat kerak")}</h2></div>
           <div className={`ip-paths${pOn ? " on" : ""}`} ref={pRef}>
-            {[[tx(lang, "Men françayzorman"), tx(lang, "Brendimni franşiza qilmoqçiman yoki sifatini isbotlamoqçiman."), "store", forF], [tx(lang, "Men françayziman"), tx(lang, "Franşiza sotib olmoqçiman va xavflarni oldindan bilmoqçiman."), "chart", forI]].map(([h, p, ic, ids], i) => (
+            {[[tx(lang, "Men franchayzorman"), tx(lang, "Brendimni franshiza qilmoqchiman yoki sifatini isbotlamoqchiman."), "store", forF], [tx(lang, "Men franchayziman"), tx(lang, "Franshiza sotib olmoqchiman va xavflarni oldindan bilmoqchiman."), "chart", forI]].map(([h, p, ic, ids], i) => (
               <div key={h as string} className={`ip-path${i ? " dk" : ""}`} style={{ "--d": i } as V}>
                 <DIcon k={ic as string} className="big" />
                 <h3>{h as string}</h3><p>{p as string}</p>
@@ -148,10 +148,10 @@ export function ServicesPage({ lang }: { lang: Lang }) {
 
       <section className="ip-sec ip-cta">
         <div className="w ip-cg">
-          <div><h2>{tx(lang, "Qaysi xizmat kerakligini bilmaysizmi?")}</h2><p>{tx(lang, "Qisqa suhbatda sizga mos yönalişni birga aniqlaymiz.")}</p></div>
+          <div><h2>{tx(lang, "Qaysi xizmat kerakligini bilmaysizmi?")}</h2><p>{tx(lang, "Qisqa suhbatda sizga mos yoʻnalishni birga aniqlaymiz.")}</p></div>
           <div className="ip-cb">
-            <ApplyButton className="pill pd" source={tx(lang, "Xizmatlar — maslahat")} title={tx(lang, "Maslahat oliş")}>{tx(lang, "Maslahat oliş")}<span aria-hidden="true">→</span></ApplyButton>
-            <Link className="pill pw" href={`/${lang}/standards`}>{tx(lang, "Standartni öqiş")}</Link>
+            <ApplyButton className="pill pd" source={tx(lang, "Xizmatlar — maslahat")} title={tx(lang, "Maslahat olish")}>{tx(lang, "Maslahat olish")}<span aria-hidden="true">→</span></ApplyButton>
+            <Link className="pill pw" href={`/${lang}/standards`}>{tx(lang, "Standartni oʻqish")}</Link>
           </div>
         </div>
       </section>
@@ -161,8 +161,8 @@ export function ServicesPage({ lang }: { lang: Lang }) {
 
 /* ================= MEMBERSHIP ================= */
 const TIERS: [string, string, string[], boolean, string][] = [
-  ["Françayzor", "Franşiza sotayotgan brendlar", ["Standart böyiça baholaş", "Reytingda brend sahifasi", "Sertifikatlaşda çegirma", "Yopiq seminarlar va tadqiqot"], false, "store"],
-  ["Françayzi", "Franşiza sotib olmoqçi bölganlar", ["Franşizalar böyiça çuqur tekşiruv", "Sertifikatlangan brendlar bilan uçraşuvlar", "Tadqiqotning töliq maʼlumotlari", "Şartnoma böyiça maslahat"], true, "chart"],
+  ["Franchayzor", "Franshiza sotayotgan brendlar", ["Standart boʻyicha baholash", "Reytingda brend sahifasi", "Sertifikatlashda chegirma", "Yopiq seminarlar va tadqiqot"], false, "store"],
+  ["Franchayzi", "Franshiza sotib olmoqchi boʻlganlar", ["Franshizalar boʻyicha chuqur tekshiruv", "Sertifikatlangan brendlar bilan uchrashuvlar", "Tadqiqotning toʻliq maʼlumotlari", "Shartnoma boʻyicha maslahat"], true, "chart"],
 ];
 
 export function MembershipPage({ lang }: { lang: Lang }) {
@@ -170,10 +170,10 @@ export function MembershipPage({ lang }: { lang: Lang }) {
   const [tRef, tOn] = useSeen<HTMLDivElement>();
   const [sRef, sOn] = useSeen<HTMLDivElement>();
   const steps: [string, string][] = [
-    [tx(lang, "Ariza"), tx(lang, "Saytdagi formani töldirasiz.")],
-    [tx(lang, "Suhbat"), tx(lang, "Menejer 1 iş kunida boğlanadi va hujjatlarni söraydi.")],
-    [tx(lang, "Körib çiqiş"), tx(lang, "Kengaş arizani 5 iş kunida körib çiqadi.")],
-    [tx(lang, "Aʼzolik"), tx(lang, "Şartnoma, aʼzolik guvohnomasi va reestrga kiritiş.")],
+    [tx(lang, "Ariza"), tx(lang, "Saytdagi formani toʻldirasiz.")],
+    [tx(lang, "Suhbat"), tx(lang, "Menejer 1 ish kunida bogʻlanadi va hujjatlarni soʻraydi.")],
+    [tx(lang, "Koʻrib chiqish"), tx(lang, "Kengash arizani 5 ish kunida koʻrib chiqadi.")],
+    [tx(lang, "Aʼzolik"), tx(lang, "Shartnoma, aʼzolik guvohnomasi va reestrga kiritish.")],
   ];
   return (
     <>
@@ -181,10 +181,10 @@ export function MembershipPage({ lang }: { lang: Lang }) {
         <div className="w ip-hg" ref={hRef}>
           <div className="ip-hin">
             <div className="kick">{t(lang, "membership")}</div>
-            <h1>{tx(lang, "Franşiza bozorini")} <em>{tx(lang, "birga quramiz.")}</em></h1>
-            <p className="ip-lead">{tx(lang, "FSA aʼzolari standartni birga rivojlantiradi, tadqiqotlarga birinçi bölib ega böladi va hamjamiyatdan foydalanadi.")}</p>
+            <h1>{tx(lang, "Franshiza bozorini")} <em>{tx(lang, "birga quramiz.")}</em></h1>
+            <p className="ip-lead">{tx(lang, "FSA aʼzolari standartni birga rivojlantiradi, tadqiqotlarga birinchi boʻlib ega boʻladi va hamjamiyatdan foydalanadi.")}</p>
             <div className="ip-btns">
-              <a className="pill pw" href="#form">{tx(lang, "Aʼzo böliş")}<span aria-hidden="true">↓</span></a>
+              <a className="pill pw" href="#form">{tx(lang, "Aʼzo boʻlish")}<span aria-hidden="true">↓</span></a>
               <a className="pill pg" href="#tariflar">{tx(lang, "Aʼzolik turlari")}</a>
             </div>
           </div>
@@ -200,14 +200,14 @@ export function MembershipPage({ lang }: { lang: Lang }) {
 
       <section className="ip-sec" id="tariflar">
         <div className="w">
-          <div className="ip-hd"><div className="kick">{tx(lang, "Aʼzolik turlari")}</div><h2>{tx(lang, "Siz uçun mos aʼzolik")}</h2><p>{tx(lang, "Narxlar oçiq körsatilişi buyurtmaçi bilan kelişiladi.")}</p></div>
+          <div className="ip-hd"><div className="kick">{tx(lang, "Aʼzolik turlari")}</div><h2>{tx(lang, "Siz uchun mos aʼzolik")}</h2><p>{tx(lang, "Narxlar ochiq koʻrsatilishi buyurtmachi bilan kelishiladi.")}</p></div>
           <div className={`ip-tiers${tOn ? " on" : ""}`} ref={tRef}>
             {loc(lang, TIERS).map(([h, p, l, pop, ic], i) => (
               <div key={h} className={`ip-tier${pop ? " pop" : ""}`} style={{ "--d": i } as V}>
                 {pop && <span className="ip-pop">{tx(lang, "Ommabop")}</span>}
                 <DIcon k={ic} className="big" />
                 <h3>{h}</h3><p>{p}</p>
-                <div className="ip-pr">{tx(lang, "Kelişiladi")}</div>
+                <div className="ip-pr">{tx(lang, "Kelishiladi")}</div>
                 <ul>{l.map((x) => <li key={x}>{x}</li>)}</ul>
                 <a className={`pill ${pop ? "pw" : "pd"}`} href="#form">{t(lang, "apply")}<span aria-hidden="true">→</span></a>
               </div>
@@ -218,7 +218,7 @@ export function MembershipPage({ lang }: { lang: Lang }) {
 
       <section className="ip-sec ip-soft">
         <div className="w">
-          <div className="ip-hd"><div className="kick">{tx(lang, "Jarayon")}</div><h2>{tx(lang, "Qabul qiliş bosqiçlari")}</h2></div>
+          <div className="ip-hd"><div className="kick">{tx(lang, "Jarayon")}</div><h2>{tx(lang, "Qabul qilish bosqichlari")}</h2></div>
           <div className={`ip-steps${sOn ? " on" : ""}`} ref={sRef}>
             <svg className="ip-sl" viewBox="0 0 1000 4" preserveAspectRatio="none" aria-hidden="true"><path className="dr" pathLength={1} d="M0 2H1000" /></svg>
             {steps.map(([h, p], i) => (
@@ -235,9 +235,9 @@ export function MembershipPage({ lang }: { lang: Lang }) {
         <div className="w ip-fw">
           <div>
             <div className="kick">{t(lang, "apply")}</div>
-            <h2>{tx(lang, "Aʼzolik uçun ariza")}</h2>
+            <h2>{tx(lang, "Aʼzolik uchun ariza")}</h2>
             <p className="ip-p">{tx(lang, "Ariza Telegram va emailga darhol yetadi.")}</p>
-            <ul className="ip-ok"><li>{tx(lang, "Menejer 1 iş kunida boğlanadi va hujjatlarni söraydi.")}</li><li>{tx(lang, "Kengaş arizani 5 iş kunida körib çiqadi.")}</li></ul>
+            <ul className="ip-ok"><li>{tx(lang, "Menejer 1 ish kunida bogʻlanadi va hujjatlarni soʻraydi.")}</li><li>{tx(lang, "Kengash arizani 5 ish kunida koʻrib chiqadi.")}</li></ul>
           </div>
           <div className="ip-fbox"><LeadForm lang={lang} source={tx(lang, "Aʼzolik")} variant="membership" /></div>
         </div>
@@ -268,10 +268,10 @@ export function ContactPage({ lang }: { lang: Lang }) {
           <div className="ip-hin">
             <div className="kick">{t(lang, "contact")}</div>
             <h1>{tx(lang, "Savolingiz bormi?")} <em>{tx(lang, "Yozing.")}</em></h1>
-            <p className="ip-lead">{tx(lang, "Savolingiz bölsa — qönğiroq qiling, Telegramga yozing yoki formani töldiring.")}</p>
+            <p className="ip-lead">{tx(lang, "Savolingiz boʻlsa — qoʻngʻiroq qiling, Telegramga yozing yoki formani toʻldiring.")}</p>
             <div className="ip-btns">
-              <a className="pill pw" href={C.telegramHref} target="_blank" rel="noopener noreferrer">{tx(lang, "Telegramga yoziş")}<span aria-hidden="true">↗</span></a>
-              <a className="pill pg" href="#form">{tx(lang, "Murojaat yuboriş")}</a>
+              <a className="pill pw" href={C.telegramHref} target="_blank" rel="noopener noreferrer">{tx(lang, "Telegramga yozish")}<span aria-hidden="true">↗</span></a>
+              <a className="pill pg" href="#form">{tx(lang, "Murojaat yuborish")}</a>
             </div>
           </div>
           <div className="ip-art"><Plane on={hOn} /></div>
@@ -286,7 +286,7 @@ export function ContactPage({ lang }: { lang: Lang }) {
                 <DIcon k={ic} className="big" />
                 <small>{h}</small>
                 {href ? <a href={href} target={href.startsWith("http") ? "_blank" : undefined} rel="noopener noreferrer">{v}</a> : <b>{v}</b>}
-                <button type="button" className="ip-copy" onClick={() => copy(v)}>{copied === v ? tx(lang, "Nusxa olindi") : tx(lang, "Nusxa oliş")}</button>
+                <button type="button" className="ip-copy" onClick={() => copy(v)}>{copied === v ? tx(lang, "Nusxa olindi") : tx(lang, "Nusxa olish")}</button>
               </div>
             ))}
           </div>
@@ -297,8 +297,8 @@ export function ContactPage({ lang }: { lang: Lang }) {
             </div>
             <div className="ip-mi">
               <DIcon k="clock" className="big on" />
-              <small>{tx(lang, "Iş vaqti")}</small><b>{C.hours}</b>
-              <p>{tx(lang, "1 iş kunida javob beramiz.")}</p>
+              <small>{tx(lang, "Ish vaqti")}</small><b>{C.hours}</b>
+              <p>{tx(lang, "1 ish kunida javob beramiz.")}</p>
               <div className="ip-mb">
                 <a className="pill pd" href={`https://yandex.uz/maps/?text=${q}`} target="_blank" rel="noopener noreferrer">{tx(lang, "Yandex Kartalar")}</a>
                 <a className="pill pl" href={`https://maps.google.com/?q=${q}`} target="_blank" rel="noopener noreferrer">Google Maps</a>
@@ -312,8 +312,8 @@ export function ContactPage({ lang }: { lang: Lang }) {
         <div className="w ip-fw">
           <div>
             <div className="kick">{t(lang, "apply")}</div>
-            <h2>{tx(lang, "Murojaat yuboriş")}</h2>
-            <p className="ip-p">{tx(lang, "1 iş kunida javob beramiz.")}</p>
+            <h2>{tx(lang, "Murojaat yuborish")}</h2>
+            <p className="ip-p">{tx(lang, "1 ish kunida javob beramiz.")}</p>
             <ul className="ip-ok"><li>{tx(lang, "Ariza Telegram va emailga darhol yetadi.")}</li></ul>
           </div>
           <div className="ip-fbox"><LeadForm lang={lang} source={tx(lang, "Aloqa")} /></div>
@@ -329,10 +329,10 @@ export function CheckSide({ lang }: { lang: Lang }) {
   const [ref, on] = useSeen<HTMLDivElement>();
   return (
     <aside className={`ip-qa${on ? " on" : ""}`} ref={ref}>
-      <div className="kick">{tx(lang, "Test nimani tekşiradi")}</div>
+      <div className="kick">{tx(lang, "Test nimani tekshiradi")}</div>
       <h3>{tx(lang, "FSA standartining 10 mezoni")}</h3>
       <ol>{CRIT.map((c, i) => <li key={c.t} style={{ "--d": i, "--w": c.w / 15 } as V}><span>{c.t}</span><i><u /></i><b>{c.w}</b></li>)}</ol>
-      <Link className="ip-ql" href={`/${lang}/standards#mezonlar`}>{tx(lang, "Mezonlarni köriş")} →</Link>
+      <Link className="ip-ql" href={`/${lang}/standards#mezonlar`}>{tx(lang, "Mezonlarni koʻrish")} →</Link>
     </aside>
   );
 }
@@ -345,10 +345,10 @@ export function CheckHero({ lang }: { lang: Lang }) {
       <div className="w ip-hg" ref={hRef}>
         <div className="ip-hin">
           <div className="kick">{t(lang, "check")}</div>
-          <h1>{tx(lang, "Sotib olişdan oldin")} <em>{tx(lang, "tekşiring.")}</em></h1>
-          <p className="ip-lead">{tx(lang, "10 ta savolga javob bering va tanlagan franşizangiz FSA mezonlariga qançalik mos ekanini bilib oling. 3 daqiqa, bepul.")}</p>
-          <div className="ip-kp"><div><b>10</b><span>{tx(lang, "savol")}</span></div><div><b>3</b><span>{tx(lang, "daqiqa")}</span></div><div><b>0</b><span>{tx(lang, "söm, bepul")}</span></div></div>
-          <div className="ip-btns"><a className="pill pw" href="#test">{tx(lang, "Testni boşlaş")}<span aria-hidden="true">↓</span></a><a className="pill pg" href="#roi">{tx(lang, "Françayzi kalkulyatori")}</a></div>
+          <h1>{tx(lang, "Sotib olishdan oldin")} <em>{tx(lang, "tekshiring.")}</em></h1>
+          <p className="ip-lead">{tx(lang, "10 ta savolga javob bering va tanlagan franshizangiz FSA mezonlariga qanchalik mos ekanini bilib oling. 3 daqiqa, bepul.")}</p>
+          <div className="ip-kp"><div><b>10</b><span>{tx(lang, "savol")}</span></div><div><b>3</b><span>{tx(lang, "daqiqa")}</span></div><div><b>0</b><span>{tx(lang, "soʻm, bepul")}</span></div></div>
+          <div className="ip-btns"><a className="pill pw" href="#test">{tx(lang, "Testni boshlash")}<span aria-hidden="true">↓</span></a><a className="pill pg" href="#roi">{tx(lang, "Franchayzi kalkulyatori")}</a></div>
         </div>
         <div className="ip-art"><CheckArt on={hOn} /></div>
       </div>

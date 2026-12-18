@@ -104,13 +104,13 @@ export type Chapter = { t: string; p: string; v: "doc" | "fin" | "aud" | "score"
 
 /* Key points shown as tags under each chapter's text */
 const TAGS: Record<Chapter["v"], string[]> = {
-  doc: ["Şartnoma", "P&L", "Franşiza paketi"],
-  fin: ["Investitsiya", "Qoplaniş", "Marja"],
-  aud: ["Filiallarga taşrif", "Anonim suhbat", "Standartlar"],
-  score: ["10 mezon", "100 ball", "Oçiq metodika"],
-  cert: ["MOS-F1 · F2 · F3", "Yillik tekşiruv", "Onlayn tasdiq"],
+  doc: ["Shartnoma", "P&L", "Franshiza paketi"],
+  fin: ["Investitsiya", "Qoplanish", "Marja"],
+  aud: ["Filiallarga tashrif", "Anonim suhbat", "Standartlar"],
+  score: ["10 mezon", "100 ball", "Ochiq metodika"],
+  cert: ["MOS-F1 · F2 · F3", "Yillik tekshiruv", "Onlayn tasdiq"],
 };
-const AUDIT = ["Standartlar kitobi", "Xodimlar öqitilgani", "Mahsulot sifati", "Kassa va hisobot", "Mijoz tajribasi"];
+const AUDIT = ["Standartlar kitobi", "Xodimlar oʻqitilgani", "Mahsulot sifati", "Kassa va hisobot", "Mijoz tajribasi"];
 const BARS = [9, 8, 10, 7, 9, 8, 9, 10, 8, 9];
 const clamp01 = (x: number) => Math.max(0, Math.min(1, x));
 
@@ -121,13 +121,13 @@ function Vis({ v, lp, lang }: { v: Chapter["v"]; lp: number; lang: Lang }) {
       {[0, 1, 2].map((i) => (
         <div key={i} className={`sheet s${i}`}><b /><i /><i className={lp > 0.35 ? "hl" : undefined} /><i /><i className="sh" /><i className={lp > 0.5 ? "hl" : undefined} /><i className="sh" /></div>
       ))}
-      <div className={`stamp${lp > 0.55 ? " hit" : ""}`}><span>FSA</span><small>{tx(lang, "tekşirildi")}</small></div>
+      <div className={`stamp${lp > 0.55 ? " hit" : ""}`}><span>FSA</span><small>{tx(lang, "tekshirildi")}</small></div>
       <div className={`vz-note${lp > 0.75 ? " on" : ""}`}><em>!</em>{tx(lang, "2 ta xavfli band belgilandi")}</div>
     </div>
   );
   if (v === "fin") return (
     <div className="vz vz-fin">
-      <div className="fin-k"><small>{tx(lang, "Qoplaniş")}</small><b>{Math.round(18 * lp)} {unit(lang, "mo")}</b></div>
+      <div className="fin-k"><small>{tx(lang, "Qoplanish")}</small><b>{Math.round(18 * lp)} {unit(lang, "mo")}</b></div>
       <div className="fin-k r"><small>{tx(lang, "Marja")}</small><b>{Math.round(24 * lp)}%</b></div>
       <svg viewBox="0 0 400 220" preserveAspectRatio="none" aria-hidden="true">
         <defs><linearGradient id="fg" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stopColor="#FF5200" stopOpacity=".45" /><stop offset="1" stopColor="#FF5200" stopOpacity="0" /></linearGradient></defs>
@@ -170,7 +170,7 @@ function Vis({ v, lp, lang }: { v: Chapter["v"]; lp: number; lang: Lang }) {
       <div className={`cert-c${lp > 0.6 ? " on" : ""}`}>
         <div className="cert-top"><span>FSA.UZ</span><small>{tx(lang, "Sertifikat № 0042")}</small></div>
         <div className="cert-g">MOS-F1</div>
-        <div className="cert-n">{tx(lang, "Franşiza standartiga muvofiq")}</div>
+        <div className="cert-n">{tx(lang, "Franshiza standartiga muvofiq")}</div>
         <div className="cert-f"><span>2026</span><span className="seal" /></div>
       </div>
     </div>
@@ -206,7 +206,7 @@ export function Chapters({ items, cta, lang }: { items: Chapter[]; cta: string; 
   };
   const untilt = () => { media.current?.style.setProperty("--mx", "0"); media.current?.style.setProperty("--my", "0"); };
   return (
-    <section ref={ref} className="cx ch" style={{ "--n": n } as React.CSSProperties} aria-label={tx(lang, "Baholaş bosqiçlari")}>
+    <section ref={ref} className="cx ch" style={{ "--n": n } as React.CSSProperties} aria-label={tx(lang, "Baholash bosqichlari")}>
       <div className="ch-st">
         <div className="ch-txt">
           <div className="ch-num"><b>{pad(idx + 1)}</b> / {pad(n)}</div>
@@ -229,7 +229,7 @@ export function Chapters({ items, cta, lang }: { items: Chapter[]; cta: string; 
             const letters = [...c.t];
             return (
               <div key={c.t} className={`ch-item ${st}`} aria-hidden={i !== idx}>
-                <div className="cx-eb">{tx(lang, "Bosqiç")} {pad(i + 1)}</div>
+                <div className="cx-eb">{tx(lang, "Bosqich")} {pad(i + 1)}</div>
                 <h3 className="ch-h" aria-label={c.t}>
                   {letters.map((l, j) => (
                     <span key={j} aria-hidden="true" className={j / letters.length < fill ? "on" : undefined} style={{ "--j": j } as React.CSSProperties}>{l}</span>

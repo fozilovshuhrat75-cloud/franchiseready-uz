@@ -1,5 +1,5 @@
 /* fix24 — FSA color.pdf palette (2026-12-18): orange #ff5200, black #171717, blue #333dec, yellow #ffc627, light #f2f2f2
-   Roles: orange = brand & françayzer, blue = investor & comparison, yellow = highlight/badges/grade C, #f2f2f2 = light surfaces */
+   Roles: orange = brand & franchayzer, blue = investor & comparison, yellow = highlight/badges/grade C, #f2f2f2 = light surfaces */
 
 /* investor path = blue card with yellow accents */
 .path.inv{background:#333dec;color:#fff;--pm:rgba(255,255,255,.82);--pl:rgba(255,255,255,.18);--ph:rgba(255,255,255,.12)}
@@ -48,7 +48,7 @@
 :root .rs-sb i{background:#ff5200;border-radius:99px 0 0 99px}
 .rs-sl span:last-child b{color:light-dark(#333dec,#8a90ff)}
 
-/* membership: two tiers only (Françayzor, Françayzi) — partner tier removed 2026-12-18 */
+/* membership: two tiers only (Franchayzor, Franchayzi) — partner tier removed 2026-12-18 */
 :root .ip-tiers{grid-template-columns:repeat(2,minmax(0,1fr));max-width:920px;margin-inline:auto}
 @media (max-width:720px){:root .ip-tiers{grid-template-columns:minmax(0,1fr)}}
 :root .ip-mc{width:60%}
@@ -87,7 +87,7 @@
   -webkit-mask-image:linear-gradient(200deg,#000,transparent 80%);mask-image:linear-gradient(200deg,#000,transparent 80%)}
 
 /* Home "Bitta platforma" bento: secondary colours with clear roles.
-   orange = FSA / brand / MOS-F1, light blue = françayzi tools + sector average + MOS-F2, yellow = certificate / highlights + MOS-F3.
+   orange = FSA / brand / MOS-F1, light blue = franchayzi tools + sector average + MOS-F2, yellow = certificate / highlights + MOS-F3.
    Light blue (#7a83ff) stands in for #333dec on the dark background so it stays readable. */
 :root .bento-s{--lb:#7a83ff;--lb2:#a5abff;isolation:isolate}
 :root .bento-s::after{content:"";position:absolute;right:-180px;bottom:-240px;width:760px;height:560px;background:radial-gradient(closest-side,rgba(51,61,236,.2),transparent);pointer-events:none;z-index:-1}
@@ -105,7 +105,7 @@
 :root .bt-rad .avg{stroke:var(--lb)}
 :root .bt-leg i{border-top-color:var(--lb)}
 :root .bt-leg i.o{border-top-color:#ff5200}
-/* calculator = françayzi tool: blue slider */
+/* calculator = franchayzi tool: blue slider */
 :root .bt-roi input{background:linear-gradient(90deg,#333dec,var(--lb) var(--p),rgba(255,255,255,.1) var(--p))}
 :root .bt-roi input::-webkit-slider-thumb{border-color:var(--lb);box-shadow:0 0 0 6px rgba(122,131,255,.2)}
 :root .bt-roi input::-moz-range-thumb{border-color:var(--lb)}

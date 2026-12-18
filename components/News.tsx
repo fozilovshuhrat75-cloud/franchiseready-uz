@@ -140,10 +140,10 @@ export function NewsHub({ lang, built }: { lang: Lang; built: string }) {
           {rub && (
             <div className="nw-filter">
               <span>{tx(lang, "Rubrika")}: <b>{tx(lang, rub)}</b></span>
-              <button type="button" onClick={() => setRub(null)}>{tx(lang, "Filtrlarni tozalaş")} ×</button>
+              <button type="button" onClick={() => setRub(null)}>{tx(lang, "Filtrlarni tozalash")} ×</button>
             </div>
           )}
-          {groups.length === 0 && <p className="mut">{tx(lang, "Bu bölimda hozirça material yöq.")}</p>}
+          {groups.length === 0 && <p className="mut">{tx(lang, "Bu boʻlimda hozircha material yoʻq.")}</p>}
           {groups.map(([k, items]) => (
             <section key={k} className="nw-day">
               <h2 className="nw-dh">{k}</h2>
@@ -154,7 +154,7 @@ export function NewsHub({ lang, built }: { lang: Lang; built: string }) {
                     <div className="nw-meta"><Rub lang={lang} n={x} onPick={pick} /><span className={`nw-ty${x.r ? "" : " solo"}`}>{t(lang, `c${x.c}` as "cnews")}</span></div>
                     <h3><Link href={href(lang, x)}>{x.t}</Link></h3>
                     <p>{x.x}</p>
-                    <div className="nw-foot"><span>{x.m ?? 3} {tx(lang, "daqiqa öqiş")}</span>{x.v ? <span>· {fmtViews(x.v)} {tx(lang, "körildi")}</span> : null}</div>
+                    <div className="nw-foot"><span>{x.m ?? 3} {tx(lang, "daqiqa oʻqish")}</span>{x.v ? <span>· {fmtViews(x.v)} {tx(lang, "koʻrildi")}</span> : null}</div>
                   </div>
                   {x.img && <Link className="nw-th" href={href(lang, x)} tabIndex={-1} aria-hidden="true"><Pic n={x} i={i} /></Link>}
                 </article>
@@ -174,11 +174,11 @@ export function NewsHub({ lang, built }: { lang: Lang; built: string }) {
                 <div key={l}><dt>{l}</dt><dd>{v}{up ? <i>▲</i> : null}</dd></div>
               ))}
             </dl>
-            <Link className="nw-bl" href={`/${lang}/research`}>{tx(lang, "Töliq tadqiqot →")}</Link>
+            <Link className="nw-bl" href={`/${lang}/research`}>{tx(lang, "Toʻliq tadqiqot →")}</Link>
           </div>
 
           <div className="nw-box">
-            <div className="nw-bh"><b>{tx(lang, "Eng köp öqilgan")}</b></div>
+            <div className="nw-bh"><b>{tx(lang, "Eng koʻp oʻqilgan")}</b></div>
             <ol className="nw-pop">
               {popular.map((x, i) => (
                 <li key={x.s}><span>{i + 1}</span><Link href={href(lang, x)}>{x.t}</Link></li>
@@ -193,17 +193,17 @@ export function NewsHub({ lang, built }: { lang: Lang; built: string }) {
                 {upcoming.slice(0, 4).map((x) => (
                   <li key={x.s}>
                     <span className="nw-dt"><b>{+x.d.slice(8, 10)}</b><small>{MON[lang][+x.d.slice(5, 7) - 1]}</small></span>
-                    <Link href={href(lang, x)}>{x.t}<small>{x.tm} · {tx(lang, "Toşkent")}</small></Link>
+                    <Link href={href(lang, x)}>{x.t}<small>{x.tm} · {tx(lang, "Toshkent")}</small></Link>
                   </li>
                 ))}
               </ul>
-              <button type="button" className="nw-bl" onClick={() => { setCat("events"); setRub(null); window.scrollTo({ top: 0, behavior: "smooth" }); }}>{tx(lang, "Barça tadbirlar →")}</button>
+              <button type="button" className="nw-bl" onClick={() => { setCat("events"); setRub(null); window.scrollTo({ top: 0, behavior: "smooth" }); }}>{tx(lang, "Barcha tadbirlar →")}</button>
             </div>
           )}
 
           <a className="nw-box nw-tg" href={dl(lang).CONTACT.telegramHref} target="_blank" rel="noopener noreferrer">
             <b>{tx(lang, "Yangiliklarni Telegramda oling")}</b>
-            <span>{tx(lang, "Reyting yangilanişlari va yangi maqolalar — birinçi bölib.")}</span>
+            <span>{tx(lang, "Reyting yangilanishlari va yangi maqolalar — birinchi boʻlib.")}</span>
             <em>{dl(lang).CONTACT.telegram} →</em>
           </a>
         </aside>

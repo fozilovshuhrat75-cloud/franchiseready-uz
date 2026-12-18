@@ -23,10 +23,10 @@ export function HeroSearch({ lang }: { lang: Lang }) {
   return (
     <form className="hs" role="search" onSubmit={go}>
       <label className="sr" htmlFor="hq">{tx(lang, "Brend nomi")}</label>
-      <input id="hq" type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder={tx(lang, "Brend nomi, masalan: Çoyxona Plus")} autoComplete="off" />
+      <input id="hq" type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder={tx(lang, "Brend nomi, masalan: Choyxona Plus")} autoComplete="off" />
       <label className="sr" htmlFor="hsec">{tx(lang, "Soha")}</label>
       <select id="hsec" value={s} onChange={(e) => setS(e.target.value)}>
-        <option value="">{tx(lang, "Barça sohalar")}</option>
+        <option value="">{tx(lang, "Barcha sohalar")}</option>
         {dl(lang).SECTORS.map((x) => <option key={x}>{x}</option>)}
       </select>
       <button className="btn b1" type="submit">{t(lang, "search")}</button>
@@ -103,7 +103,7 @@ export function Quiz({ lang }: { lang: Lang }) {
         </div>
         <div className="btns">
           <button className="btn b2" type="button" disabled={!i} onClick={() => setI(i - 1)}>← {tx(lang, "Orqaga")}</button>
-          <button className="btn b1" type="button" disabled={a[i] == null} onClick={() => setI(i + 1)}>{i === dl(lang).QUIZ.length - 1 ? tx(lang, "Natijani oliş") : tx(lang, "Keyingi →")}</button>
+          <button className="btn b1" type="button" disabled={a[i] == null} onClick={() => setI(i + 1)}>{i === dl(lang).QUIZ.length - 1 ? tx(lang, "Natijani olish") : tx(lang, "Keyingi →")}</button>
         </div>
       </div>
     );
@@ -112,9 +112,9 @@ export function Quiz({ lang }: { lang: Lang }) {
     return (
       <div className="fbox">
         <div className="kick">{tx(lang, "Natija tayyor")}</div>
-        <h2>{tx(lang, "Natijani oliş uçun raqamingizni qoldiring")}</h2>
-        <p className="mut">{tx(lang, "Ekspertimiz natija böyiça bepul izoh berişi mumkin.")}</p>
-        <LeadForm lang={lang} source={tx(lang, "Franşiza testi")} variant="quiz" submitLabel={tx(lang, "Natijani köriş")} onDone={() => setDone(true)} />
+        <h2>{tx(lang, "Natijani olish uchun raqamingizni qoldiring")}</h2>
+        <p className="mut">{tx(lang, "Ekspertimiz natija boʻyicha bepul izoh berishi mumkin.")}</p>
+        <LeadForm lang={lang} source={tx(lang, "Franshiza testi")} variant="quiz" submitLabel={tx(lang, "Natijani koʻrish")} onDone={() => setDone(true)} />
       </div>
     );
   const s = a.reduce((m, j, k) => m + dl(lang).QUIZ[k][1][j][1], 0);
@@ -127,16 +127,16 @@ export function Quiz({ lang }: { lang: Lang }) {
         <div className="res-score">{s}<span style={{ fontSize: ".3em", color: "var(--mut)" }}>/100</span></div>
         <div className="prog" style={{ margin: "18px 0" }}><i style={{ width: `${s}%` }} /></div>
         <h2 style={{ fontSize: 28 }}>{L.g === "—" ? "" : L.g + " — "}{L.n}</h2>
-        <p className="mut">{s >= 70 ? tx(lang, "Franşiza asosiy mezonlarga mos. Şartnomani imzolaşdan oldin baribir mustaqil tekşiruv ötkazing.") : tx(lang, "Muhim xavflar bor. Sotib olişdan oldin françayzordan qöşimça hujjatlar sörang yoki FSA tekşiruviga murojaat qiling.")}</p>
+        <p className="mut">{s >= 70 ? tx(lang, "Franshiza asosiy mezonlarga mos. Shartnomani imzolashdan oldin baribir mustaqil tekshiruv oʻtkazing.") : tx(lang, "Muhim xavflar bor. Sotib olishdan oldin franchayzordan qoʻshimcha hujjatlar soʻrang yoki FSA tekshiruviga murojaat qiling.")}</p>
         <div className="btns">
-          <ApplyButton source={tx(lang, "Test natijasi")} title={tx(lang, "Françayzilar uçun franşiza tekşiruvi")}>{tx(lang, "Ekspert tekşiruvi")}</ApplyButton>
+          <ApplyButton source={tx(lang, "Test natijasi")} title={tx(lang, "Franchayzilar uchun franshiza tekshiruvi")}>{tx(lang, "Ekspert tekshiruvi")}</ApplyButton>
           <button className="btn b2" type="button" onClick={reset}>{tx(lang, "Qaytadan")}</button>
         </div>
       </div>
       <div className="card">
-        <h3>{tx(lang, "Eʼtibor beriş kerak")}</h3>
-        {weak.length ? <ul style={{ paddingLeft: 18, color: "var(--mut)", margin: 0 }}>{weak.map((w) => <li key={w} style={{ marginBottom: 8 }}>{w}</li>)}</ul> : <p style={{ margin: 0 }}>{tx(lang, "Barça javoblar yaxşi.")}</p>}
-        <p style={{ marginTop: 16 }}><Link className="lnk" href={`/${lang}/rating`}>{tx(lang, "Reytingdagi franşizalarni köriş →")}</Link></p>
+        <h3>{tx(lang, "Eʼtibor berish kerak")}</h3>
+        {weak.length ? <ul style={{ paddingLeft: 18, color: "var(--mut)", margin: 0 }}>{weak.map((w) => <li key={w} style={{ marginBottom: 8 }}>{w}</li>)}</ul> : <p style={{ margin: 0 }}>{tx(lang, "Barcha javoblar yaxshi.")}</p>}
+        <p style={{ marginTop: 16 }}><Link className="lnk" href={`/${lang}/rating`}>{tx(lang, "Reytingdagi franshizalarni koʻrish →")}</Link></p>
       </div>
     </div>
   );

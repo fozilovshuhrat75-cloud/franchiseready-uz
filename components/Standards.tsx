@@ -12,7 +12,7 @@ import { useSeen } from "@/lib/seen";
 
 type V = React.CSSProperties & Record<`--${string}`, string | number>;
 
-/* ---------- hero: özi çiziladigan baholaş varaqasi ---------- */
+/* ---------- hero: oʻzi chiziladigan baholash varaqasi ---------- */
 function HeroSheet({ on, total }: { on: boolean; total: string }) {
   const rows = [0.92, 0.86, 1, 0.9, 0.78, 0.96];
   const lw = [86, 70, 96, 64, 80, 74];
@@ -51,7 +51,7 @@ function HeroSheet({ on, total }: { on: boolean; total: string }) {
   );
 }
 
-/* ---------- "nima uçun" illustratsiyalari (çiziq bilan çiziladi) ---------- */
+/* ---------- "nima uchun" illustratsiyalari (chiziq bilan chiziladi) ---------- */
 function WhyArt({ k }: { k: number }) {
   if (k === 0)
     return (
@@ -113,15 +113,15 @@ export function StandardsPage({ lang }: { lang: Lang }) {
   const segs = CRIT.map((x, i) => { const s = { i, w: x.w, o: acc }; acc += x.w; return s; });
 
   const why: [string, string][] = [
-    [tx(lang, "Nima uçun kerak"), tx(lang, "Bozorda franşiza sifati turliça. Standart «yaxşi franşiza» nima ekanini ölçanadigan qiladi.")],
-    [tx(lang, "Françayzorga"), tx(lang, "Sifatni mustaqil tasdiqlaş, işonç va sotuvni tezlaştiriş.")],
-    [tx(lang, "Françayziga"), tx(lang, "Sotib olişdan oldin aniq savollar röyxati va xavflarni köriş.")],
+    [tx(lang, "Nima uchun kerak"), tx(lang, "Bozorda franshiza sifati turlicha. Standart «yaxshi franshiza» nima ekanini oʻlchanadigan qiladi.")],
+    [tx(lang, "Franchayzorga"), tx(lang, "Sifatni mustaqil tasdiqlash, ishonch va sotuvni tezlashtirish.")],
+    [tx(lang, "Franchayziga"), tx(lang, "Sotib olishdan oldin aniq savollar roʻyxati va xavflarni koʻrish.")],
   ];
   const steps: [string, string][] = [
-    [tx(lang, "Ariza"), tx(lang, "Brend onlayn ariza va dastlabki anketani töldiradi.")],
-    [tx(lang, "Hujjatlar tahlili"), tx(lang, "Ekspertlar şartnoma, P&L va qöllanmalarni tekşiradi.")],
-    [tx(lang, "Joyida audit"), tx(lang, "Işlayotgan nuqtalar joyida va yaşirin xaridor orqali tekşiriladi.")],
-    [tx(lang, "Ball va sertifikat"), tx(lang, "10 mezon böyiça ball, daraja va reyestr raqami beriladi.")],
+    [tx(lang, "Ariza"), tx(lang, "Brend onlayn ariza va dastlabki anketani toʻldiradi.")],
+    [tx(lang, "Hujjatlar tahlili"), tx(lang, "Ekspertlar shartnoma, P&L va qoʻllanmalarni tekshiradi.")],
+    [tx(lang, "Joyida audit"), tx(lang, "Ishlayotgan nuqtalar joyida va yashirin xaridor orqali tekshiriladi.")],
+    [tx(lang, "Ball va sertifikat"), tx(lang, "10 mezon boʻyicha ball, daraja va reyestr raqami beriladi.")],
   ];
   const gk = ["a", "b", "c", "x"];
 
@@ -132,27 +132,27 @@ export function StandardsPage({ lang }: { lang: Lang }) {
         <div className="w st-hg" ref={hRef}>
           <div className="st-hin">
             <div className="kick">{tx(lang, "Standart")} v1.0 · 2026</div>
-            <h1>{tx(lang, "Franşizani ölçaşning")} <em>{tx(lang, "yagona standarti.")}</em></h1>
-            <p className="st-lead">{tx(lang, "Franşizani baholaş uçun 10 ta oçiq mezon va 100 ballik tizim. Françayzor özini tekşiradi, françayzi esa nimaga qaraş kerakligini biladi.")}</p>
+            <h1>{tx(lang, "Franshizani oʻlchashning")} <em>{tx(lang, "yagona standarti.")}</em></h1>
+            <p className="st-lead">{tx(lang, "Franshizani baholash uchun 10 ta ochiq mezon va 100 ballik tizim. Franchayzor oʻzini tekshiradi, franchayzi esa nimaga qarash kerakligini biladi.")}</p>
             <div className="st-btns">
-              <a className="pill pw" href="#mezonlar">{tx(lang, "Mezonlarni köriş")}<span aria-hidden="true">↓</span></a>
-              <ApplyButton className="pill pg" source={tx(lang, "Standart PDF")} title={tx(lang, "Franşiza standarti v1.0")} gate="standart">{t(lang, "dlPdf")}</ApplyButton>
+              <a className="pill pw" href="#mezonlar">{tx(lang, "Mezonlarni koʻrish")}<span aria-hidden="true">↓</span></a>
+              <ApplyButton className="pill pg" source={tx(lang, "Standart PDF")} title={tx(lang, "Franshiza standarti v1.0")} gate="standart">{t(lang, "dlPdf")}</ApplyButton>
             </div>
             <div className="st-kp">
               <div><b>10</b><span>{tx(lang, "mezon")}</span></div>
-              <div><b>100</b><span>{tx(lang, "ballik şkala")}</span></div>
+              <div><b>100</b><span>{tx(lang, "ballik shkala")}</span></div>
               <div><b>MOS-F</b><span>{tx(lang, "3 ta daraja")}</span></div>
-              <div><b>2</b><span>{tx(lang, "yilgaça sertifikat")}</span></div>
+              <div><b>2</b><span>{tx(lang, "yilgacha sertifikat")}</span></div>
             </div>
           </div>
           <div className="st-art"><HeroSheet on={hOn} total={tx(lang, "Umumiy ball")} /></div>
         </div>
       </section>
 
-      {/* NIMA UÇUN */}
+      {/* NIMA UCHUN */}
       <section className="st-sec">
         <div className="w">
-          <div className="st-hd"><div className="kick">{tx(lang, "Ğoya")}</div><h2>{tx(lang, "Bitta ölçov — hamma uçun tuşunarli")}</h2></div>
+          <div className="st-hd"><div className="kick">{tx(lang, "Gʻoya")}</div><h2>{tx(lang, "Bitta oʻlchov — hamma uchun tushunarli")}</h2></div>
           <div className={`st-why${wOn ? " on" : ""}`} ref={wRef}>
             {why.map(([h, p], i) => (
               <div key={h} className="st-wc" style={{ "--d": i } as V}>
@@ -167,7 +167,7 @@ export function StandardsPage({ lang }: { lang: Lang }) {
       {/* JARAYON */}
       <section className="st-sec st-soft">
         <div className="w">
-          <div className="st-hd"><div className="kick">{tx(lang, "Jarayon")}</div><h2>{tx(lang, "Baholaş qanday ötadi")}</h2><p>{tx(lang, "Hujjatlar va joyidagi tekşiruv: ball faqat isbotlangan maʼlumotga beriladi.")}</p></div>
+          <div className="st-hd"><div className="kick">{tx(lang, "Jarayon")}</div><h2>{tx(lang, "Baholash qanday oʻtadi")}</h2><p>{tx(lang, "Hujjatlar va joyidagi tekshiruv: ball faqat isbotlangan maʼlumotga beriladi.")}</p></div>
           <div className={`st-pr${pOn ? " on" : ""}`} ref={pRef}>
             <svg className="st-pl" viewBox="0 0 1000 4" preserveAspectRatio="none" aria-hidden="true"><path className="dr" pathLength={1} d="M0 2H1000" /></svg>
             {steps.map(([h, p], i) => (
@@ -183,7 +183,7 @@ export function StandardsPage({ lang }: { lang: Lang }) {
       {/* MEZONLAR + BALLAR TAQSIMOTI */}
       <section className="st-sec" id="mezonlar">
         <div className="w">
-          <div className="st-hd"><div className="kick">{tx(lang, "Mezonlar")}</div><h2>{tx(lang, "10 mezon va ballar taqsimoti")}</h2><p>{tx(lang, "Eng katta vazn — model isboti va moliyaviy şaffoflikda: françayzi uçun eng muhim xavflar şu yerda.")}</p></div>
+          <div className="st-hd"><div className="kick">{tx(lang, "Mezonlar")}</div><h2>{tx(lang, "10 mezon va ballar taqsimoti")}</h2><p>{tx(lang, "Eng katta vazn — model isboti va moliyaviy shaffoflikda: franchayzi uchun eng muhim xavflar shu yerda.")}</p></div>
           <div className={`st-ex${eOn ? " on" : ""}`} ref={eRef}>
             <div className="st-stack" role="list" aria-label={tx(lang, "Ballar taqsimoti")}>
               {CRIT.map((x, i) => (
@@ -233,11 +233,11 @@ export function StandardsPage({ lang }: { lang: Lang }) {
           <div className="st-rt-t">
             <div className="kick">{tx(lang, "Natija")}</div>
             <h2>{tx(lang, "IELTS sertifikati kabi aniq natija")}</h2>
-            <p>{tx(lang, "Har bir baholangan brend rasmiy natija varaqasini oladi: har mezon böyiça ball, umumiy ball, daraja va reyestrda tekşiriladigan raqam.")}</p>
+            <p>{tx(lang, "Har bir baholangan brend rasmiy natija varaqasini oladi: har mezon boʻyicha ball, umumiy ball, daraja va reyestrda tekshiriladigan raqam.")}</p>
             <ul className="st-rl">
-              <li>{tx(lang, "Ballar mezonlar kesimida körsatiladi")}</li>
-              <li>{tx(lang, "Raqam orqali reyestrda tekşiriladi")}</li>
-              <li>{tx(lang, "Amal qiliş muddati yozilgan")}</li>
+              <li>{tx(lang, "Ballar mezonlar kesimida koʻrsatiladi")}</li>
+              <li>{tx(lang, "Raqam orqali reyestrda tekshiriladi")}</li>
+              <li>{tx(lang, "Amal qilish muddati yozilgan")}</li>
             </ul>
             <Link className="pill pw" href={`/${lang}/rating/${sample.id}`}>{tx(lang, "Namuna brend sahifasi")}<span aria-hidden="true">↗</span></Link>
           </div>
@@ -268,7 +268,7 @@ export function StandardsPage({ lang }: { lang: Lang }) {
       {/* DARAJALAR */}
       <section className="st-sec">
         <div className="w">
-          <div className="st-hd"><div className="kick">{tx(lang, "Darajalar")}</div><h2>{tx(lang, "Baholaş natijalari")}</h2><p>{tx(lang, "Ball qaysi oraliqqa tuşsa, şu daraja va sertifikat muddati beriladi.")}</p></div>
+          <div className="st-hd"><div className="kick">{tx(lang, "Darajalar")}</div><h2>{tx(lang, "Baholash natijalari")}</h2><p>{tx(lang, "Ball qaysi oraliqqa tushsa, shu daraja va sertifikat muddati beriladi.")}</p></div>
           <div className={`st-lv${lOn ? " on" : ""}`} ref={lRef}>
             <div className="st-scale">
               <div className="st-zn">
@@ -296,12 +296,12 @@ export function StandardsPage({ lang }: { lang: Lang }) {
       <section className="st-sec st-cta">
         <div className="w st-cg">
           <div>
-            <h2>{tx(lang, "Standartning töliq matni")}</h2>
-            <p>PDF · v1.0, 2026 · {tx(lang, "Mezonlar, tekşiruv tartibi va hujjatlar röyxati")}</p>
+            <h2>{tx(lang, "Standartning toʻliq matni")}</h2>
+            <p>PDF · v1.0, 2026 · {tx(lang, "Mezonlar, tekshiruv tartibi va hujjatlar roʻyxati")}</p>
           </div>
           <div className="st-cb">
-            <ApplyButton className="pill pd" source={tx(lang, "Standart PDF")} title={tx(lang, "Franşiza standarti v1.0")} gate="standart">{t(lang, "dlPdf")}</ApplyButton>
-            <ApplyButton className="pill pw" source="Standartlar" title={tx(lang, "Brendimni baholatiş")}>{tx(lang, "Brendimni baholatiş")}<span aria-hidden="true">→</span></ApplyButton>
+            <ApplyButton className="pill pd" source={tx(lang, "Standart PDF")} title={tx(lang, "Franshiza standarti v1.0")} gate="standart">{t(lang, "dlPdf")}</ApplyButton>
+            <ApplyButton className="pill pw" source="Standartlar" title={tx(lang, "Brendimni baholatish")}>{tx(lang, "Brendimni baholatish")}<span aria-hidden="true">→</span></ApplyButton>
           </div>
         </div>
       </section>

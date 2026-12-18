@@ -7,7 +7,7 @@ import { tx } from "@/lib/tx";
 export function ResearchView({ lang }: { lang: Lang }) {
   const D = dl(lang);
   const R = D.RESEARCH;
-  const title = `${tx(lang, "Özbekiston franşiza bozori")} ${R.year}`;
+  const title = `${tx(lang, "Oʻzbekiston franshiza bozori")} ${R.year}`;
   // sector figures computed from the brands in the FSA rating
   const stats: SectorStat[] = R.sectors.map(([n, share]) => {
     const fs = D.FRANCHISES.filter((f) => f.s === n);

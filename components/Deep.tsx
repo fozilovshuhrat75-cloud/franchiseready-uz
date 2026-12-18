@@ -60,9 +60,9 @@ export function Roi({ lang, preset }: { lang: Lang; preset?: RoiPreset }) {
   const be = pay <= 36 ? { x: X(pay), y: Y(0) } : null;
 
   const verdict = {
-    ok: tx(lang, "Yaxşi: 2 yil içida qoplanadi."),
-    mid: tx(lang, "Örtaça: qoplaniş 2–3 yil. Raqamlarni filiallar bilan tekşiring."),
-    bad: tx(lang, "Xavfli: 3 yilda qoplanmaydi. Narx, marja yoki royaltini qayta körib çiqing."),
+    ok: tx(lang, "Yaxshi: 2 yil ichida qoplanadi."),
+    mid: tx(lang, "Oʻrtacha: qoplanish 2–3 yil. Raqamlarni filiallar bilan tekshiring."),
+    bad: tx(lang, "Xavfli: 3 yilda qoplanmaydi. Narx, marja yoki royaltini qayta koʻrib chiqing."),
   }[tone];
   const gap = p.payClaim && isFinite(pay) ? Math.round(pay - p.payClaim) : null;
 
@@ -70,15 +70,15 @@ export function Roi({ lang, preset }: { lang: Lang; preset?: RoiPreset }) {
     <div ref={ref} className={`roi${seen ? " in" : ""}`}>
       <div className="roi-in">
         <Field id={id} k="inv" label={tx(lang, "Investitsiya")} v={inv} set={setInv} min={5} max={200} step={1} fmt={(n) => money(n) + unit(lang, "k")} />
-        <Field id={id} k="rev" label={tx(lang, "Oylik tuşum")} v={rev} set={setRev} min={2} max={120} step={0.5} fmt={(n) => money(n) + unit(lang, "k")} />
-        <Field id={id} k="mar" label={tx(lang, "Sof marja (royaltigaça)")} v={mar} set={setMar} min={5} max={45} step={1} fmt={(n) => `${n}%`} />
+        <Field id={id} k="rev" label={tx(lang, "Oylik tushum")} v={rev} set={setRev} min={2} max={120} step={0.5} fmt={(n) => money(n) + unit(lang, "k")} />
+        <Field id={id} k="mar" label={tx(lang, "Sof marja (royaltigacha)")} v={mar} set={setMar} min={5} max={45} step={1} fmt={(n) => `${n}%`} />
         <Field id={id} k="roy" label={fixed ? `${tx(lang, "Royalti")} (+${money(fixed)}${unit(lang, "k")} / ${unit(lang, "mo")})` : tx(lang, "Royalti")} v={roy} set={setRoy} min={0} max={12} step={0.5} fmt={(n) => `${n}%`} />
-        <p className="roi-note">{tx(lang, "Boşlanğiç qiymatlar françayzor vaʼdasidan olingan. Öz raqamlaringizni kiriting.")}</p>
+        <p className="roi-note">{tx(lang, "Boshlangʻich qiymatlar franchayzor vaʼdasidan olingan. Oʻz raqamlaringizni kiriting.")}</p>
       </div>
       <div className="roi-out">
         <div className="roi-kpis">
           <div><span>{tx(lang, "Oylik sof foyda")}</span><b className={profit <= 0 ? "neg" : undefined}>{money(profit)}{unit(lang, "k")}</b></div>
-          <div><span>{tx(lang, "Qoplaniş")}</span><b>{isFinite(pay) ? `${Math.ceil(pay)} ${unit(lang, "mo")}` : "∞"}</b></div>
+          <div><span>{tx(lang, "Qoplanish")}</span><b>{isFinite(pay) ? `${Math.ceil(pay)} ${unit(lang, "mo")}` : "∞"}</b></div>
           <div><span>{tx(lang, "3 yildan keyin")}</span><b className={net36 < 0 ? "neg" : "pos"}>{money(net36)}{unit(lang, "k")}</b><small>ROI {isFinite(roi36) ? `${Math.round(roi36)}%` : "—"}</small></div>
         </div>
         <figure className="roi-ch" aria-label={tx(lang, "36 oylik pul oqimi")}>
@@ -101,11 +101,11 @@ export function Roi({ lang, preset }: { lang: Lang; preset?: RoiPreset }) {
           <div>
             <b>{verdict}</b>
             {gap !== null && Math.abs(gap) >= 2 && (
-              <span>{gap > 0 ? tx(lang, "Sizning hisobingiz françayzor vaʼdasidan uzoqroq:") : tx(lang, "Sizning hisobingiz françayzor vaʼdasidan qisqaroq:")} {Math.abs(gap)} {unit(lang, "mo")} ({tx(lang, "vaʼda")}: {p.payClaim} {unit(lang, "mo")})</span>
+              <span>{gap > 0 ? tx(lang, "Sizning hisobingiz franchayzor vaʼdasidan uzoqroq:") : tx(lang, "Sizning hisobingiz franchayzor vaʼdasidan qisqaroq:")} {Math.abs(gap)} {unit(lang, "mo")} ({tx(lang, "vaʼda")}: {p.payClaim} {unit(lang, "mo")})</span>
             )}
           </div>
         </div>
-        <ApplyButton className="btn b1" source={`Kalkulyator${p.name ? `: ${p.name}` : ""}`} title={tx(lang, "Raqamlarni ekspert bilan tekşiriş")}>{tx(lang, "Raqamlarni ekspert bilan tekşiriş")}</ApplyButton>
+        <ApplyButton className="btn b1" source={`Kalkulyator${p.name ? `: ${p.name}` : ""}`} title={tx(lang, "Raqamlarni ekspert bilan tekshirish")}>{tx(lang, "Raqamlarni ekspert bilan tekshirish")}</ApplyButton>
       </div>
     </div>
   );
@@ -125,7 +125,7 @@ export function Radar({ lang, labels, brand, avg, name, sector }: { lang: Lang; 
   return (
     <div ref={ref} className={`rad${seen ? " in" : ""}`}>
       <div className="rad-fig">
-        <svg viewBox="0 0 320 320" role="img" aria-label={`${name}: ${tx(lang, "10 mezon böyiça profil")}`}>
+        <svg viewBox="0 0 320 320" role="img" aria-label={`${name}: ${tx(lang, "10 mezon boʻyicha profil")}`}>
           {[0.25, 0.5, 0.75, 1].map((k) => <polygon key={k} className="rad-ring" points={labels.map((_, i) => pt(i, R * k).join(",")).join(" ")} />)}
           {labels.map((_, i) => { const [x, y] = pt(i, R); return <line key={i} className={`rad-ax${hot === i ? " on" : ""}`} x1={C} y1={C} x2={x} y2={y} />; })}
           <polygon className="rad-avg" points={poly(avg)} />
@@ -133,10 +133,10 @@ export function Radar({ lang, labels, brand, avg, name, sector }: { lang: Lang; 
           {brand.map((v, i) => { const [x, y] = pt(i, R * Math.max(0.04, Math.min(1, v))); return <circle key={i} className={`rad-pt${hot === i ? " on" : ""}`} cx={x} cy={y} r={hot === i ? 6 : 4} style={{ "--d": `${i * 40}ms` } as React.CSSProperties} />; })}
           {labels.map((_, i) => { const [x, y] = pt(i, R + 20); return <text key={i} className={`rad-n${hot === i ? " on" : ""}`} x={x} y={y} textAnchor="middle" dominantBaseline="central">{i + 1}</text>; })}
         </svg>
-        <div className="rad-leg"><span className="b">{name}</span><span className="a">{tx(lang, "Soha örtaçasi")}: {sector}</span></div>
+        <div className="rad-leg"><span className="b">{name}</span><span className="a">{tx(lang, "Soha oʻrtachasi")}: {sector}</span></div>
       </div>
       <div className="rad-side">
-        <p className="rad-sum"><b>{better}/10</b> {tx(lang, "mezonda brend soha örtaçasidan yuqori.")}</p>
+        <p className="rad-sum"><b>{better}/10</b> {tx(lang, "mezonda brend soha oʻrtachasidan yuqori.")}</p>
         <ol className="rad-list">
           {labels.map((l, i) => {
             const d = Math.round((brand[i] - avg[i]) * 100);

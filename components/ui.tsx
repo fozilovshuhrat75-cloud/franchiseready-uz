@@ -93,7 +93,7 @@ export const BrandCard = ({ f, lang, rank }: { f: Franchise; lang: Lang; rank?: 
     </div>
     <div className="fm">
       <div><span>{tx(lang, "Investitsiya")}</span><b>{usd(f.inv, lang)}</b></div>
-      <div><span>{tx(lang, "Qoplaniş")}</span><b>{f.pay} {unit(lang, "mo")}</b></div>
+      <div><span>{tx(lang, "Qoplanish")}</span><b>{f.pay} {unit(lang, "mo")}</b></div>
       <div><span>{tx(lang, "Nuqtalar")}</span><b>{f.loc}</b></div>
     </div>
     <div className="ft2">

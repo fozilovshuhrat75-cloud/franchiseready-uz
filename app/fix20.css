@@ -1,4 +1,4 @@
-/* FSA yordamçisi: quloqçinli operator belgisi (SVG) */
+/* FSA yordamchisi: quloqchinli operator belgisi (SVG) */
 .hm{display:block;width:100%;height:100%;overflow:visible}
 .hm .hm-band,.hm .hm-boom{fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round}
 .hm .hm-band{stroke-width:3.3}
@@ -21,7 +21,7 @@
 .panel .tri2.sup{width:40px;height:40px;flex:none;display:grid;place-items:center;color:#171717;background:var(--or,#ff5200);border-radius:50%}
 .panel .tri2.sup .hm{width:31px;height:31px}
 .panel .tri2.sup::after{z-index:1}
-/* panel ochilganda belgi özi çiziladi */
+/* panel ochilganda belgi oʻzi chiziladi */
 .panel.on .tri2.sup .hm-band{stroke-dasharray:1;stroke-dashoffset:1;animation:fsaHmDraw .7s .12s cubic-bezier(.6,.05,.25,1) forwards}
 .panel.on .tri2.sup .hm-boom{stroke-dasharray:1;stroke-dashoffset:1;animation:fsaHmDraw .45s .62s cubic-bezier(.6,.05,.25,1) forwards}
 .panel.on .tri2.sup .hm-cup{transform:scale(0);animation:fsaHmPop .42s .36s cubic-bezier(.3,1.6,.5,1) forwards}

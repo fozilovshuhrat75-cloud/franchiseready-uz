@@ -28,10 +28,10 @@ export function ApplyProvider({ lang, children }: { lang: Lang; children: ReactN
       <dialog ref={ref} onClose={() => setO(null)} onClick={(e) => { if (e.target === ref.current) close(); }} aria-labelledby="dlg-t">
         {o && (
           <div className="dlg">
-            <button className="x" type="button" onClick={close} aria-label={tx(lang, "Yopiş")}>×</button>
+            <button className="x" type="button" onClick={close} aria-label={tx(lang, "Yopish")}>×</button>
             <div className="kick">{o.gate ? "PDF" : t(lang, "apply")}</div>
             <h2 id="dlg-t" style={{ fontSize: 26, paddingRight: 40 }}>{o.title || t(lang, "formT")}</h2>
-            {o.gate && <p className="mut">{tx(lang, "Yuklab oliş uçun ism va telefonni kiriting.")}</p>}
+            {o.gate && <p className="mut">{tx(lang, "Yuklab olish uchun ism va telefonni kiriting.")}</p>}
             <LeadForm
               lang={lang}
               source={o.source}

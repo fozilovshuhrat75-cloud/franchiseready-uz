@@ -6,7 +6,7 @@ import { tx } from "@/lib/tx";
 
 export async function generateMetadata({ params }: { params: Promise<{ lang: Lang }> }): Promise<Metadata> {
   const { lang } = await params;
-  return { title: t(lang, "news"), description: tx(lang, "FSA yangiliklari, franşiza bozori böyiça maqolalar va tadbirlar."), alternates: { canonical: `/${lang}/news` } };
+  return { title: t(lang, "news"), description: tx(lang, "FSA yangiliklari, franshiza bozori boʻyicha maqolalar va tadbirlar."), alternates: { canonical: `/${lang}/news` } };
 }
 
 export default async function News({ params }: { params: Promise<{ lang: Lang }> }) {
@@ -16,7 +16,7 @@ export default async function News({ params }: { params: Promise<{ lang: Lang }>
     <>
       <section className="ph-h nw-h"><div className="w">
         <h1 aria-label={t(lang, "news")}><Words text={t(lang, "news")} /></h1>
-        <p className="lead" style={{ maxWidth: "60ch" }}>{tx(lang, "Franşiza bozori, reyting yangilanişlari, françayzi va françayzorlar uçun maqolalar.")}</p>
+        <p className="lead" style={{ maxWidth: "60ch" }}>{tx(lang, "Franshiza bozori, reyting yangilanishlari, franchayzi va franchayzorlar uchun maqolalar.")}</p>
         <span className="nw-date">{tx(lang, "Yangilandi")}: {fmtDate(lang, built)}</span>
       </div></section>
       <section className="band nw-band"><div className="w"><NewsHub lang={lang} built={built} /><Note>{t(lang, "sample")}</Note></div></section>

@@ -43,8 +43,8 @@ export function Gauge({ lang }: { lang: Lang }) {
     <div className="gauge-wrap">
       <div>
         <div className="kick">{tx(lang, "Natija")}</div>
-        <h2>{tx(lang, "Ball qaysi darajaga tuşadi")}</h2>
-        <p className="lead">{tx(lang, "Yakuniy ball tört darajadan biriga töğri keladi. Darajani tanlang, körsatkiç öşa oraliqqa buriladi.")}</p>
+        <h2>{tx(lang, "Ball qaysi darajaga tushadi")}</h2>
+        <p className="lead">{tx(lang, "Yakuniy ball toʻrt darajadan biriga toʻgʻri keladi. Darajani tanlang, koʻrsatkich oʻsha oraliqqa buriladi.")}</p>
         <div className="levels" role="tablist" aria-label={tx(lang, "Darajalar")}>
           {dl(lang).LEVELS.map((l, k) => (
             <button key={l.g} type="button" role="tab" aria-selected={k === i} className={k === i ? "on" : ""} onClick={() => pick(k)} onMouseEnter={() => pick(k)} onFocus={() => pick(k)}>
@@ -56,7 +56,7 @@ export function Gauge({ lang }: { lang: Lang }) {
           ))}
         </div>
       </div>
-      <figure className="gauge" aria-label={`${tx(lang, "100 ballik şkala. Namuna:")} ${v} / 100, ${L.n}`}>
+      <figure className="gauge" aria-label={`${tx(lang, "100 ballik shkala. Namuna:")} ${v} / 100, ${L.n}`}>
         <svg viewBox="0 0 300 180" aria-hidden="true">
           <path className="g-bg" d="M30 160A120 120 0 0 1 270 160" pathLength={100} />
           <path className="g-seg" style={{ stroke: GAUGE[3].c, strokeDasharray: "49 100" }} d="M30 160A120 120 0 0 1 270 160" pathLength={100} />
@@ -97,17 +97,17 @@ export function CertCheck({ lang }: { lang: Lang }) {
   return (
     <div className="hc-in">
       <div className="hc-l">
-        <div className="kick">{tx(lang, "Sertifikatni tekşiriş")}</div>
-        <h2>{tx(lang, "Franşizaga pul tikişdan oldin tekşiring")}</h2>
-        <p className="lead">{tx(lang, "Brend nomi yoki sertifikat raqamini kiriting. FSA reyestri darajani, ballni va amal qiliş muddatini körsatadi.")}</p>
+        <div className="kick">{tx(lang, "Sertifikatni tekshirish")}</div>
+        <h2>{tx(lang, "Franshizaga pul tikishdan oldin tekshiring")}</h2>
+        <p className="lead">{tx(lang, "Brend nomi yoki sertifikat raqamini kiriting. FSA reyestri darajani, ballni va amal qilish muddatini koʻrsatadi.")}</p>
         <form className="hc-form" role="search" onSubmit={go}>
           <label className="sr" htmlFor="cq">{tx(lang, "Brend nomi yoki sertifikat raqami")}</label>
           <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.6-3.6" /></svg>
           <input id="cq" value={q} onChange={(e) => setQ(e.target.value)} placeholder={`${tx(lang, "Brend yoki")} ${ex.no}`} autoComplete="off" spellCheck={false} />
-          <button className="btn b1 arrow" type="submit">{tx(lang, "Tekşiriş")}</button>
+          <button className="btn b1 arrow" type="submit">{tx(lang, "Tekshirish")}</button>
         </form>
         <div className="hc-try">
-          <span>{tx(lang, "Sinab köring:")}</span>
+          <span>{tx(lang, "Sinab koʻring:")}</span>
           {tries.map((t) => <button key={t} type="button" onClick={() => setQ(t)}>{t}</button>)}
         </div>
       </div>
@@ -128,14 +128,14 @@ export function CertCheck({ lang }: { lang: Lang }) {
               <div><dt>{tx(lang, "Sertifikat")}</dt><dd>{ok ? f.no : "—"}</dd></div>
               <div><dt>{tx(lang, "Amal qiladi")}</dt><dd>{ok ? f.v : "—"}</dd></div>
             </dl>
-            <span className="hc-more">{tx(lang, "Brend sahifasini oçiş →")}</span>
+            <span className="hc-more">{tx(lang, "Brend sahifasini ochish →")}</span>
           </Link>
         ) : (
           <div className="hc-card none">
             <div className="hc-top"><span className="hc-lbl">{tx(lang, "FSA reyestri")}</span><span className="hc-st no">{tx(lang, "Topilmadi")}</span></div>
-            <b className="hc-nf">{tx(lang, "Bu brend FSA reyestrida yöq")}</b>
-            <p>{tx(lang, "Demak, u mustaqil baholaşdan ötmagan. Pul tikişdan oldin 2 daqiqalik bepul testdan öting.")}</p>
-            <Link className="btn b1 arrow" href={`/${lang}/check`}>{tx(lang, "Bepul testni boşlaş")}</Link>
+            <b className="hc-nf">{tx(lang, "Bu brend FSA reyestrida yoʻq")}</b>
+            <p>{tx(lang, "Demak, u mustaqil baholashdan oʻtmagan. Pul tikishdan oldin 2 daqiqalik bepul testdan oʻting.")}</p>
+            <Link className="btn b1 arrow" href={`/${lang}/check`}>{tx(lang, "Bepul testni boshlash")}</Link>
           </div>
         )}
       </div>
@@ -147,7 +147,7 @@ export function CertCheck({ lang }: { lang: Lang }) {
 export function Notice({ lang }: { lang: Lang }) {
   return (
     <Link className="notice" href={`/${lang}/research`}>
-      <span className="w"><span className="dot" />{tx(lang, "Yangi: Özbekiston franşiza bozori — 2026 tadqiqoti")} <span className="ar">→</span></span>
+      <span className="w"><span className="dot" />{tx(lang, "Yangi: Oʻzbekiston franshiza bozori — 2026 tadqiqoti")} <span className="ar">→</span></span>
     </Link>
   );
 }
@@ -155,14 +155,14 @@ export function Notice({ lang }: { lang: Lang }) {
 /* ---------- "Savol berish" yordamchisi ---------- */
 type Msg = { b: boolean; t: string; l?: [string, string] };
 const QA: { k: RegExp; a: string; l?: [string, string] }[] = [
-  { k: /sotib|tekshir|tekşir|investor|xavf|купи|покуп|провер|риск|buy|check|risk/i, a: "Sotib olişdan oldin 3 narsani tekşiring: işlayotgan nuqtalar soni va yoşi, raqamli P&L namunasi va şartnomadagi hudud hamda çiqiş şartlari. Bepul onlayn test 2 daqiqada tavsiya beradi.", l: ["Bepul testni boşlaş", "check"] },
-  { k: /tayyor|biznesim|franchayzer|françayzer|baholat|готов|бизнес|оцен|ready|my business|assess/i, a: "Biznes franşizaga tayyor bölişi uçun kamida 1 yil işlagan nuqta, yozma standartlar va tuşunarli moliyaviy model kerak. FSA ekspertlari 10 mezon böyiça baholab, sertifikat beradi.", l: ["Baholaş xizmati", "services"] },
-  { k: /a.?zo|member|narx|qancha|qança|член|цен|стоим|price|cost/i, a: "Aʼzolik françayzorlar va françayzilar uçun oçiq. Tariflar va imkoniyatlar Aʼzolik sahifasida.", l: ["Aʼzolik şartlari", "membership"] },
-  { k: /reyting|ball|daraja|mezon|standart|рейтинг|балл|уров|критер|стандарт|rating|score|grade|criteri/i, a: "Har bir franşiza 10 oçiq mezon böyiça 100 ballik şkalada baholanadi: A (85+), B (70+), C (50+). Mezonlar va oğirliklar töliq oçiq.", l: ["Mezonlarni köriş", "standards"] },
+  { k: /sotib|tekshir|tekshir|investor|xavf|купи|покуп|провер|риск|buy|check|risk/i, a: "Sotib olishdan oldin 3 narsani tekshiring: ishlayotgan nuqtalar soni va yoshi, raqamli P&L namunasi va shartnomadagi hudud hamda chiqish shartlari. Bepul onlayn test 2 daqiqada tavsiya beradi.", l: ["Bepul testni boshlash", "check"] },
+  { k: /tayyor|biznesim|franchayzer|franchayzer|baholat|готов|бизнес|оцен|ready|my business|assess/i, a: "Biznes franshizaga tayyor boʻlishi uchun kamida 1 yil ishlagan nuqta, yozma standartlar va tushunarli moliyaviy model kerak. FSA ekspertlari 10 mezon boʻyicha baholab, sertifikat beradi.", l: ["Baholash xizmati", "services"] },
+  { k: /a.?zo|member|narx|qancha|qancha|член|цен|стоим|price|cost/i, a: "Aʼzolik franchayzorlar va franchayzilar uchun ochiq. Tariflar va imkoniyatlar Aʼzolik sahifasida.", l: ["Aʼzolik shartlari", "membership"] },
+  { k: /reyting|ball|daraja|mezon|standart|рейтинг|балл|уров|критер|стандарт|rating|score|grade|criteri/i, a: "Har bir franshiza 10 ochiq mezon boʻyicha 100 ballik shkalada baholanadi: A (85+), B (70+), C (50+). Mezonlar va ogʻirliklar toʻliq ochiq.", l: ["Mezonlarni koʻrish", "standards"] },
 ];
-const CHIPS = ["Franşiza sotib olişdan oldin nimani tekşiray?", "Biznesim franşizaga tayyormi?", "Aʼzolik qanday böladi?"];
+const CHIPS = ["Franshiza sotib olishdan oldin nimani tekshiray?", "Biznesim franshizaga tayyormi?", "Aʼzolik qanday boʻladi?"];
 
-/* Quloqçinli operator belgisi (yordamçi avatari) */
+/* Quloqchinli operator belgisi (yordamchi avatari) */
 function HelpMark() {
   return (
     <svg className="hm" viewBox="0 0 48 48" aria-hidden="true" focusable="false">
@@ -181,7 +181,7 @@ function HelpMark() {
 
 export function Assistant({ lang }: { lang: Lang }) {
   const [open, setOpen] = useState(false);
-  const [msgs, setMsgs] = useState<Msg[]>([{ b: true, t: tx(lang, "Salom! Franşiza, FSA standarti yoki aʼzolik haqida sörang.") }]);
+  const [msgs, setMsgs] = useState<Msg[]>([{ b: true, t: tx(lang, "Salom! Franshiza, FSA standarti yoki aʼzolik haqida soʻrang.") }]);
   const [q, setQ] = useState("");
   const box = useRef<HTMLDivElement>(null);
   useEffect(() => { box.current?.scrollTo({ top: 1e6, behavior: "smooth" }); }, [msgs]);
@@ -201,10 +201,10 @@ export function Assistant({ lang }: { lang: Lang }) {
   return (
     <>
       <button type="button" className={`fab${open ? " on" : ""}`} data-hint={tx(lang, "Savolingiz bormi? Darhol javob beramiz")} aria-expanded={open} aria-controls="fsa-ai" onClick={() => setOpen((o) => !o)}>
-        <i className="sup" aria-hidden="true"><HelpMark /></i><span>{open ? tx(lang, "Yopiş") : tx(lang, "Savol beriş")}</span>
+        <i className="sup" aria-hidden="true"><HelpMark /></i><span>{open ? tx(lang, "Yopish") : tx(lang, "Savol berish")}</span>
       </button>
-      <div className={`panel${open ? " on" : ""}`} id="fsa-ai" role="dialog" aria-label={tx(lang, "FSA yordamçisi")} aria-hidden={!open}>
-        <div className="ph2"><b><span className="tri2 sup"><HelpMark /></span>{tx(lang, "FSA yordamçisi")}</b><button type="button" onClick={() => setOpen(false)} aria-label={tx(lang, "Yopiş")}>×</button></div>
+      <div className={`panel${open ? " on" : ""}`} id="fsa-ai" role="dialog" aria-label={tx(lang, "FSA yordamchisi")} aria-hidden={!open}>
+        <div className="ph2"><b><span className="tri2 sup"><HelpMark /></span>{tx(lang, "FSA yordamchisi")}</b><button type="button" onClick={() => setOpen(false)} aria-label={tx(lang, "Yopish")}>×</button></div>
         <div className="msgs" ref={box} aria-live="polite">
           {msgs.map((m, k) => (
             <div key={k} className={`msg${m.b ? " bot" : ""}`}>
@@ -217,7 +217,7 @@ export function Assistant({ lang }: { lang: Lang }) {
         <form className="ask" onSubmit={(e) => { e.preventDefault(); ask(q); }}>
           <label className="sr" htmlFor="aiq">{tx(lang, "Savolingiz")}</label>
           <input id="aiq" value={q} onChange={(e) => setQ(e.target.value)} placeholder={tx(lang, "Savolingiz…")} autoComplete="off" tabIndex={open ? 0 : -1} />
-          <button type="submit" aria-label={tx(lang, "Yuboriş")} tabIndex={open ? 0 : -1}>→</button>
+          <button type="submit" aria-label={tx(lang, "Yuborish")} tabIndex={open ? 0 : -1}>→</button>
         </form>
       </div>
     </>

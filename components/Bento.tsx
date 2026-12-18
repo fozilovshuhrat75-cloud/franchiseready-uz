@@ -67,7 +67,7 @@ export function Bento({ lang }: { lang: Lang }) {
   const [a, b] = [top[0], top[3] || top[1]];
   const cmp: [string, number, number, boolean][] = [
     [tx(lang, "Ball"), a.sc, b.sc, true],
-    [tx(lang, "Qoplaniş"), a.pay, b.pay, false],
+    [tx(lang, "Qoplanish"), a.pay, b.pay, false],
     [tx(lang, "Nuqtalar"), a.loc, b.loc, true],
   ];
 
@@ -76,12 +76,12 @@ export function Bento({ lang }: { lang: Lang }) {
       <div className="w">
         <div className="bento-head">
           <span className="bt-pill"><i />{tx(lang, "Bitta platforma")}</span>
-          <h2 id="bento-h">{tx(lang, "Taxmin emas — tekşirilgan tizim.")}</h2>
-          <p>{tx(lang, "Reyting, brend profili, kalkulyator, soliştiriş va sertifikat — franşiza haqida qaror qabul qiliş uçun kerak bölgan hamma narsa bir joyda.")}</p>
+          <h2 id="bento-h">{tx(lang, "Taxmin emas — tekshirilgan tizim.")}</h2>
+          <p>{tx(lang, "Reyting, brend profili, kalkulyator, solishtirish va sertifikat — franshiza haqida qaror qabul qilish uchun kerak boʻlgan hamma narsa bir joyda.")}</p>
         </div>
 
         <div ref={ref} className={`bento${seen ? " on" : ""}`}>
-          <Tile cls="b-rank" i={0} kick={tx(lang, "Reyting")} title={tx(lang, "Eng yuqori ball olgan franşizalar")} href={`/${lang}/rating`} cta={tx(lang, "Töliq reyting")}>
+          <Tile cls="b-rank" i={0} kick={tx(lang, "Reyting")} title={tx(lang, "Eng yuqori ball olgan franshizalar")} href={`/${lang}/rating`} cta={tx(lang, "Toʻliq reyting")}>
             <ol className="bt-lb">
               {top.map((f, k) => (
                 <li key={f.id} className={`g${f.gk}`} style={{ ["--d" as string]: k }}>
@@ -99,21 +99,21 @@ export function Bento({ lang }: { lang: Lang }) {
 
           <Tile cls="b-rad" i={1} kick={tx(lang, "Brend profili")} title={tx(lang, "10 mezon, bir qarashda")} href={`/${lang}/rating/${lead.id}`} cta={lead.n}>
             <MiniRadar v={norm(lead.cs)} avg={avg} />
-            <div className="bt-leg"><span><i className="o" />{lead.n}</span><span><i />{tx(lang, "Soha örtaçasi")}</span></div>
+            <div className="bt-leg"><span><i className="o" />{lead.n}</span><span><i />{tx(lang, "Soha oʻrtachasi")}</span></div>
           </Tile>
 
-          <Tile cls="b-roi" i={2} kick={tx(lang, "Kalkulyator")} title={tx(lang, "Pulingiz qança vaqtda qaytadi?")} href={`/${lang}/check`} cta={tx(lang, "Töliq hisob-kitob")}>
+          <Tile cls="b-roi" i={2} kick={tx(lang, "Kalkulyator")} title={tx(lang, "Pulingiz qancha vaqtda qaytadi?")} href={`/${lang}/check`} cta={tx(lang, "Toʻliq hisob-kitob")}>
             <div className="bt-roi">
               <div className="row"><span>{tx(lang, "Investitsiya")}</span><b>${inv}{unit(lang, "k")}</b></div>
               <input type="range" min={10} max={120} step={5} value={inv} onChange={(e) => setInv(+e.target.value)} aria-label={tx(lang, "Investitsiya")} style={{ ["--p" as string]: `${((inv - 10) / 110) * 100}%` }} />
               <div className={`out ${verdict}`}>
                 <b>{pay}</b><span>{unit(lang, "mo")}</span>
-                <em>{verdict === "ok" ? tx(lang, "Yaxşi muddat") : verdict === "mid" ? tx(lang, "Örtaça") : tx(lang, "Uzoq muddat")}</em>
+                <em>{verdict === "ok" ? tx(lang, "Yaxshi muddat") : verdict === "mid" ? tx(lang, "Oʻrtacha") : tx(lang, "Uzoq muddat")}</em>
               </div>
             </div>
           </Tile>
 
-          <Tile cls="b-cert" i={3} kick={tx(lang, "Sertifikat")} title={tx(lang, "Bir bosişda tekşiriladi")} href={`/${lang}/rating/${lead.id}`} cta={tx(lang, "Sertifikatni tekşiriş")}>
+          <Tile cls="b-cert" i={3} kick={tx(lang, "Sertifikat")} title={tx(lang, "Bir bosishda tekshiriladi")} href={`/${lang}/rating/${lead.id}`} cta={tx(lang, "Sertifikatni tekshirish")}>
             <div className="bt-cert">
               <div className="cc">
                 <span className="cc-g">{lead.g}</span>
@@ -126,7 +126,7 @@ export function Bento({ lang }: { lang: Lang }) {
             </div>
           </Tile>
 
-          <Tile cls="b-cmp" i={4} kick={tx(lang, "Soliştiriş")} title={tx(lang, "Yonma-yon, raqamlar bilan")} href={`/${lang}/compare`} cta={tx(lang, "Soliştiriş")}>
+          <Tile cls="b-cmp" i={4} kick={tx(lang, "Solishtirish")} title={tx(lang, "Yonma-yon, raqamlar bilan")} href={`/${lang}/compare`} cta={tx(lang, "Solishtirish")}>
             <div className="bt-cmp">
               <div className="hd"><b>{a.n}</b><span>vs</span><b>{b.n}</b></div>
               {cmp.map(([l, x, y, hi]) => {
@@ -144,11 +144,11 @@ export function Bento({ lang }: { lang: Lang }) {
             </div>
           </Tile>
 
-          <Tile cls="b-stat" i={5} kick={tx(lang, "Metodika")} title={tx(lang, "Oçiq va bir xil qoida")} href={`/${lang}/standards`} cta={tx(lang, "Standartni öqiş")}>
+          <Tile cls="b-stat" i={5} kick={tx(lang, "Metodika")} title={tx(lang, "Ochiq va bir xil qoida")} href={`/${lang}/standards`} cta={tx(lang, "Standartni oʻqish")}>
             <div className="bt-st">
               <div><b>10</b><span>{tx(lang, "mezon")}</span></div>
               <div><b>100</b><span>{tx(lang, "ball")}</span></div>
-              <div><b>3</b><span>{tx(lang, "bosqiç audit")}</span></div>
+              <div><b>3</b><span>{tx(lang, "bosqich audit")}</span></div>
             </div>
           </Tile>
         </div>

@@ -29,7 +29,7 @@ export default async function Article({ params }: { params: Promise<{ lang: Lang
       <TrnNotice lang={lang} />
       <section className="ph-h"><div className="w">
         <Crumb lang={lang} trail={[[t(lang, "news"), "/news"], [n.t]]} />
-        <div className="meta" style={{ marginBottom: 16 }}><span className={`chip${n.c === "events" ? " o" : ""}`}>{t(lang, `c${n.c}` as "cnews")}</span>{n.r && <b className="nw-rub">{tx(lang, n.r)}</b>}<time dateTime={n.d}>{fmtDate(lang, n.d)}{n.tm ? `, ${n.tm}` : ""}</time><span>· {n.m ?? 4} {tx(lang, "daqiqa öqiş")}</span></div>
+        <div className="meta" style={{ marginBottom: 16 }}><span className={`chip${n.c === "events" ? " o" : ""}`}>{t(lang, `c${n.c}` as "cnews")}</span>{n.r && <b className="nw-rub">{tx(lang, n.r)}</b>}<time dateTime={n.d}>{fmtDate(lang, n.d)}{n.tm ? `, ${n.tm}` : ""}</time><span>· {n.m ?? 4} {tx(lang, "daqiqa oʻqish")}</span></div>
         <h1 style={{ maxWidth: "22ch" }} aria-label={n.t}><Words text={n.t} /></h1><p className="lead">{n.x}</p>
       </div></section>
       <section className="band"><div className="w"><article className="art-b">
@@ -37,10 +37,10 @@ export default async function Article({ params }: { params: Promise<{ lang: Lang
           // eslint-disable-next-line @next/next/no-img-element
           <div className="art-img"><img src={`/img/ph/${n.img}.webp`} alt="" /></div>
         ) : <div className="post"><div className="thumb" style={{ aspectRatio: "16/8" }}><Thumb h={n.h} /></div></div>}
-        <p style={{ marginTop: 28 }}>{tx(lang, "Bu — maqola sahifasining namunasi. Haqiqiy matn CMS orqali qöşiladi: muharrir sarlavha, rasm, kategoriya va naşr sanasini belgilaydi, matnni 3 tilda kiritadi.")}</p>
+        <p style={{ marginTop: 28 }}>{tx(lang, "Bu — maqola sahifasining namunasi. Haqiqiy matn CMS orqali qoʻshiladi: muharrir sarlavha, rasm, kategoriya va nashr sanasini belgilaydi, matnni 3 tilda kiritadi.")}</p>
         <h2>{tx(lang, "Asosiy fikrlar")}</h2>
-        <p>{tx(lang, "Maqola içida rasmlar, iqtiboslar, jadvallar va YouTube video joylaş mumkin. Har bir maqola uçun alohida SEO sarlavha, tavsif va OG-rasm belgilanadi.")}</p>
-        <div className="vid" role="img" aria-label={tx(lang, "YouTube video joyi")}><span className="play" /><small>{tx(lang, "YouTube video şu yerda joylaşadi")}</small></div>
+        <p>{tx(lang, "Maqola ichida rasmlar, iqtiboslar, jadvallar va YouTube video joylash mumkin. Har bir maqola uchun alohida SEO sarlavha, tavsif va OG-rasm belgilanadi.")}</p>
+        <div className="vid" role="img" aria-label={tx(lang, "YouTube video joyi")}><span className="play" /><small>{tx(lang, "YouTube video shu yerda joylashadi")}</small></div>
         <div style={{ borderTop: "1px solid var(--line)", paddingTop: 22, marginTop: 32 }}><b style={{ display: "block", marginBottom: 12 }}>{t(lang, "share")}</b><Share title={n.t} path={`/${lang}/news/${n.s}`} /></div>
       </article></div></section>
       <section className="band soft"><div className="w"><div className="sh"><h2>{t(lang, "related")}</h2></div>

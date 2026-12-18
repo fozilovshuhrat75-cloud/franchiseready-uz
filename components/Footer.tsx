@@ -43,7 +43,7 @@ export function Footer({ lang }: { lang: Lang }) {
           </div>
         </div>
         <div className="fb">
-          <span>© {new Date().getFullYear()} {tx(lang, "FSA — Franşiza Standartlari Assotsiatsiyasi")}</span>
+          <span>© {new Date().getFullYear()} {tx(lang, "FSA — Franshiza Standartlari Assotsiatsiyasi")}</span>
           <ToTop label={tx(lang, "Tepaga")} />
           <Link href={`/${lang}/privacy`}>{t(lang, "privacy")}</Link>
         </div>

@@ -13,7 +13,7 @@ export default async function ComparePage({ params }: { params: Promise<{ lang: 
   const { lang } = await params;
   return (
     <>
-      <PageHead lang={lang} title={t(lang, "compare")} lead={tx(lang, "Eng yaxşi körsatkiç töq sariq rangda belgilangan.")} trail={[[t(lang, "rating"), "/rating"], [t(lang, "compare")]]} />
+      <PageHead lang={lang} title={t(lang, "compare")} lead={tx(lang, "Eng yaxshi koʻrsatkich toʻq sariq rangda belgilangan.")} trail={[[t(lang, "rating"), "/rating"], [t(lang, "compare")]]} />
       <section className="band">
         <div className="w">
           <CompareTable lang={lang} />

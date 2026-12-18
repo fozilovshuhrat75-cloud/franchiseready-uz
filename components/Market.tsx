@@ -28,7 +28,7 @@ export function MarketPulse({ lang }: { lang: Lang }) {
   const growth = Math.round(((last - first) / first) * 100);
   let acc = 0;
   const donut = R.branches.map(([, p], i) => { const a = acc; acc += p; return `${DONUT[i]} ${a}% ${acc}%`; }).join(",");
-  const tabs: [View, string][] = [["sec", tx(lang, "Sohalar")], ["yr", tx(lang, "Ösiş")], ["br", tx(lang, "Filiallar")]];
+  const tabs: [View, string][] = [["sec", tx(lang, "Sohalar")], ["yr", tx(lang, "Oʻsish")], ["br", tx(lang, "Filiallar")]];
   const pts = R.years.map(([, n], i) => `${(i / (R.years.length - 1)) * 100},${100 - (n / yMax) * 88}`).join(" ");
 
   return (
@@ -42,7 +42,7 @@ export function MarketPulse({ lang }: { lang: Lang }) {
             <div key={l} className={h ? "hl" : ""}><b>{n}</b><span>{l}</span></div>
           ))}
         </div>
-        <Link className="btn b3 arrow" href={`/${lang}/research`}>{tx(lang, "Tadqiqotni öqiş")}</Link>
+        <Link className="btn b3 arrow" href={`/${lang}/research`}>{tx(lang, "Tadqiqotni oʻqish")}</Link>
       </div>
 
       <div className={`mp-card${on ? " on" : ""}`}>
@@ -58,7 +58,7 @@ export function MarketPulse({ lang }: { lang: Lang }) {
         <div className="mp-stage" key={v} role="tabpanel">
           {v === "sec" && (
             <>
-              <p className="mp-cap">{tx(lang, "Franşiza brendlari sohalar böyiça, %")}</p>
+              <p className="mp-cap">{tx(lang, "Franshiza brendlari sohalar boʻyicha, %")}</p>
               <ul className="mp-bars">
                 {R.sectors.map(([n, p], i) => (
                   <li key={n} style={{ ["--w" as string]: `${(p / sMax) * 100}%`, ["--d" as string]: i }}>
@@ -72,7 +72,7 @@ export function MarketPulse({ lang }: { lang: Lang }) {
           )}
           {v === "yr" && (
             <>
-              <p className="mp-cap">{tx(lang, "Faol franşiza brendlari soni")} <em>+{growth}% · {R.years[0][0]}–{R.years[R.years.length - 1][0]}</em></p>
+              <p className="mp-cap">{tx(lang, "Faol franshiza brendlari soni")} <em>+{growth}% · {R.years[0][0]}–{R.years[R.years.length - 1][0]}</em></p>
               <div className="mp-cols">
                 <svg className="mp-line" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><polyline points={pts} /></svg>
                 {R.years.map(([y, n], i) => (
@@ -85,7 +85,7 @@ export function MarketPulse({ lang }: { lang: Lang }) {
           )}
           {v === "br" && (
             <>
-              <p className="mp-cap">{tx(lang, "Brendlar filiallar soni böyiça, %")}</p>
+              <p className="mp-cap">{tx(lang, "Brendlar filiallar soni boʻyicha, %")}</p>
               <div className="mp-donut">
                 <div className="mp-ring" style={{ background: `conic-gradient(${donut})` }}>
                   <span><b>{R.kpis.find((k) => k[0].includes("%") && k[1].includes("2+"))?.[0] ?? "64%"}</b><small>{tx(lang, "2+ filialli")}</small></span>

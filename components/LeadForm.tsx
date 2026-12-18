@@ -119,7 +119,7 @@ export function LeadForm({ lang, source, variant = "lead", submitLabel, onDone }
         <div className="fl">
           <label htmlFor={id("branches")}>{tx(lang, "Filiallar soni")}</label>
           <select id={id("branches")} name="branches">
-            {["1", "2–5", "6–20", "20+", tx(lang, "Hali yöq (françayzi)")].map((o) => <option key={o}>{o}</option>)}
+            {["1", "2–5", "6–20", "20+", tx(lang, "Hali yoʻq (franchayzi)")].map((o) => <option key={o}>{o}</option>)}
           </select>
         </div>
       )}

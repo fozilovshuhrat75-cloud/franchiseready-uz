@@ -12,7 +12,7 @@ export async function generateMetadata({ params }: { params: Promise<{ lang: Lan
   const { lang } = await params;
   return {
     title: t(lang, "rating"),
-    description: tx(lang, "Özbekiston franşizalarining mustaqil reytingi: 10 mezon, 100 ballik baholaş, investitsiya, qoplaniş muddati va sertifikat."),
+    description: tx(lang, "Oʻzbekiston franshizalarining mustaqil reytingi: 10 mezon, 100 ballik baholash, investitsiya, qoplanish muddati va sertifikat."),
     alternates: { canonical: `/${lang}/rating` },
   };
 }
@@ -24,13 +24,13 @@ export default async function RatingPage({ params }: { params: Promise<{ lang: L
   const L = dl(lang).LEVELS;
   return (
     <>
-      <PageHead cls="rk-h" lang={lang} title={t(lang, "rating")} lead={tx(lang, "Özbekiston franşizalari mustaqil baholangan: ball qança yuqori bölsa, franşiza şunça işonçli. Özingizga mosini tanlang va 3 tagaçasini yonma-yon soliştiring.")}>
+      <PageHead cls="rk-h" lang={lang} title={t(lang, "rating")} lead={tx(lang, "Oʻzbekiston franshizalari mustaqil baholangan: ball qancha yuqori boʻlsa, franshiza shuncha ishonchli. Oʻzingizga mosini tanlang va 3 tagachasini yonma-yon solishtiring.")}>
         <RatingStats lang={lang} />
       </PageHead>
       <section className="band rk-band">
         <div className="w">
           <Suspense><Catalog lang={lang} /></Suspense>
-          <p className="rk-note">{t(lang, "sample")}{tx(lang, ": brendlar va ballar şartli, haqiqiy reyting emas.")}</p>
+          <p className="rk-note">{t(lang, "sample")}{tx(lang, ": brendlar va ballar shartli, haqiqiy reyting emas.")}</p>
         </div>
       </section>
       <section className="band rk-how">
@@ -38,9 +38,9 @@ export default async function RatingPage({ params }: { params: Promise<{ lang: L
           <div className="rk-how-h">
             <div>
               <div className="kick">{tx(lang, "Ball qanday hisoblanadi")}</div>
-              <h2>{tx(lang, "Daraja — bu 100 ballik tekşiruv natijasi")}</h2>
+              <h2>{tx(lang, "Daraja — bu 100 ballik tekshiruv natijasi")}</h2>
             </div>
-            <Link className="lnk" href={`/${lang}/standards`}>{tx(lang, "10 mezonni batafsil köriş →")}</Link>
+            <Link className="lnk" href={`/${lang}/standards`}>{tx(lang, "10 mezonni batafsil koʻrish →")}</Link>
           </div>
           <ol className="rk-lv">
             {L.map((l, i) => (
@@ -55,10 +55,10 @@ export default async function RatingPage({ params }: { params: Promise<{ lang: L
           </ol>
           <div className="rk-cta">
             <div>
-              <h3>{tx(lang, "Brendingiz reytingda yöqmi?")}</h3>
-              <p>{tx(lang, "Baholaşdan öting — françayzilar sizni ball va daraja orqali topadi.")}</p>
+              <h3>{tx(lang, "Brendingiz reytingda yoʻqmi?")}</h3>
+              <p>{tx(lang, "Baholashdan oʻting — franchayzilar sizni ball va daraja orqali topadi.")}</p>
             </div>
-            <ApplyButton source={tx(lang, "Reyting sahifasi")} title={tx(lang, "Brendni baholaş")}>{tx(lang, "Brendimni baholatiş")} →</ApplyButton>
+            <ApplyButton source={tx(lang, "Reyting sahifasi")} title={tx(lang, "Brendni baholash")}>{tx(lang, "Brendimni baholatish")} →</ApplyButton>
           </div>
         </div>
       </section>

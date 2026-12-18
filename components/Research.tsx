@@ -49,7 +49,7 @@ const DONUT = ["#ff5200", "#333dec", "#ffc627", "#5b5b57"];
 
 export function ResearchPage({ lang, R, stats }: { lang: Lang; R: R; stats: SectorStat[] }) {
   const y = R.year;
-  const title = `${tx(lang, "Özbekiston franşiza bozori")} ${y}`;
+  const title = `${tx(lang, "Oʻzbekiston franshiza bozori")} ${y}`;
   const first = R.years[0][1], last = R.years[R.years.length - 1][1];
   const growth = Math.round((last / first - 1) * 100);
   const cagr = Math.round((Math.pow(last / first, 1 / (R.years.length - 1)) - 1) * 1000) / 10;
@@ -72,8 +72,8 @@ export function ResearchPage({ lang, R, stats }: { lang: Lang; R: R; stats: Sect
   const conic = R.branches.map(([, p], i) => { const a = acc; acc += p; return `${DONUT[i]} ${a}% ${acc}%`; }).join(",");
 
   const toc: [string, string][] = [
-    ["raqamlar", tx(lang, "Asosiy raqamlar")], ["osish", tx(lang, "Bozor ösişi")], ["sohalar", tx(lang, "Sohalar")],
-    ["tarmoq", tx(lang, "Tarmoq va hududlar")], ["xulosa", tx(lang, "Françayzilar uçun xulosa")], ["metodika", tx(lang, "Metodika")],
+    ["raqamlar", tx(lang, "Asosiy raqamlar")], ["osish", tx(lang, "Bozor oʻsishi")], ["sohalar", tx(lang, "Sohalar")],
+    ["tarmoq", tx(lang, "Tarmoq va hududlar")], ["xulosa", tx(lang, "Franchayzilar uchun xulosa")], ["metodika", tx(lang, "Metodika")],
   ];
 
   return (
@@ -92,8 +92,8 @@ export function ResearchPage({ lang, R, stats }: { lang: Lang; R: R; stats: Sect
               <span><b>{R.years[0][0]}–{y}</b> {tx(lang, "davr")}</span>
             </div>
             <div className="rs-btns">
-              <ApplyButton className="pill pw" source={`Tadqiqot PDF ${y}`} title={`${title} — PDF`} gate="tadqiqot">{tx(lang, "PDF yuklab oliş")}<span aria-hidden="true">↓</span></ApplyButton>
-              <a className="pill pg" href="#raqamlar">{tx(lang, "Raqamlarni körish")}</a>
+              <ApplyButton className="pill pw" source={`Tadqiqot PDF ${y}`} title={`${title} — PDF`} gate="tadqiqot">{tx(lang, "PDF yuklab olish")}<span aria-hidden="true">↓</span></ApplyButton>
+              <a className="pill pg" href="#raqamlar">{tx(lang, "Raqamlarni koʻrish")}</a>
             </div>
           </div>
           <nav className="rs-toc" aria-label={tx(lang, "Mundarija")}>
@@ -110,7 +110,7 @@ export function ResearchPage({ lang, R, stats }: { lang: Lang; R: R; stats: Sect
       {/* 01 key numbers */}
       <section className="rs-sec" id="raqamlar">
         <div className="w">
-          <div className="rs-head"><i>01</i><div><h2>{tx(lang, "Asosiy raqamlar")}</h2><p>{tx(lang, "Bozorning bugungi holati sakkiz körsatkiçda.")}</p></div></div>
+          <div className="rs-head"><i>01</i><div><h2>{tx(lang, "Asosiy raqamlar")}</h2><p>{tx(lang, "Bozorning bugungi holati sakkiz koʻrsatkichda.")}</p></div></div>
           <div className="rs-kpis" ref={kRef}>
             {R.kpis.map(([v, l, h], i) => (
               <div key={l} className={`rs-k${h ? " hl" : ""}`} style={{ "--d": i } as React.CSSProperties}>
@@ -124,12 +124,12 @@ export function ResearchPage({ lang, R, stats }: { lang: Lang; R: R; stats: Sect
       {/* 02 growth */}
       <section className="rs-sec rs-dark" id="osish">
         <div className="w">
-          <div className="rs-head"><i>02</i><div><h2>{tx(lang, "Bozor ösişi")}</h2><p>{tx(lang, "Faol franşiza brendlari soni, yillar böyiça.")}</p></div></div>
+          <div className="rs-head"><i>02</i><div><h2>{tx(lang, "Bozor oʻsishi")}</h2><p>{tx(lang, "Faol franshiza brendlari soni, yillar boʻyicha.")}</p></div></div>
           <div className="rs-grow">
             <div className="rs-gstats">
-              <div><b>+{growth}%</b><span>{R.years[0][0]}–{y} {tx(lang, "davrida ösiş")}</span></div>
-              <div><b>{cagr}%</b><span>{tx(lang, "örtaça yillik ösiş")}</span></div>
-              <div><b>+{yoy}%</b><span>{tx(lang, "ötgan yilga nisbatan")}</span></div>
+              <div><b>+{growth}%</b><span>{R.years[0][0]}–{y} {tx(lang, "davrida oʻsish")}</span></div>
+              <div><b>{cagr}%</b><span>{tx(lang, "oʻrtacha yillik oʻsish")}</span></div>
+              <div><b>+{yoy}%</b><span>{tx(lang, "oʻtgan yilga nisbatan")}</span></div>
             </div>
             <div className={`rs-chart${gOn ? " on" : ""}`} ref={gRef}>
               <div className="rs-tip" style={{ left: `clamp(56px, ${((hover + 0.5) / R.years.length) * 100}%, calc(100% - 56px))` }}>
@@ -151,7 +151,7 @@ export function ResearchPage({ lang, R, stats }: { lang: Lang; R: R; stats: Sect
       {/* 03 sectors */}
       <section className="rs-sec" id="sohalar">
         <div className="w">
-          <div className="rs-head"><i>03</i><div><h2>{tx(lang, "Sohalar")}</h2><p>{tx(lang, "Sohani tanlang: bozordagi uluşi va reytingdagi brendlar körsatkiçlari.")}</p></div></div>
+          <div className="rs-head"><i>03</i><div><h2>{tx(lang, "Sohalar")}</h2><p>{tx(lang, "Sohani tanlang: bozordagi ulushi va reytingdagi brendlar koʻrsatkichlari.")}</p></div></div>
           <div className={`rs-sg${sOn ? " on" : ""}`} ref={sRef}>
             <div className="rs-slist" role="tablist" aria-label={tx(lang, "Sohalar")}>
               {stats.map((s, i) => (
@@ -165,16 +165,16 @@ export function ResearchPage({ lang, R, stats }: { lang: Lang; R: R; stats: Sect
             <div className="rs-sd" key={sec}>
               <div className="rs-sd-top"><span>{tx(lang, "Tanlangan soha")}</span><h3>{S.n}</h3></div>
               <div className="rs-sd-g">
-                <div><b>{S.share}%</b><span>{tx(lang, "bozordagi uluşi")}</span></div>
+                <div><b>{S.share}%</b><span>{tx(lang, "bozordagi ulushi")}</span></div>
                 <div><b>≈{Math.round((S.share / 100) * (parseInt(kp(0), 10) || 0))}</b><span>{tx(lang, "faol brend")}</span></div>
                 <div><b>{S.rated || "—"}</b><span>{tx(lang, "FSA reytingida")}</span></div>
-                <div><b>{S.rated ? S.avg : "—"}</b><span>{tx(lang, "örtaça ball")}</span></div>
-                <div><b>{S.rated ? `${S.pay} ${tx(lang, "oy")}` : "—"}</b><span>{tx(lang, "örtaça qoplaniş")}</span></div>
-                <div><b>{S.rated ? `$${S.inv}k` : "—"}</b><span>{tx(lang, "boşlanğiç sarmoya")}</span></div>
+                <div><b>{S.rated ? S.avg : "—"}</b><span>{tx(lang, "oʻrtacha ball")}</span></div>
+                <div><b>{S.rated ? `${S.pay} ${tx(lang, "oy")}` : "—"}</b><span>{tx(lang, "oʻrtacha qoplanish")}</span></div>
+                <div><b>{S.rated ? `$${S.inv}k` : "—"}</b><span>{tx(lang, "boshlangʻich sarmoya")}</span></div>
               </div>
               {S.rated > 0
-                ? <Link className="rs-sd-a" href={`/${lang}/rating?s=${encodeURIComponent(S.n)}`}>{tx(lang, "Reytingda körish")} →</Link>
-                : <p className="rs-sd-x">{tx(lang, "Bu sohada hali baholangan brend yöq.")}</p>}
+                ? <Link className="rs-sd-a" href={`/${lang}/rating?s=${encodeURIComponent(S.n)}`}>{tx(lang, "Reytingda koʻrish")} →</Link>
+                : <p className="rs-sd-x">{tx(lang, "Bu sohada hali baholangan brend yoʻq.")}</p>}
             </div>
           </div>
         </div>
@@ -187,26 +187,26 @@ export function ResearchPage({ lang, R, stats }: { lang: Lang; R: R; stats: Sect
       {/* 04 network + regions */}
       <section className="rs-sec rs-soft" id="tarmoq">
         <div className="w">
-          <div className="rs-head"><i>04</i><div><h2>{tx(lang, "Tarmoq va hududlar")}</h2><p>{tx(lang, "Brendlar qança katta va qayerda işlaydi.")}</p></div></div>
+          <div className="rs-head"><i>04</i><div><h2>{tx(lang, "Tarmoq va hududlar")}</h2><p>{tx(lang, "Brendlar qancha katta va qayerda ishlaydi.")}</p></div></div>
           <div className={`rs-net${dOn ? " on" : ""}`} ref={dRef}>
             <div className="rs-card rs-donut">
-              <h3>{tx(lang, "Brendlar nuqtalar soni böyiça")}</h3>
+              <h3>{tx(lang, "Brendlar nuqtalar soni boʻyicha")}</h3>
               <div className="rs-dw">
                 <div className="rs-d" style={{ background: `conic-gradient(${conic})` }}><span><b>{multi}%</b><small>{tx(lang, "2+ nuqta")}</small></span></div>
                 <ul>{R.branches.map(([n, p], i) => <li key={n}><i style={{ background: DONUT[i] }} /><span>{n}</span><b>{p}%</b></li>)}</ul>
               </div>
             </div>
             <div className="rs-card rs-splits">
-              <h3>{tx(lang, "Kelib çiqiş va hududlar")}</h3>
+              <h3>{tx(lang, "Kelib chiqish va hududlar")}</h3>
               <div className="rs-split">
                 <div className="rs-sl"><span>{tx(lang, "Mahalliy brendlar")} <b>{local}%</b></span><span>{tx(lang, "Xorijiy")} <b>{100 - local}%</b></span></div>
                 <div className="rs-sb"><i style={{ width: `${local}%` }} /></div>
               </div>
               <div className="rs-split">
-                <div className="rs-sl"><span>{tx(lang, "Toşkent")} <b>{100 - regions}%</b></span><span>{tx(lang, "Viloyatlar")} <b>{regions}%</b></span></div>
+                <div className="rs-sl"><span>{tx(lang, "Toshkent")} <b>{100 - regions}%</b></span><span>{tx(lang, "Viloyatlar")} <b>{regions}%</b></span></div>
                 <div className="rs-sb"><i style={{ width: `${100 - regions}%` }} /></div>
               </div>
-              <p className="rs-note">{tx(lang, "Mahalliy brendlar köpçilikni taşkil qiladi, lekin nuqtalarning aksariyati hali Toşkentda.")}</p>
+              <p className="rs-note">{tx(lang, "Mahalliy brendlar koʻpchilikni tashkil qiladi, lekin nuqtalarning aksariyati hali Toshkentda.")}</p>
             </div>
           </div>
         </div>
@@ -215,25 +215,25 @@ export function ResearchPage({ lang, R, stats }: { lang: Lang; R: R; stats: Sect
       {/* 05 takeaways */}
       <section className="rs-sec" id="xulosa">
         <div className="w">
-          <div className="rs-head"><i>05</i><div><h2>{tx(lang, "Françayzilar uçun xulosa")}</h2><p>{tx(lang, "Raqamlar amalda nimani anglatadi.")}</p></div></div>
+          <div className="rs-head"><i>05</i><div><h2>{tx(lang, "Franchayzilar uchun xulosa")}</h2><p>{tx(lang, "Raqamlar amalda nimani anglatadi.")}</p></div></div>
           <div className="rs-take">
             <Link href={`/${lang}/rating?sort=pay`} className="rs-t">
               <em>{kp(6)}</em>
-              <h3>{tx(lang, "Qoplaniş muddatini tekşiring")}</h3>
-              <p>{tx(lang, "Örtaça qoplaniş 18 oy. Undan uzun vaʼda qilinsa, hisob-kitobni talab qiling.")}</p>
+              <h3>{tx(lang, "Qoplanish muddatini tekshiring")}</h3>
+              <p>{tx(lang, "Oʻrtacha qoplanish 18 oy. Undan uzun vaʼda qilinsa, hisob-kitobni talab qiling.")}</p>
               <span>{tx(lang, "Tez qoplanadiganlar")} →</span>
             </Link>
             <Link href={`/${lang}/rating?g=A`} className="rs-t">
               <em>{kp(2)}</em>
               <h3>{tx(lang, "Hamma brend ham tayyor emas")}</h3>
-              <p>{tx(lang, "412 brenddan faqat 137 tasi töliq franşiza paketiga ega. Sertifikatli brendlarni tanlang.")}</p>
+              <p>{tx(lang, "412 brenddan faqat 137 tasi toʻliq franshiza paketiga ega. Sertifikatli brendlarni tanlang.")}</p>
               <span>{tx(lang, "MOS-F1 darajali brendlar")} →</span>
             </Link>
             <Link href={`/${lang}/check`} className="rs-t">
               <em>{regions}%</em>
               <h3>{tx(lang, "Viloyatlarda imkoniyat katta")}</h3>
-              <p>{tx(lang, "Nuqtalarning faqat 31% i Toşkentdan taşqarida: hududiy franşiza uçun böş joy köp.")}</p>
-              <span>{tx(lang, "Franşizani tekşiriş")} →</span>
+              <p>{tx(lang, "Nuqtalarning faqat 31% i Toshkentdan tashqarida: hududiy franshiza uchun boʻsh joy koʻp.")}</p>
+              <span>{tx(lang, "Franshizani tekshirish")} →</span>
             </Link>
           </div>
         </div>
@@ -244,23 +244,23 @@ export function ResearchPage({ lang, R, stats }: { lang: Lang; R: R; stats: Sect
         <div className="w">
           <div className="rs-head"><i>06</i><div><h2>{tx(lang, "Metodika")}</h2><p>{tx(lang, "Raqamlar qayerdan olingan.")}</p></div></div>
           <div className="rs-meth">
-            <div className="rs-card"><b>01</b><h3>{tx(lang, "Manbalar")}</h3><p>{tx(lang, "Françayzorlar sörovnomasi, oçiq reyestrlar va FSA audit maʼlumotlari.")}</p></div>
-            <div className="rs-card"><b>02</b><h3>{tx(lang, "Qamrov")}</h3><p>{tx(lang, "Özbekistonda faol işlayotgan 412 ta franşiza brendi.")}</p></div>
+            <div className="rs-card"><b>01</b><h3>{tx(lang, "Manbalar")}</h3><p>{tx(lang, "Franchayzorlar soʻrovnomasi, ochiq reyestrlar va FSA audit maʼlumotlari.")}</p></div>
+            <div className="rs-card"><b>02</b><h3>{tx(lang, "Qamrov")}</h3><p>{tx(lang, "Oʻzbekistonda faol ishlayotgan 412 ta franshiza brendi.")}</p></div>
             <div className="rs-card"><b>03</b><h3>{tx(lang, "Davr")}</h3><p>{tx(lang, "2021–2026 yillar, maʼlumotlar har yili yangilanadi.")}</p></div>
             <div className="rs-card"><b>04</b><h3>{tx(lang, "Eslatma")}</h3><p>{tx(lang, "Saytdagi raqamlar namuna: yakuniy qiymatlar tadqiqot PDFʼidan kiritiladi.")}</p></div>
           </div>
           <div className="rs-cite" id="cite">
             <div className="rs-card">
-              <h3>{tx(lang, "OAV va bloggerlar uçun")}</h3>
-              <p>{tx(lang, "Raqamlardan foydalanganda manbani körsating.")}</p>
-              <CopyBox lang={lang} text={`${tx(lang, "Manba: FSA, Özbekiston franşiza bozori tadqiqoti,")} ${y}`} />
+              <h3>{tx(lang, "OAV va bloggerlar uchun")}</h3>
+              <p>{tx(lang, "Raqamlardan foydalanganda manbani koʻrsating.")}</p>
+              <CopyBox lang={lang} text={`${tx(lang, "Manba: FSA, Oʻzbekiston franshiza bozori tadqiqoti,")} ${y}`} />
               <div className="rs-share"><Share title={`${title} — FSA`} path={`/${lang}/research/${y}`} /></div>
             </div>
             <div className="rs-card rs-pdf">
               <span className="rs-pdf-k">PDF · {y}</span>
-              <h3>{tx(lang, "Töliq hisobotni yuklab oling")}</h3>
-              <p>{tx(lang, "Barça grafiklar, sohalar kesimi va metodika bir faylda.")}</p>
-              <ApplyButton className="btn b1 arrow" source={`Tadqiqot PDF ${y}`} title={`${title} — PDF`} gate="tadqiqot">{tx(lang, "PDF yuklab oliş")}</ApplyButton>
+              <h3>{tx(lang, "Toʻliq hisobotni yuklab oling")}</h3>
+              <p>{tx(lang, "Barcha grafiklar, sohalar kesimi va metodika bir faylda.")}</p>
+              <ApplyButton className="btn b1 arrow" source={`Tadqiqot PDF ${y}`} title={`${title} — PDF`} gate="tadqiqot">{tx(lang, "PDF yuklab olish")}</ApplyButton>
             </div>
           </div>
         </div>

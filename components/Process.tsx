@@ -14,36 +14,36 @@ const DUR = 6500;
 
 function Visual({ k, lang }: { k: number; lang: Lang }) {
   if (k === 0) {
-    const rows: [string, "ok" | "warn"][] = [["Franşiza şartnomasi", "ok"], ["Bir nuqtaning P&L hisoboti", "ok"], ["Operatsion qöllanma", "ok"], ["Royalti va qöşimça tölovlar", "warn"]];
+    const rows: [string, "ok" | "warn"][] = [["Franshiza shartnomasi", "ok"], ["Bir nuqtaning P&L hisoboti", "ok"], ["Operatsion qoʻllanma", "ok"], ["Royalti va qoʻshimcha toʻlovlar", "warn"]];
     return (
       <div className="pv pv-doc">
         <div className="pv-h"><span>{tx(lang, "Hujjatlar tahlili")}</span><b>3/4</b></div>
         {rows.map(([r, s], i) => (
           <div key={r} className={`pv-row ${s}`} style={{ ["--d" as string]: i }}>
             <i>{s === "ok" ? "✓" : "!"}</i><span>{tx(lang, r)}</span>
-            {s === "warn" && <em>{tx(lang, "Yaşirin tölov topildi")}</em>}
+            {s === "warn" && <em>{tx(lang, "Yashirin toʻlov topildi")}</em>}
           </div>
         ))}
       </div>
     );
   }
   if (k === 1) {
-    const bars: [string, number, string][] = [[tx(lang, "Françayzor vaʼdasi"), 12, "a"], [tx(lang, "Filiallar raqamlari böyiça"), 18, "b"]];
+    const bars: [string, number, string][] = [[tx(lang, "Franchayzor vaʼdasi"), 12, "a"], [tx(lang, "Filiallar raqamlari boʻyicha"), 18, "b"]];
     return (
       <div className="pv pv-fin">
-        <div className="pv-h"><span>{tx(lang, "Qoplaniş muddati")}</span><b>+6 {unit(lang, "mo")}</b></div>
+        <div className="pv-h"><span>{tx(lang, "Qoplanish muddati")}</span><b>+6 {unit(lang, "mo")}</b></div>
         {bars.map(([l, v, c], i) => (
           <div key={l} className={`pv-bar ${c}`} style={{ ["--d" as string]: i }}>
             <span>{l}</span>
             <div><i style={{ width: `${(v / 20) * 100}%` }} /><b>{v} {unit(lang, "mo")}</b></div>
           </div>
         ))}
-        <p className="pv-note">{tx(lang, "Raqamlar vaʼda bilan emas, amaldagi filiallar hisoboti bilan tekşiriladi.")}</p>
+        <p className="pv-note">{tx(lang, "Raqamlar vaʼda bilan emas, amaldagi filiallar hisoboti bilan tekshiriladi.")}</p>
       </div>
     );
   }
   if (k === 2) {
-    const items = ["Standartlar kitobi", "Xodimlar öqitilgani", "Mahsulot sifati", "Kassa va hisobot", "Mijoz tajribasi"];
+    const items = ["Standartlar kitobi", "Xodimlar oʻqitilgani", "Mahsulot sifati", "Kassa va hisobot", "Mijoz tajribasi"];
     return (
       <div className="pv pv-aud">
         <div className="pv-h"><span>{tx(lang, "Joyida audit")}</span><b>5/5</b></div>
@@ -62,7 +62,7 @@ function Visual({ k, lang }: { k: number; lang: Lang }) {
         <div className="pv-cols">
           {v.map((x, i) => <span key={i} style={{ ["--h" as string]: `${(x / w[i]) * 100}%`, ["--d" as string]: i }} title={`${x}/${w[i]}`} />)}
         </div>
-        <p className="pv-note">{tx(lang, "10 mezon · har bir ball qayerdan kelgani körinadi")}</p>
+        <p className="pv-note">{tx(lang, "10 mezon · har bir ball qayerdan kelgani koʻrinadi")}</p>
       </div>
     );
   }
@@ -71,12 +71,12 @@ function Visual({ k, lang }: { k: number; lang: Lang }) {
       <div className="cc">
         <span className="cc-g">MOS-F1</span>
         <span className="cc-t">FSA · {tx(lang, "Sertifikat")}</span>
-        <b>Çoyxona Plus</b>
+        <b>Choyxona Plus</b>
         <span className="cc-no">FSA-2026-001</span>
         <span className="cc-ok"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5 9-10" /></svg>{tx(lang, "Haqiqiy")} · 2028-11</span>
         <i className="shine" />
       </div>
-      <p className="pv-note">{tx(lang, "Françayzi sertifikatni raqami böyiça bir bosişda tekşiradi.")}</p>
+      <p className="pv-note">{tx(lang, "Franchayzi sertifikatni raqami boʻyicha bir bosishda tekshiradi.")}</p>
     </div>
   );
 }
@@ -118,13 +118,13 @@ export function Process({ lang, steps, cta }: { lang: Lang; steps: Step[]; cta: 
         <div className="pr-head">
           <div>
             <span className="bt-pill"><i />{tx(lang, "Qanday baholaymiz")}</span>
-            <h2 id="pr-h">{tx(lang, "5 bosqiç. Bitta oçiq natija.")}</h2>
+            <h2 id="pr-h">{tx(lang, "5 bosqich. Bitta ochiq natija.")}</h2>
           </div>
-          <p>{tx(lang, "Har bir franşiza bir xil yöldan ötadi: hujjatdan sertifikatgaça. Bosqiçni tanlang yoki özi almaşişini kuting.")}</p>
+          <p>{tx(lang, "Har bir franshiza bir xil yoʻldan oʻtadi: hujjatdan sertifikatgacha. Bosqichni tanlang yoki oʻzi almashishini kuting.")}</p>
         </div>
 
         <div className={`pr${run && !hold ? " run" : ""}`} onMouseEnter={() => setHold(true)} onMouseLeave={() => setHold(false)}>
-          <div ref={tabs} className="pr-tabs" role="tablist" aria-label={tx(lang, "Baholaş bosqiçlari")}>
+          <div ref={tabs} className="pr-tabs" role="tablist" aria-label={tx(lang, "Baholash bosqichlari")}>
             {steps.map((x, k) => (
               <button key={x.t} type="button" role="tab" id={`pr-t${k}`} aria-selected={k === i} aria-controls="pr-panel"
                 className={k < i ? "past" : undefined} onClick={() => pick(k)}>

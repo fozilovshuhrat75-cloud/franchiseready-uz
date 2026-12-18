@@ -6,7 +6,7 @@ import { tx } from "@/lib/tx";
 
 export async function generateMetadata({ params }: { params: Promise<{ lang: Lang }> }): Promise<Metadata> {
   const { lang } = await params;
-  return { title: t(lang, "contact"), description: `${tx(lang, "FSA bilan boğlaniş:")} ${dl(lang).CONTACT.phone}, ${dl(lang).CONTACT.email}, Telegram ${dl(lang).CONTACT.telegram}.`, alternates: { canonical: `/${lang}/contact` } };
+  return { title: t(lang, "contact"), description: `${tx(lang, "FSA bilan bogʻlanish:")} ${dl(lang).CONTACT.phone}, ${dl(lang).CONTACT.email}, Telegram ${dl(lang).CONTACT.telegram}.`, alternates: { canonical: `/${lang}/contact` } };
 }
 
 export default async function Contact({ params }: { params: Promise<{ lang: Lang }> }) {

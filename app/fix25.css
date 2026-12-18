@@ -1,4 +1,4 @@
-/* Secondary palette, site-wide (bek 2026-12-18: "qöşimça ranglarni köproq işlat").
+/* Secondary palette, site-wide (bek 2026-12-18: "qoʻshimcha ranglarni koʻproq ishlat").
    Rhythm: orange (brand) → blue #333dec → yellow #ffc627, repeated.
    On dark surfaces blue becomes light blue #7a83ff so it reads.
    Never orange or yellow ON a blue surface. */
@@ -31,7 +31,7 @@
 :root .hx-float.f1 .fi{background:#333dec;color:#fff}
 :root .hx-float.f2 .fi{background:#ffc627;color:#171717}
 
-/* 5. "5 bosqiç" process: every step has its own colour, the whole stage follows it */
+/* 5. "5 bosqich" process: every step has its own colour, the whole stage follows it */
 :root .pr-s[data-k="1"],:root .pr-s[data-k="3"]{--or:#7a83ff}
 :root .pr-s[data-k="2"]{--or:#ffc627}
 :root .pr-s .pv-row i{background:color-mix(in srgb,var(--or) 18%,transparent)}
@@ -97,7 +97,7 @@
 :root .ip-svc:nth-child(3n+2) .ip-sn b{-webkit-text-stroke-color:rgba(51,61,236,.55)}
 :root .ip-svc:nth-child(3n) .ip-sn b{-webkit-text-stroke-color:rgba(224,168,0,.75)}
 
-/* Standards "Bitta ölçov" cards: general = yellow, françayzor = orange, françayzi = blue (audience roles) */
+/* Standards "Bitta oʻlchov" cards: general = yellow, franchayzor = orange, franchayzi = blue (audience roles) */
 :root .st-wc:nth-child(1) .st-wa .dr.ac{stroke:#e0a800}
 :root .st-wc:nth-child(1) .st-wa{background:radial-gradient(60% 80% at 50% 60%,rgba(255,198,39,.18),transparent 70%),color-mix(in srgb,var(--ink) 3%,transparent)}
 :root .st-wc:nth-child(3) .st-wa .dr.ac{stroke:#333dec}

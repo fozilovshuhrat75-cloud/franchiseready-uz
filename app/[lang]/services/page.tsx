@@ -5,7 +5,7 @@ import { tx } from "@/lib/tx";
 
 export async function generateMetadata({ params }: { params: Promise<{ lang: Lang }> }): Promise<Metadata> {
   const { lang } = await params;
-  return { title: t(lang, "services"), description: tx(lang, "Franşiza sertifikatlaş, audit, konsultatsiya, françayzilar uçun tekşiruv va taʼlim."), alternates: { canonical: `/${lang}/services` } };
+  return { title: t(lang, "services"), description: tx(lang, "Franshiza sertifikatlash, audit, konsultatsiya, franchayzilar uchun tekshiruv va taʼlim."), alternates: { canonical: `/${lang}/services` } };
 }
 
 export default async function Services({ params }: { params: Promise<{ lang: Lang }> }) {

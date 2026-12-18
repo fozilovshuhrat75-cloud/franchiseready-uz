@@ -5,7 +5,7 @@ import { tx } from "@/lib/tx";
 
 export async function generateMetadata({ params }: { params: Promise<{ lang: Lang }> }): Promise<Metadata> {
   const { lang } = await params;
-  return { title: t(lang, "about"), description: tx(lang, "FSA — franşiza bozorida işonç va şaffoflikni oşiriş uçun tuzilgan mustaqil assotsiatsiya. Missiya, tarix, rahbariyat, IFA bilan aloqa."), alternates: { canonical: `/${lang}/about` } };
+  return { title: t(lang, "about"), description: tx(lang, "FSA — franshiza bozorida ishonch va shaffoflikni oshirish uchun tuzilgan mustaqil assotsiatsiya. Missiya, tarix, rahbariyat, IFA bilan aloqa."), alternates: { canonical: `/${lang}/about` } };
 }
 
 export default async function About({ params }: { params: Promise<{ lang: Lang }> }) {
