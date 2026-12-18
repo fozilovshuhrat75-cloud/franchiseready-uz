@@ -17,7 +17,7 @@ export function AboutPage({ lang }: { lang: Lang }) {
   const scores: [string, string, string, number, string][] = [
     ["IELTS", tx(lang, "Ingliz tili"), "7.5", 7.5 / 9, "/ 9"],
     ["TOEFL", tx(lang, "Ingliz tili"), "102", 102 / 120, "/ 120"],
-    ["FSA", tx(lang, "Franşiza"), "91", 0.91, "/ 100"],
+    ["MOS-F", tx(lang, "Franşiza"), "91", 0.91, "/ 100"],
   ];
   const values: [string, string, string][] = [
     ["01", tx(lang, "Mustaqillik"), tx(lang, "Baholaş natijasi aʼzolik töloviga boğliq emas.")],
@@ -33,7 +33,7 @@ export function AboutPage({ lang }: { lang: Lang }) {
         <BgVideo src={media("manifest-globe.mp4")} poster={media("manifest-globe.jpg")} className="ab-vid" />
         <div className="w ab-hin">
           <div className="kick">{tx(lang, "Biz haqimizda")}</div>
-          <h1>{tx(lang, "IELTS tilni ölçaydi.")}<br /><em>{tx(lang, "FSA — franşizani.")}</em></h1>
+          <h1>{tx(lang, "IELTS tilni ölçaydi.")}<br /><em>{tx(lang, "MOS-F — franşizani.")}</em></h1>
           <p className="ab-lead">{tx(lang, "FSA — franşiza bozorida işonç va şaffoflikni oşiriş uçun tuzilgan mustaqil, notijorat assotsiatsiya. Biz franşizaga xalqaro darajadagi yagona ball beramiz.")}</p>
           <div className="ab-btns">
             <Link className="pill pw" href={`/${lang}/standards`}>{tx(lang, "Standartni öqiş")}<span aria-hidden="true">↗</span></Link>
@@ -48,11 +48,11 @@ export function AboutPage({ lang }: { lang: Lang }) {
           <div className="ab-hd">
             <div className="kick">{tx(lang, "Ğoya")}</div>
             <h2>{tx(lang, "Franşiza uçun IELTS")}</h2>
-            <p>{tx(lang, "Universitet talabaning tilini IELTS balli orqali bir zumda tuşunadi. Françayzi ham franşizani FSA balli orqali xuddi şunday tez va işonçli baholaşi kerak.")}</p>
+            <p>{tx(lang, "Universitet talabaning tilini IELTS balli orqali bir zumda tuşunadi. Françayzi ham franşizani MOS-F balli orqali xuddi şunday tez va işonçli baholaşi kerak.")}</p>
           </div>
           <div className={`ab-sc${sOn ? " on" : ""}`} ref={sRef}>
             {scores.map(([n, sub, v, k, max], i) => (
-              <div key={n} className={`ab-s${n === "FSA" ? " fsa" : ""}`} style={{ "--k": k, "--d": i } as React.CSSProperties}>
+              <div key={n} className={`ab-s${n === "MOS-F" ? " fsa" : ""}`} style={{ "--k": k, "--d": i } as React.CSSProperties}>
                 <div className="ab-ring"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="52" /><circle className="p" cx="60" cy="60" r="52" pathLength={1} /></svg><b>{v}<small>{max}</small></b></div>
                 <h3>{n}</h3><span>{sub}</span>
               </div>
