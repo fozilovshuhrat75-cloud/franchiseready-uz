@@ -909,6 +909,7 @@ const TX: Record<string, [string, string]> = {
   "FSA asosçisi va raisi": ["Основатель и председатель FSA", "Founder and Chair of FSA"],
   "Jurabek Kulnazarov — franşiza upakovkasi va rivojlantiriş bilan şuğullanuvçi inFran kompaniyasi asosçisi, International Franchise Association (IFA) aʼzosi. U franşiza bozoriga yagona va oçiq ölçov kerakligini körib, FSA ni taʼsis etdi.": ["Журабек Кулназаров — основатель компании inFran, которая занимается упаковкой и развитием франшиз, член International Franchise Association (IFA). Увидев, что рынку франшиз нужна единая и открытая мера, он основал FSA.", "Jurabek Kulnazarov is the founder of inFran, a company that packages and develops franchises, and a member of the International Franchise Association (IFA). Seeing that the franchise market needed one open yardstick, he founded FSA."],
   "Franşiza upakovkasi va rivojlantiriş": ["Упаковка и развитие франшиз", "Franchise packaging and development"],
+  "3 ta daraja": ["3 уровня", "3 levels"],
 };
 
 const IX = { ru: 0, en: 1 } as const;

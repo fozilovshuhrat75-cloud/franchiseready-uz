@@ -141,7 +141,7 @@ export function StandardsPage({ lang }: { lang: Lang }) {
             <div className="st-kp">
               <div><b>10</b><span>{tx(lang, "mezon")}</span></div>
               <div><b>100</b><span>{tx(lang, "ballik şkala")}</span></div>
-              <div><b>MOS-F1·F2·F3</b><span>{tx(lang, "daraja")}</span></div>
+              <div><b>MOS-F</b><span>{tx(lang, "3 ta daraja")}</span></div>
               <div><b>2</b><span>{tx(lang, "yilgaça sertifikat")}</span></div>
             </div>
           </div>

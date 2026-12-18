@@ -3,19 +3,19 @@
 
 /* investor path = blue card with yellow accents */
 .path.inv{background:#333dec;color:#fff;--pm:rgba(255,255,255,.82);--pl:rgba(255,255,255,.18);--ph:rgba(255,255,255,.12)}
-.path.inv .path-ic{color:#ffc627}
-.path.inv li em{border-color:#ffc627;color:#ffc627;opacity:1}
-.path.inv .btn.b1{background:#ffc627;color:#171717}.path.inv .btn.b1:hover{background:#fff}
+.path.inv .path-ic{color:#fff}
+.path.inv li em{border-color:#c9ccff;color:#c9ccff;opacity:1}
+.path.inv .btn.b1{background:#fff;color:#333dec}.path.inv .btn.b1:hover{background:#e4e6ff}
 :root .ip-path.dk{background:#333dec;color:#fff;border-color:#333dec;box-shadow:0 30px 70px -34px rgba(51,61,236,.7)}
 :root .ip-path.dk p{color:rgba(255,255,255,.82)}
 :root .ip-path.dk .ip-tags a{border-color:rgba(255,255,255,.3)}
-:root .ip-path.dk .ip-tags a:hover{border-color:#ffc627;background:rgba(255,198,39,.16)}
+:root .ip-path.dk .ip-tags a:hover{border-color:#fff;background:rgba(255,255,255,.14)}
 
 /* membership: investor = blue, partner = yellow */
 :root .ip-tier.pop{border-color:#333dec;box-shadow:0 40px 80px -40px rgba(51,61,236,.7)}
 :root .ip-tier:nth-child(2) .ip-ic.big{color:#8a90ff;background:rgba(51,61,236,.22)}
 :root .ip-tier:nth-child(3) .ip-ic.big{color:#171717;background:rgba(255,198,39,.35)}
-:root .ip-path.dk .ip-ic.big{color:#ffc627;background:rgba(255,255,255,.14)}
+:root .ip-path.dk .ip-ic.big{color:#fff;background:rgba(255,255,255,.16)}
 :root .ip-pop{background:#ffc627;color:#171717}
 :root .ip-mc:nth-child(3) .ip-ic{color:#ffc627}
 
@@ -121,3 +121,12 @@
 /* methodology numbers: orange, light blue, yellow */
 :root .bt-st div:nth-child(2) b{color:var(--lb2)}
 :root .bt-st div:nth-child(3) b{color:#ffc627}
+
+/* Rating page level cards: MOS-F labels need a pill, not a 48px square (fix9 loads later, so :root prefix) */
+:root .rk-lv .gB{--rc:#333dec}:root .rk-lv .gC{--rc:#ffc627}
+:root .rk-lv-g{width:auto;min-width:48px;height:44px;padding:0 16px;justify-self:start;align-self:flex-start;font-size:18px;letter-spacing:-.01em;white-space:nowrap}
+:root .rk-lv .gB .rk-lv-g{color:#fff}:root .rk-lv .gC .rk-lv-g{color:#171717}
+
+/* Blue cards: no warm tones at all (bek 2026-12-18) — headings pure white, icons white */
+:root .ip-path.dk h3,:root .path.inv h3{color:#fff;-webkit-text-fill-color:#fff;background:none;text-shadow:none}
+:root .ip-path.dk .ip-ic.big *,:root .path.inv .path-ic *{stroke:currentColor}
