@@ -1,0 +1,107 @@
+/* Secondary palette, site-wide (bek 2026-12-18: "qöşimça ranglarni köproq işlat").
+   Rhythm: orange (brand) → blue #333dec → yellow #ffc627, repeated.
+   On dark surfaces blue becomes light blue #7a83ff so it reads.
+   Never orange or yellow ON a blue surface. */
+:root{--lb:#7a83ff;--lb2:#a5abff;--blt:#e9ebfd;--ylt:#fff3cc}
+
+/* 1. Section kickers: dot colour rotates section by section */
+:root section:nth-of-type(3n+2) .kick::before{background:#333dec;box-shadow:0 0 0 4px rgba(51,61,236,.16)}
+:root section:nth-of-type(3n) .kick::before{background:#ffc627;box-shadow:0 0 0 4px rgba(255,198,39,.22)}
+:root section:is(.cx,.dark,.pr-s,.bento-s,.hcheck):nth-of-type(3n+2) .kick::before{background:var(--lb);box-shadow:0 0 0 4px rgba(122,131,255,.2)}
+
+/* 2. Card grids: icon tiles rotate orange / blue / yellow / ink */
+:root .grid > .card:nth-child(4n+2) .ic{background:var(--blt);color:#333dec}
+:root .grid > .card:nth-child(4n+3) .ic{background:#ffc627;color:#171717}
+:root .grid > .card:nth-child(4n+4) .ic{background:#171717;color:#fff}
+:root a.card:nth-child(4n+2):hover .ic{background:#333dec;color:#fff}
+:root a.card:nth-child(4n+3):hover .ic{background:#171717;color:#ffc627}
+:root a.card:nth-child(4n+4):hover .ic{background:#ff5200;color:#171717}
+:root .grid > .card:nth-child(4n+2):hover{border-color:rgba(51,61,236,.35)}
+
+/* 3. Stats row: a coloured cap on each number */
+:root .stat{position:relative}
+:root .stat::before{content:"";position:absolute;left:0;top:-1px;width:44px;height:3px;border-radius:0 0 3px 3px;background:#ff5200}
+:root .stat+.stat::before{left:24px}
+:root .stat:nth-child(2)::before{background:#333dec}
+:root .stat:nth-child(3)::before{background:#ffc627}
+:root .stat:nth-child(4)::before{background:#171717}
+@media(max-width:800px){:root .stat:nth-child(3)::before{left:0}}
+
+/* 4. Hero floating cards */
+:root .hx-float.f1 .fi{background:#333dec;color:#fff}
+:root .hx-float.f2 .fi{background:#ffc627;color:#171717}
+
+/* 5. "5 bosqiç" process: every step has its own colour, the whole stage follows it */
+:root .pr-s[data-k="1"],:root .pr-s[data-k="3"]{--or:#7a83ff}
+:root .pr-s[data-k="2"]{--or:#ffc627}
+:root .pr-s .pv-row i{background:color-mix(in srgb,var(--or) 18%,transparent)}
+:root .pr-s .pv-cols span{background:linear-gradient(180deg,var(--or),color-mix(in srgb,var(--or) 35%,transparent))}
+:root .pr-s .pv-bar.b i{background:var(--or)}
+:root .pr-s .pr-glow{transition:background .6s}
+
+/* 6. Market numbers + bars */
+:root .mp-k > div:nth-child(2) b{color:var(--lb2)}
+:root .mp-k > div:nth-child(3) b{color:#ffc627}
+:root .mp-bars li:nth-child(2) .mp-t i{background:linear-gradient(90deg,#333dec,var(--lb))}
+:root .mp-bars li:nth-child(3) .mp-t i{background:linear-gradient(90deg,#e0a800,#ffc627)}
+:root .mp-bars li:nth-child(4) .mp-t i{background:#c9ccd6}
+
+/* 7. Map city list: top three cities coloured */
+:root .um-list li:nth-child(1) .t i{background:#ff5200}
+:root .um-list li:nth-child(2) .t i{background:var(--lb)}
+:root .um-list li:nth-child(3) .t i{background:#ffc627}
+
+/* 8. Founder badges: IFA blue, inFran its own navy-blue */
+:root .badges .bd:nth-child(1) i{background:var(--lb)}
+:root .badges .bd:nth-child(2) i{background:#0088ff}
+
+/* 9. News cards: rubric label colours rotate */
+:root .news > .post .meta .chip{background:#ffe0cc;color:#9a3200;border-color:transparent}
+:root .news > .post:nth-child(3n+2) .meta .chip{background:var(--blt);color:#333dec}
+:root .news > .post:nth-child(3n) .meta .chip{background:var(--ylt);color:#7a5600}
+:root .news > .post:nth-child(3n+2):hover h3{color:#333dec}
+
+/* 10. Map: selected city keeps orange, the list bars of the others use the rotation */
+:root .um-list li:nth-child(1) button[aria-selected=true] .t i{background:linear-gradient(90deg,#ff5200,#ff8a4c)}
+:root .um-list li:nth-child(2) button[aria-selected=true] .t i{background:linear-gradient(90deg,#333dec,var(--lb))}
+:root .um-list li:nth-child(3) button[aria-selected=true] .t i{background:linear-gradient(90deg,#e0a800,#ffc627)}
+
+/* card-level accent follows the icon colour (link underline, hover border) */
+:root .grid > .card:nth-child(4n+2) .lnk{--or:#333dec}
+:root .grid > .card:nth-child(4n+3) .lnk{--or:#e0a800}
+:root .grid > .card:nth-child(4n+4) .lnk{--or:#171717}
+
+/* 11. Inner pages: repeated items rotate the accent (the components draw with var(--or)) */
+:root :is(.ip-svc,.ip-st,.ip-tile,.rs-t,.rs-card,.st-ps):nth-child(3n+2){--or:#333dec}
+:root :is(.ip-svc,.ip-st,.ip-tile,.rs-t,.rs-card,.st-ps):nth-child(3n){--or:#e0a800}
+:root .ab-v:nth-child(3n+2){--or:#7a83ff}
+:root .ab-v:nth-child(3n){--or:#ffc627}
+:root .rs-slist button:nth-child(3n+2){--or:#333dec}
+:root .rs-slist button:nth-child(3n){--or:#e0a800}
+/* research KPI tiles: orange, yellow, blue highlights */
+:root .rs-k:nth-child(3){background:linear-gradient(150deg,#ffc627,#ffd65c);border-color:transparent;color:#171717;box-shadow:0 30px 60px -30px rgba(255,198,39,.6)}
+:root .rs-k:nth-child(3) span{color:rgba(23,23,23,.78)}
+:root .rs-k.hl:nth-child(8){background:linear-gradient(150deg,#333dec,#4a53f0);color:#fff;box-shadow:0 30px 60px -30px rgba(51,61,236,.6)}
+:root .rs-k.hl:nth-child(8) span{color:rgba(255,255,255,.82)}
+:root .rs-k:nth-child(2) b,:root .rs-k:nth-child(6) b{color:#333dec}
+/* research section numbers rotate */
+:root .rs-sec:nth-of-type(3n) .rs-head i{--or:#333dec}
+:root .rs-sec:nth-of-type(3n+1) .rs-head i{--or:#e0a800}
+:root .ip-svc:nth-child(3n+2) .ip-time{background:var(--blt);color:#333dec}
+:root .ip-svc:nth-child(3n) .ip-time{background:var(--ylt);color:#7a5600}
+/* hard-coded orange icons in the rotation */
+:root :is(.ip-svc,.ip-st,.ip-tile):nth-child(3n+2) .ip-ic{color:#333dec}
+:root :is(.ip-svc,.ip-st,.ip-tile):nth-child(3n+2) .ip-ic.big{background:var(--blt)}
+:root :is(.ip-svc,.ip-st,.ip-tile):nth-child(3n) .ip-ic{color:#9a6f00}
+:root :is(.ip-svc,.ip-st,.ip-tile):nth-child(3n) .ip-ic.big{background:var(--ylt)}
+:root .ip-svc:nth-child(3n+2) .ip-sn b{-webkit-text-stroke-color:rgba(51,61,236,.55)}
+:root .ip-svc:nth-child(3n) .ip-sn b{-webkit-text-stroke-color:rgba(224,168,0,.75)}
+
+/* Standards "Bitta ölçov" cards: general = yellow, françayzor = orange, françayzi = blue (audience roles) */
+:root .st-wc:nth-child(1) .st-wa .dr.ac{stroke:#e0a800}
+:root .st-wc:nth-child(1) .st-wa{background:radial-gradient(60% 80% at 50% 60%,rgba(255,198,39,.18),transparent 70%),color-mix(in srgb,var(--ink) 3%,transparent)}
+:root .st-wc:nth-child(3) .st-wa .dr.ac{stroke:#333dec}
+:root .st-wc:nth-child(3) .st-wa{background:radial-gradient(60% 80% at 50% 60%,rgba(51,61,236,.12),transparent 70%),color-mix(in srgb,var(--ink) 3%,transparent)}
+/* membership steps: number badges rotate */
+:root .ip-st:nth-child(3n+2) .ip-si em{background:#333dec;color:#fff}
+:root .ip-st:nth-child(3n) .ip-si em{background:#ffc627;color:#171717}

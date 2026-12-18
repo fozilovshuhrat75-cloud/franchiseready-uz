@@ -27,14 +27,8 @@ const CHAPTERS: Chapter[] = [
   { t: "Sertifikat", v: "cert", alt: "FSA sertifikati", href: "/membership", p: "MOS-F1, F2 yoki F3 darajali sertifikat beriladi va har yili qayta tekşiriladi. Françayzi buni bir bosişda tekşira oladi." },
 ];
 
-const RES: [string, string, string, string][] = [
-  ["Qöllanma", "Franşiza şartnomasida nimani tekşiriş kerak", "Imzolaşdan oldin françayzi beradigan asosiy savollar.", "PDF · 12 bet"],
-  ["Şablon", "Franşiza paketining minimal tarkibi", "Françayzor françayziga beradigan hujjatlar röyxati.", "DOCX · tahrirlanadi"],
-  ["Keys", "Bitta filialdan tarmoqqa: özbek brendi tajribasi", "Raqamlar, xatolar va qanday tuzatilgani.", "PDF · 8 daqiqa"],
-];
-
 const FAQ: [string, string][] = [
-  ["FSA bahosi nima beradi?", "Franşizaning 10 ta oçiq mezon böyiça mustaqil bahosi: 100 ballik şkala, daraja (MOS-F1, F2, F3) va xavflar röyxati. Françayzi qaror qabul qilişdan oldin franşizani boşqalar bilan soliştira oladi."],
+  ["MOS-F bahosi nima beradi?", "Franşizaning 10 ta oçiq mezon böyiça mustaqil bahosi: 100 ballik şkala, daraja (MOS-F1, F2, F3) va xavflar röyxati. Françayzi qaror qabul qilişdan oldin franşizani boşqalar bilan soliştira oladi."],
   ["Baholaşni kim ötkazadi?", "FSA ekspertlari: hujjatlar tahlili, nuqtalarga taşrif va françayzilar bilan anonim suhbat asosida. Saytdagi bepul test esa faqat tavsiya beradi."],
   ["Baholaş uçun kim tölaydi?", "Baholaş va sertifikatlaş uçun françayzor tölaydi. Reyting va onlayn test françayzilar uçun bepul. Muayyan franşizani çuqur tekşiriş — françayzi uçun alohida xizmat."],
   ["Natija tölovga boğliqmi?", "Yöq. Ball faqat mezonlar böyiça qöyiladi, metodika oçiq. Past ball olgan brendga tuzatişlar rejasi beriladi."],
@@ -181,35 +175,6 @@ export default async function Home({ params }: { params: Promise<{ lang: Lang }>
         <div className="w"><UzMap lang={lang} compact /></div>
       </section>
 
-      <section className="band">
-        <div className="w">
-          <div className="sh"><div><div className="kick">{tx(lang, "Resurs markazi")}</div><h2>{tx(lang, "Qöllanmalar, keyslar va şablonlar")}</h2></div></div>
-          <div className="docs3">
-            {loc(lang, RES).map(([tag, h, p, m], i) => {
-              const w = h.split(" ");
-              return (
-                <ApplyButton key={h} className="dc" source={`Resurs: ${h}`} title={h} gate="pdf">
-                  <span className="dc-stage" aria-hidden="true">
-                    <span className="dc-fmt">{m.split(" ")[0]}</span>
-                    <span className="dc-pg p3" /><span className="dc-pg p2" />
-                    <span className={`dc-cv v${i % 3}`}>
-                      <span className="dc-tg">{tag}</span>
-                      <span className="dc-tt">{w.slice(0, -2).join(" ")} <span>{w.slice(-2).join(" ")}</span></span>
-                      <span className="dc-ft">FSA.UZ<i className="dc-dot" /></span>
-                    </span>
-                  </span>
-                  <span className="dc-b">
-                    <span className="dc-k">{tag} · {m}</span>
-                    <span className="dc-h">{h}</span>
-                    <span className="mut">{p}</span>
-                    <span className="dc-dl"><i>↓</i>{tx(lang, "Bepul yuklab oliş")}</span>
-                  </span>
-                </ApplyButton>
-              );
-            })}
-          </div>
-        </div>
-      </section>
 
       <section className="band">
         <div className="w">

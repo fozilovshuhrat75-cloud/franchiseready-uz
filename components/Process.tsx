@@ -113,7 +113,7 @@ export function Process({ lang, steps, cta }: { lang: Lang; steps: Step[]; cta: 
   const s = steps[i];
 
   return (
-    <section ref={ref} className="pr-s" aria-labelledby="pr-h">
+    <section ref={ref} className="pr-s" data-k={i} aria-labelledby="pr-h">
       <div className="w">
         <div className="pr-head">
           <div>
