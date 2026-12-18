@@ -185,7 +185,7 @@ export default async function Home({ params }: { params: Promise<{ lang: Lang }>
       <section className="band dark">
         <div className="w lead-b">
           <div className="ph">
-            <Image src="/jk.webp" alt={tx(lang, "Jurabek Kulnazarov, FSA asoschisi")} fill sizes="(max-width:820px) 90vw, 40vw" style={{ objectFit: "cover", objectPosition: "50% 20%" }} />
+            <Image src="/jk2.webp" alt={tx(lang, "Jurabek Kulnazarov, FSA asoschisi")} fill sizes="(max-width:820px) 90vw, 40vw" style={{ objectFit: "cover", objectPosition: "50% 18%" }} />
             <span className="tri" />
           </div>
           <div>
