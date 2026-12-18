@@ -84,7 +84,7 @@ export function Bento({ lang }: { lang: Lang }) {
           <Tile cls="b-rank" i={0} kick={tx(lang, "Reyting")} title={tx(lang, "Eng yuqori ball olgan franşizalar")} href={`/${lang}/rating`} cta={tx(lang, "Töliq reyting")}>
             <ol className="bt-lb">
               {top.map((f, k) => (
-                <li key={f.id} style={{ ["--d" as string]: k }}>
+                <li key={f.id} className={`g${f.gk}`} style={{ ["--d" as string]: k }}>
                   <Link href={`/${lang}/rating/${f.id}`}>
                     <span className="n">{k + 1}</span>
                     <span className="bl">{f.ini}</span>
