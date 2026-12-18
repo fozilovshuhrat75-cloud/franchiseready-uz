@@ -31,7 +31,7 @@ export const viewport: Viewport = {
   initialScale: 1,
   themeColor: [
     { media: "(prefers-color-scheme: light)", color: "#ffffff" },
-    { media: "(prefers-color-scheme: dark)", color: "#111111" },
+    { media: "(prefers-color-scheme: dark)", color: "#ffffff" },
   ],
 };
 
@@ -48,7 +48,7 @@ export async function generateMetadata({ params }: { params: Promise<{ lang: str
   };
 }
 
-const themeScript = `document.documentElement.classList.add("js");setTimeout(function(){if(!window.__fsaMotion)document.documentElement.classList.add("mo-off")},3000);try{var m=localStorage.getItem("fsa-theme");if(m){document.documentElement.dataset.theme=m==="dark"?"dark":"light"}}catch(e){}`;
+const themeScript = `document.documentElement.classList.add("js");setTimeout(function(){if(!window.__fsaMotion)document.documentElement.classList.add("mo-off")},3000);document.documentElement.dataset.theme="light";try{localStorage.removeItem("fsa-theme")}catch(e){}`;
 
 export default async function LangLayout({ children, params }: { children: React.ReactNode; params: Promise<{ lang: string }> }) {
   const { lang } = await params;

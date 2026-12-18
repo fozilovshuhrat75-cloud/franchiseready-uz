@@ -8,44 +8,6 @@ import { Logo } from "./Logo";
 import { useApply } from "./Apply";
 import { tx } from "@/lib/tx";
 
-type Mode = "light" | "dark";
-const ML = { light: "themeLight", dark: "themeDark" } as const;
-
-function currentMode(): Mode {
-  const r = document.documentElement;
-  if (r.classList.contains("tong")) {
-    r.classList.remove("tong");
-    r.dataset.theme = "light";
-    try { localStorage.setItem("fsa-theme", "light"); } catch {}
-    return "light";
-  }
-  const d = r.dataset.theme;
-  if (d === "dark" || d === "light") return d;
-  return matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
-}
-
-function ThemeToggle({ lang }: { lang: Lang }) {
-  const [mode, setMode] = useState<Mode | null>(null);
-  useEffect(() => setMode(currentMode()), []);
-  const next: Mode = mode === "dark" ? "light" : "dark";
-  const apply = () => {
-    const r = document.documentElement;
-    r.classList.remove("tong");
-    r.dataset.theme = next;
-    try { localStorage.setItem("fsa-theme", next); } catch {}
-    setMode(next);
-  };
-  return (
-    <button className="thm" type="button" data-m={mode === "dark" ? "dark" : "morning"} onClick={apply} aria-label={`${t(lang, ML[next])}`} title={`${t(lang, ML[next])}`}>
-      <svg className="rise" viewBox="0 0 24 24"><path d="M2 18h20M5 22h14M7 18a5 5 0 0 1 10 0M12 2v4M4.9 8.9l1.4 1.4M19.1 8.9l-1.4 1.4M9 5l3-3 3 3" /></svg>
-      <svg className="moon" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z" /></svg>
-      <svg className="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.5" /><path d="M12 1.5v3M12 19.5v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M1.5 12h3M19.5 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1" /></svg>
-      <span>{t(lang, ML[next])}</span>
-    </button>
-  );
-}
-
-
 /* Top navigation grouped by who the visitor is: fewer choices, clearer paths. */
 type Item = { href: string; t: string; d: string };
 type Group = { k: string; label: string; items: Item[] };
@@ -124,7 +86,6 @@ export function Header({ lang }: { lang: Lang }) {
               ? <Drop key={e.k} g={e} lang={lang} cur={cur} open={dd === e.k} setOpen={setDd} active={actGroup === e.k} />
               : <Link key={e.href} href={`/${lang}${e.href}`} aria-current={cur(e.href) ? "page" : undefined}>{tx(lang, e.t)}</Link>)}
           </nav>
-          <ThemeToggle lang={lang} />
           <div className="lang" role="group" aria-label={tx(lang, "Til")}>
             {(["en", "uz", "ru"] as const).filter((l) => LANGS.includes(l)).map((l) => (
               <Link key={l} href={`/${l}${rest}`} hrefLang={l} aria-current={l === lang ? "true" : undefined}>{l.toUpperCase()}</Link>

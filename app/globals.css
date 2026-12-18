@@ -1,9 +1,9 @@
 
-:root{color-scheme:light dark;
+:root{color-scheme:light;
 --bg:light-dark(#ffffff,#111111);--ink:light-dark(#171717,#f2f2f2);--mut:light-dark(#5b5b58,#a9a9a4);
 --line:light-dark(#e4e4e0,#2b2b2a);--soft:light-dark(#f2f2f2,#1a1a19);--card:light-dark(#ffffff,#171716);
 --or:#FF5200;--or2:#ff7a1f;--or3:#c43e00;--dk:#171717;--bl:#333dec;--bl2:#4a53f0;--yl:#ffc627;--gy:#f2f2f2;--r:14px}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:light}
 :root.tong{--bg:#fff5ec;--soft:#ffe8d6;--card:#fffaf5;--line:#f0d9c6;--mut:#6b5a4e;--ink:#1d1611}
 :root.tong .soft{background:linear-gradient(180deg,#ffe8d6,#fff1e4)}
 :root.tong .ph-h{background:linear-gradient(180deg,#ffe2cb,#fff5ec)}
