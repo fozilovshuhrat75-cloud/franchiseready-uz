@@ -79,18 +79,59 @@ export const SERVICES = [
   { id: "edu", icon: "learn", t: "Taʼlim va seminarlar", d: "Franchayzor va franchayzilar uchun amaliy seminarlar va yopiq dasturlar.", who: "Jamoalar, franchayzilar, boshlovchi franchayzorlar", res: "Sertifikatli kurs va amaliy materiallar", time: "1 kundan 4 haftagacha" },
 ];
 
+/* FSA market study, state 2026-12-18 (bek's file "FSA_saytchi_uchun_1812"). Numbers are real; sources are not named on the site. */
 export const RESEARCH = {
   year: 2026,
+  asOf: "dekabr 2026",
   summary:
-    "Oʻzbekiston franshiza bozori tez oʻsmoqda: ichki brendlar soni xorijiy brendlardan oshib ketdi, lekin ularning faqat bir qismi standart franshiza paketiga ega. Eng faol sohalar — umumiy ovqatlanish, taʼlim va xizmatlar.",
+    "Oʻzbekistonda 95 718 ta brend faoliyat yuritadi, ulardan kamida 159 tasi franshiza bilan ishlaydi. Brendlarning 83 foizida bittagina savdo nuqtasi bor: tizimlashgan tarmoqlar hali kam, franshiza uchun boʻsh joy esa katta.",
+  chips: [[95718, "brend"], [9, "soha"]] as [number, string][],
+  /* value, suffix, label, highlight */
   kpis: [
-    ["412", "faol franshiza brendi", 1], ["58%", "ichki (mahalliy) brendlar", 0], ["137", "franshizaga tayyor brendlar", 0], ["64%", "2+ filialli brendlar", 0],
-    ["3 200+", "franshiza nuqtalari", 0], ["31%", "Toshkentdan tashqaridagi nuqtalar", 0], ["18 oy", "oʻrtacha qoplanish muddati", 0], ["+24%", "brendlar soni, yillik oʻsish", 1],
-  ] as [string, string, number][],
-  sectors: [["Umumiy ovqatlanish", 38], ["Taʼlim", 17], ["Xizmatlar", 14], ["Chakana savdo", 12], ["Goʻzallik va sogʻliq", 10], ["Boshqa", 9]] as [string, number][],
-  branches: [["1 nuqta", 36], ["2–5 nuqta", 34], ["6–20 nuqta", 21], ["20+ nuqta", 9]] as [string, number][],
-  years: [["2021", 182], ["2022", 226], ["2023", 271], ["2024", 318], ["2025", 332], ["2026", 412]] as [string, number][],
+    [159, "+", "franshiza bilan ishlaydigan brend", 1], [30, "%", "mahalliy franshiza brendlari", 0], [64, "%", "xorijiy franshiza brendlari", 0], [95718, "", "faol brend", 0],
+    [144584, "", "savdo va xizmat nuqtasi", 0], [6085, "", "3 va undan koʻp nuqtali tarmoq", 0], [16, "%", "brendlarning 2 va undan koʻp nuqtasi bor", 0],
+  ] as [number, string, string, number][],
+  home: [
+    [159, "+", "franshiza bilan ishlaydigan brend"], [30, "%", "mahalliy franshiza brendlari"], [6085, "", "3 va undan koʻp nuqtali tarmoq"], [16, "%", "brendlarning 2 va undan koʻp nuqtasi bor"],
+  ] as [number, string, string][],
+  /* market structure funnel: name, value, suffix, note, short chart label */
+  funnel: [
+    ["Faol brendlar", 95718, "", "barcha sohalar", "Brendlar"],
+    ["3 va undan koʻp nuqtali tarmoqlar", 6085, "", "brendlarning 6,4 foizi", "3+ nuqta"],
+    ["5 va undan koʻp nuqtali tarmoqlar", 2103, "", "brendlarning 2,2 foizi", "5+ nuqta"],
+    ["Franshiza bilan ishlaydigan brendlar", 159, "+", "kamida", "Franshiza"],
+  ] as [string, number, string, string, string][],
+  /* name, share % (inside 111 franchise networks with 3+ points), franchise networks, brands in sector, 3+ point networks */
+  sectors: [
+    ["Ovqatlanish", 44.1, 49, 13125, 804], ["Chakana savdo", 24.3, 27, 26700, 1877], ["Xizmatlar", 10.8, 12, 26161, 1961],
+    ["Sogʻliq va goʻzallik", 7.2, 8, 10426, 452], ["Sport va koʻngilochar", 5.4, 6, 2924, 177], ["Boshqa (taʼlim, mehmonxona, avto, koʻchmas mulk)", 8.1, 9, 16382, 814],
+  ] as [string, number, number, number, number][],
+  /* brands by number of points: label, share %, brands */
+  branches: [["1 nuqta", 83.1, 79543], ["2 nuqta", 9.7, 9312], ["3–4 nuqta", 4.2, 3982], ["5+ nuqta", 2.2, 2103], ["Umumiy nom", 0.8, 778]] as [string, number, number][],
+  multi: 16,
+  /* origin of the 159 franchise brands: label, %, brands */
+  origin: [["Mahalliy", 30, 48], ["Xorijiy", 64, 102], ["Aniqlanmagan", 6, 9]] as [string, number, number][],
+  netNote: "Bozorda bitta nuqtali bizneslar koʻp. Franshiza uchun asosiy nomzodlar — 3 va undan koʻp nuqtali 6 085 ta brend.",
+  /* value, suffix, title, text, link label, path */
+  take: [
+    [159, "+", "Tanlov hali kichik", "Franshiza beradigan brendlar kamida 159 ta. Sotib olishdan oldin hujjatlarni soʻrang.", "Franshizani tekshirish", "/check"],
+    [30, "%", "Mahalliy brendlar oʻsmoqda", "Franshiza brendlarining 30 foizi mahalliy. Ular bozorni yaxshi biladi, lekin paketi toʻliqligini tekshiring.", "Mahalliy brendlar", "/rating"],
+    [6085, "", "Kelajakdagi franshizalar", "3 va undan koʻp nuqtali 6 085 ta tarmoq bor. Ularning koʻpchiligi hali franshiza bermaydi — bu bozorning eng katta imkoniyati.", "Franshizachilar uchun", "/services"],
+  ] as [number, string, string, string, string, string][],
+  meth: [
+    ["Qamrov", "Butun Oʻzbekiston boʻyicha 95 718 ta faol brend va 144 584 ta savdo va xizmat nuqtasi oʻrganildi."],
+    ["Davr", "Dekabr 2026 holatiga. Maʼlumotlar muntazam yangilanadi."],
+    ["Eslatma", "Raqamlar “kamida” maʼnosida: yangi brendlar aniqlangani sari ular ortadi."],
+  ] as [string, string][],
 };
+
+/* 95718 -> "95 718" (no-break space), 44.1 -> "44,1"; English uses 95,718 and 44.1 */
+export function fnum(lang: Lang, n: number, dec = n % 1 ? 1 : 0): string {
+  const [i, d] = Math.abs(n).toFixed(dec).split(".");
+  const en = lang === "en";
+  const g = i.replace(/\B(?=(\d{3})+(?!\d))/g, en ? "," : "\u00a0");
+  return (n < 0 ? "−" : "") + g + (d ? (en ? "." : ",") + d : "");
+}
 
 export type NewsItem = { s: string; c: "news" | "articles" | "events"; d: string; t: string; x: string; h: number; tm?: string; r?: string; img?: string; v?: number; m?: number };
 export const NEWS: NewsItem[] = [

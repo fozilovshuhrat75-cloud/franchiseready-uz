@@ -2,14 +2,14 @@
 import "@/app/fix14.css";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
-import { dl } from "@/lib/data";
+import { dl, fnum } from "@/lib/data";
 import type { Lang } from "@/lib/i18n";
 import { tx } from "@/lib/tx";
 
-type View = "sec" | "yr" | "br";
-const DONUT = ["#FF5200", "#333dec", "#ffc627", "#8a8a85"];
+type View = "sec" | "br";
+const DONUT = ["#FF5200", "#7a83ff", "#ffc627", "#8a8a85", "#d9d9d4"];
 
-/* Home "market in numbers": one dashboard card with three switchable charts, animated on view and on switch. */
+/* Home "market in numbers": one dashboard card with two switchable charts, animated on view and on switch. */
 export function MarketPulse({ lang }: { lang: Lang }) {
   const R = dl(lang).RESEARCH;
   const [v, setV] = useState<View>("sec");
@@ -22,24 +22,21 @@ export function MarketPulse({ lang }: { lang: Lang }) {
     io.observe(el);
     return () => io.disconnect();
   }, []);
-  const yMax = Math.max(...R.years.map((y) => y[1]));
   const sMax = Math.max(...R.sectors.map((s) => s[1]));
-  const first = R.years[0][1], last = R.years[R.years.length - 1][1];
-  const growth = Math.round(((last - first) / first) * 100);
   let acc = 0;
   const donut = R.branches.map(([, p], i) => { const a = acc; acc += p; return `${DONUT[i]} ${a}% ${acc}%`; }).join(",");
-  const tabs: [View, string][] = [["sec", tx(lang, "Sohalar")], ["yr", tx(lang, "Oʻsish")], ["br", tx(lang, "Filiallar")]];
-  const pts = R.years.map(([, n], i) => `${(i / (R.years.length - 1)) * 100},${100 - (n / yMax) * 88}`).join(" ");
+  const tabs: [View, string][] = [["sec", tx(lang, "Sohalar")], ["br", tx(lang, "Nuqtalar")]];
+  const src = tx(lang, "FSA tadqiqoti, dekabr 2026");
 
   return (
     <div className="mp" ref={box}>
       <div className="mp-l">
-        <div className="kick">{tx(lang, "Tadqiqot ·")} {R.year}</div>
+        <div className="kick">{tx(lang, "Tadqiqot ·")} {R.asOf}</div>
         <h2>{tx(lang, "Bozor raqamlarda")}</h2>
         <p className="lead">{R.summary}</p>
         <div className="mp-k">
-          {R.kpis.slice(0, 4).map(([n, l, h]) => (
-            <div key={l} className={h ? "hl" : ""}><b>{n}</b><span>{l}</span></div>
+          {R.home.map(([n, suf, l], i) => (
+            <div key={l} className={i === 0 ? "hl" : ""}><b className="rs-num">{fnum(lang, n)}{suf}</b><span>{l}</span></div>
           ))}
         </div>
         <Link className="btn b3 arrow" href={`/${lang}/research`}>{tx(lang, "Tadqiqotni oʻqish")}</Link>
@@ -52,47 +49,34 @@ export function MarketPulse({ lang }: { lang: Lang }) {
               <button key={k} role="tab" type="button" aria-selected={v === k} onClick={() => setV(k)}>{l}</button>
             ))}
           </div>
-          <span className="mp-src">FSA · {R.year}</span>
+          <span className="mp-src">{src}</span>
         </div>
 
         <div className="mp-stage" key={v} role="tabpanel">
           {v === "sec" && (
             <>
-              <p className="mp-cap">{tx(lang, "Franshiza brendlari sohalar boʻyicha, %")}</p>
+              <p className="mp-cap">{tx(lang, "Franshiza tarmoqlari sohalar boʻyicha, %")}</p>
               <ul className="mp-bars">
                 {R.sectors.map(([n, p], i) => (
                   <li key={n} style={{ ["--w" as string]: `${(p / sMax) * 100}%`, ["--d" as string]: i }}>
-                    <span className="mp-n">{n}</span>
+                    <span className="mp-n" title={n}>{n.split(" (")[0]}</span>
                     <span className="mp-t"><i /></span>
-                    <b>{p}%</b>
+                    <b className="rs-num">{fnum(lang, p, 1)}%</b>
                   </li>
                 ))}
               </ul>
             </>
           )}
-          {v === "yr" && (
-            <>
-              <p className="mp-cap">{tx(lang, "Faol franshiza brendlari soni")} <em>+{growth}% · {R.years[0][0]}–{R.years[R.years.length - 1][0]}</em></p>
-              <div className="mp-cols">
-                <svg className="mp-line" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><polyline points={pts} /></svg>
-                {R.years.map(([y, n], i) => (
-                  <div key={y} className={i === R.years.length - 1 ? "last" : ""} style={{ ["--h" as string]: `${(n / yMax) * 88}%`, ["--d" as string]: i }}>
-                    <b>{n}</b><i /><span>{y}</span>
-                  </div>
-                ))}
-              </div>
-            </>
-          )}
           {v === "br" && (
             <>
-              <p className="mp-cap">{tx(lang, "Brendlar filiallar soni boʻyicha, %")}</p>
+              <p className="mp-cap">{tx(lang, "Brendlar savdo nuqtalari soni boʻyicha, %")}</p>
               <div className="mp-donut">
                 <div className="mp-ring" style={{ background: `conic-gradient(${donut})` }}>
-                  <span><b>{R.kpis.find((k) => k[0].includes("%") && k[1].includes("2+"))?.[0] ?? "64%"}</b><small>{tx(lang, "2+ filialli")}</small></span>
+                  <span><b className="rs-num">{R.multi}%</b><small>{tx(lang, "2+ nuqta")}</small></span>
                 </div>
                 <ul>
                   {R.branches.map(([n, p], i) => (
-                    <li key={n}><i style={{ background: DONUT[i] }} /><span>{n}</span><b>{p}%</b></li>
+                    <li key={n}><i style={{ background: DONUT[i] }} /><span>{n}</span><b className="rs-num">{fnum(lang, p, 1)}%</b></li>
                   ))}
                 </ul>
               </div>

@@ -42,7 +42,7 @@
 /* 6. Market numbers + bars */
 :root .mp-k > div:nth-child(2) b{color:var(--lb2)}
 :root .mp-k > div:nth-child(3) b{color:#ffc627}
-:root .mp-bars li:nth-child(2) .mp-t i{background:linear-gradient(90deg,#333dec,var(--lb))}
+:root .mp-bars li:nth-child(2) .mp-t i{background:linear-gradient(90deg,var(--lb),var(--lb2))}
 :root .mp-bars li:nth-child(3) .mp-t i{background:linear-gradient(90deg,#e0a800,#ffc627)}
 :root .mp-bars li:nth-child(4) .mp-t i{background:#c9ccd6}
 
@@ -79,11 +79,6 @@
 :root .rs-slist button:nth-child(3n+2){--or:#333dec}
 :root .rs-slist button:nth-child(3n){--or:#e0a800}
 /* research KPI tiles: orange, yellow, blue highlights */
-:root .rs-k:nth-child(3){background:linear-gradient(150deg,#ffc627,#ffd65c);border-color:transparent;color:#171717;box-shadow:0 30px 60px -30px rgba(255,198,39,.6)}
-:root .rs-k:nth-child(3) span{color:rgba(23,23,23,.78)}
-:root .rs-k.hl:nth-child(8){background:linear-gradient(150deg,#333dec,#4a53f0);color:#fff;box-shadow:0 30px 60px -30px rgba(51,61,236,.6)}
-:root .rs-k.hl:nth-child(8) span{color:rgba(255,255,255,.82)}
-:root .rs-k:nth-child(2) b,:root .rs-k:nth-child(6) b{color:#333dec}
 /* research section numbers rotate */
 :root .rs-sec:nth-of-type(3n) .rs-head i{--or:#333dec}
 :root .rs-sec:nth-of-type(3n+1) .rs-head i{--or:#e0a800}

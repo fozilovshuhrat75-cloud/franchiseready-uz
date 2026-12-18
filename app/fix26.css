@@ -1,0 +1,73 @@
+/* Research v2 (FSA data, dec 2026): structure chart, 4-number sector card, 3-part origin bar, source lines, nowrap numbers */
+.rs-num,.rs-k b,.mp-k b,.stat b,.rs-t em,.rs-gstats b,.rs-sd-g b,.rs-slist b,.rs-fun-tag b,.rs-d b,.rs-sl b,.mp-bars b,.mp-ring b,.mp-donut b,.nw-idx dd{white-space:nowrap}
+
+.rs-k b .rs-num{font-size:inherit;color:inherit;line-height:inherit;font-weight:inherit;letter-spacing:inherit}
+:root .rs-k.hl b .rs-num,:root .rs-kpis .rs-k:nth-child(4) b .rs-num,:root .rs-kpis .rs-k:nth-child(7) b .rs-num{color:inherit}
+
+/* 01: 7 tiles in a 4-col grid, last one spans 2 so no hole */
+.rs-kpis .rs-k:nth-child(7){grid-column:span 2}
+:root .rs-k:nth-child(2) b{color:#ff5200}
+:root .rs-k:nth-child(3) b{color:#333dec}
+:root .rs-k:nth-child(6) b{color:#171717}
+:root .rs-kpis .rs-k:nth-child(7){background:linear-gradient(150deg,#333dec,#4a53f0);border-color:transparent;color:#fff;box-shadow:0 30px 60px -30px rgba(51,61,236,.6)}
+:root .rs-kpis .rs-k:nth-child(7) b{color:#fff}
+:root .rs-kpis .rs-k:nth-child(7) span{color:rgba(255,255,255,.84)}
+:root .rs-kpis .rs-k:nth-child(4){background:linear-gradient(150deg,#ffc627,#ffd65c);border-color:transparent;color:#171717;box-shadow:0 30px 60px -30px rgba(255,198,39,.6)}
+:root .rs-kpis .rs-k:nth-child(4) b{color:#171717}
+:root .rs-kpis .rs-k:nth-child(4) span{color:rgba(23,23,23,.78)}
+
+/* source line under each section */
+.rs-src{margin:18px 0 0!important;font-size:13px!important;color:var(--mut);opacity:.85}
+.rs-dark .rs-src{color:#8d8d87}
+
+/* 02: market structure bars */
+.rs-gstats b.o{color:#ff5200}
+.rs-gstats div:nth-child(2) b{color:#fff}
+.rs-fun{position:relative;border-radius:24px;padding:84px 24px 20px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1);-webkit-backdrop-filter:blur(22px);backdrop-filter:blur(22px);box-shadow:inset 0 1px 0 rgba(255,255,255,.08);min-height:400px;display:flex}
+.rs-fun-tag{position:absolute;top:20px;right:22px;padding:9px 16px;border-radius:14px;background:#f2f2f2;color:#171717;text-align:center;box-shadow:0 14px 30px -16px rgba(0,0,0,.6)}
+.rs-fun-tag b{display:block;font-size:21px;font-weight:800;line-height:1.1}
+.rs-fun-tag span{font-size:12px;font-weight:600;color:#5a5a56;white-space:nowrap}
+.rs-fun-cols{flex:1;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(10px,1.6vw,20px);align-items:end}
+.rs-fun-cols>div{height:100%;display:flex;flex-direction:column;justify-content:flex-end;gap:12px;min-width:0}
+.rs-fun-cols i{display:block;border-radius:14px 14px 4px 4px;background:linear-gradient(180deg,rgba(255,255,255,.24),rgba(255,255,255,.07));transform-origin:bottom;transform:scaleY(0);transition:transform 1s cubic-bezier(.16,1,.3,1) calc(var(--d)*110ms)}
+.rs-fun-cols>div:nth-child(2) i{background:linear-gradient(180deg,rgba(122,131,255,.55),rgba(122,131,255,.14))}
+.rs-fun-cols>div:nth-child(3) i{background:linear-gradient(180deg,rgba(255,198,39,.5),rgba(255,198,39,.12))}
+.rs-fun-cols>div.fr i{background:linear-gradient(180deg,#ff7a2e,#ff5200);box-shadow:0 0 34px -6px rgba(255,82,0,.7)}
+.rs-fun.on .rs-fun-cols i{transform:none}
+.rs-fun-cols span{font-size:13px;font-weight:700;color:#8d8d87;text-align:center;white-space:nowrap}
+.rs-fun-cols>div.fr span{color:#fff}
+
+/* 03: four numbers in the selected sector card */
+.rs-sd4 b.o{color:#ff5200}
+.rs-sd4 div:nth-child(2) b{color:#a5abff}
+.rs-sd4 div:nth-child(3) b{color:#fff}
+.rs-sd4 div:nth-child(4) b{color:#ffc627}
+.rs-sd4 span{line-height:1.35}
+
+/* 04: origin bar, three parts */
+.rs-sb3{display:flex;gap:3px;background:transparent!important}
+.rs-sb3 i{flex:none;border-radius:99px}
+.rs-sb3 i.a{background:linear-gradient(90deg,#ff5200,#ff7a2e)}
+.rs-sb3 i.c{background:#c4c4bf}
+.rs-sb3 i.b{background:linear-gradient(90deg,#4a53f0,#333dec)}
+.rs-sl b.bl{color:#333dec}
+.rs-sl2{margin:12px 0 0!important}
+.rs-sl span{white-space:nowrap}
+.rs-sl{flex-wrap:wrap}
+
+/* 06: three method cards */
+.rs-meth3{grid-template-columns:repeat(3,minmax(0,1fr))}
+
+@media (max-width:1100px){
+  .rs-meth3{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .rs-fun{min-height:340px}
+}
+@media (max-width:760px){
+  .rs-kpis .rs-k:nth-child(7){grid-column:1/-1}
+  .rs-meth3{grid-template-columns:minmax(0,1fr)}
+  .rs-fun{min-height:300px;padding:84px 12px 14px}
+  .rs-fun-cols span{font-size:11.5px}
+  .rs-fun-tag{right:12px;top:14px}
+}
+@media (prefers-reduced-motion:reduce){.rs-fun-cols i{transition:none;transform:none}}
+:root .rs-dark .rs-head i{--or:#7a83ff}

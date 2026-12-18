@@ -2,7 +2,7 @@
 import "@/app/fix12.css";
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
-import { dl, type NewsItem } from "@/lib/data";
+import { dl, fnum, type NewsItem } from "@/lib/data";
 import { type Lang, fmtDate, t } from "@/lib/i18n";
 import { tx } from "@/lib/tx";
 import { Thumb } from "./ui";
@@ -168,10 +168,10 @@ export function NewsHub({ lang, built }: { lang: Lang; built: string }) {
 
         <aside className="nw-aside">
           <div className="nw-box nw-idx">
-            <div className="nw-bh"><b>{tx(lang, "Bozor raqamlari")}</b><small>FSA · 2026</small></div>
+            <div className="nw-bh"><b>{tx(lang, "Bozor raqamlari")}</b><small>FSA · {R.asOf}</small></div>
             <dl>
-              {R.kpis.slice(0, 4).map(([v, l, up]) => (
-                <div key={l}><dt>{l}</dt><dd>{v}{up ? <i>▲</i> : null}</dd></div>
+              {R.home.map(([v, suf, l]) => (
+                <div key={l}><dt>{l}</dt><dd className="rs-num">{fnum(lang, v)}{suf}</dd></div>
               ))}
             </dl>
             <Link className="nw-bl" href={`/${lang}/research`}>{tx(lang, "Toʻliq tadqiqot →")}</Link>
