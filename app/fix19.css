@@ -139,3 +139,7 @@
 a.ab-af:hover{border-color:#ff5200;transform:translateY(-2px);box-shadow:0 18px 40px -24px rgba(255,82,0,.55)}
 a.ab-af:hover i{transform:translate(2px,-2px)}
 @media (max-width:560px){.ab-aff{grid-template-columns:minmax(0,1fr)}}
+/* real partner logos (bek uploads) sit on a white tile */
+.ab-af-l.img{background:#fff!important;min-width:0;width:124px;height:56px;padding:8px 10px;border:1px solid color-mix(in srgb,var(--ink) 8%,transparent)}
+.ab-af-l.img img{display:block;width:100%;height:100%;object-fit:contain}
+.ab-af-l{min-width:124px;height:56px;font-size:17px}

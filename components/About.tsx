@@ -98,7 +98,7 @@ export function AboutPage({ lang }: { lang: Lang }) {
                 <i aria-hidden="true">↗</i>
               </a>
               <div className="ab-af ifa">
-                <span className="ab-af-l">IFA</span>
+                <span className="ab-af-l img"><img src="/img/ifa-logo.webp" alt="IFA — International Franchise Association" width={272} height={82} loading="lazy" /></span>
                 <span className="ab-af-t"><b>{tx(lang, "IFA aʼzosi")}</b><small>International Franchise Association</small></span>
               </div>
             </div>
