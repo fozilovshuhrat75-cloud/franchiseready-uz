@@ -28,7 +28,7 @@ function Visual({ k, lang }: { k: number; lang: Lang }) {
     );
   }
   if (k === 1) {
-    const bars: [string, number, string][] = [[tx(lang, "Françayzer vaʼdasi"), 12, "a"], [tx(lang, "Filiallar raqamlari böyiça"), 18, "b"]];
+    const bars: [string, number, string][] = [[tx(lang, "Françayzor vaʼdasi"), 12, "a"], [tx(lang, "Filiallar raqamlari böyiça"), 18, "b"]];
     return (
       <div className="pv pv-fin">
         <div className="pv-h"><span>{tx(lang, "Qoplaniş muddati")}</span><b>+6 {unit(lang, "mo")}</b></div>
@@ -69,14 +69,14 @@ function Visual({ k, lang }: { k: number; lang: Lang }) {
   return (
     <div className="pv pv-cert">
       <div className="cc">
-        <span className="cc-g">A</span>
+        <span className="cc-g">MOS-F1</span>
         <span className="cc-t">FSA · {tx(lang, "Sertifikat")}</span>
         <b>Çoyxona Plus</b>
         <span className="cc-no">FSA-2026-001</span>
         <span className="cc-ok"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5 9-10" /></svg>{tx(lang, "Haqiqiy")} · 2028-11</span>
         <i className="shine" />
       </div>
-      <p className="pv-note">{tx(lang, "Investor sertifikatni raqami böyiça bir bosişda tekşiradi.")}</p>
+      <p className="pv-note">{tx(lang, "Françayzi sertifikatni raqami böyiça bir bosişda tekşiradi.")}</p>
     </div>
   );
 }

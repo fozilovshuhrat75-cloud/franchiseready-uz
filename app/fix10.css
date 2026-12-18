@@ -1,6 +1,6 @@
 /* Framer-inspired platform bento + logo marquee (home) */
 
-.bento-s{background:#0a0a0a;color:#f4f4f1;padding-block:clamp(72px,9vw,140px);position:relative;overflow:hidden;
+.bento-s{background:#0a0a0a;color:#f2f2f2;padding-block:clamp(72px,9vw,140px);position:relative;overflow:hidden;
   --bline:rgba(255,255,255,.09);--bmut:#9a9a94;--bcard:#121211}
 .bento-s::before{content:"";position:absolute;left:50%;top:-260px;width:1100px;height:620px;transform:translateX(-50%);background:radial-gradient(closest-side,rgba(255,82,0,.22),transparent);pointer-events:none}
 .bento-head{position:relative;text-align:center;max-width:780px;margin:0 auto clamp(40px,5vw,64px)}
@@ -73,7 +73,7 @@
 .bt-roi .out b{font-size:clamp(52px,5vw,72px);line-height:.9;letter-spacing:-.04em;color:#fff;font-variant-numeric:tabular-nums}
 .bt-roi .out span{font-size:18px;color:var(--bmut);font-weight:700}
 .bt-roi .out em{font-style:normal;margin-left:auto;font-size:13px;font-weight:800;padding:6px 11px;border-radius:99px}
-.bt-roi .ok em{background:rgba(18,183,106,.15);color:#4ade80}.bt-roi .mid em{background:rgba(255,186,0,.14);color:#fbbf24}.bt-roi .bad em{background:rgba(217,45,32,.16);color:#f87171}
+.bt-roi .ok em{background:rgba(18,183,106,.15);color:#4ade80}.bt-roi .mid em{background:rgba(255,186,0,.14);color:#ffc627}.bt-roi .bad em{background:rgba(217,45,32,.16);color:#f87171}
 
 /* Certificate */
 .bt-cert{perspective:800px;display:grid;place-items:center}

@@ -1,0 +1,75 @@
+/* fix24 — FSA color.pdf palette (2026-12-18): orange #ff5200, black #171717, blue #333dec, yellow #ffc627, light #f2f2f2
+   Roles: orange = brand & françayzer, blue = investor & comparison, yellow = highlight/badges/grade C, #f2f2f2 = light surfaces */
+
+/* investor path = blue card with yellow accents */
+.path.inv{background:#333dec;color:#fff;--pm:rgba(255,255,255,.82);--pl:rgba(255,255,255,.18);--ph:rgba(255,255,255,.12)}
+.path.inv::after{background:radial-gradient(closest-side,rgba(255,198,39,.32),transparent)}
+.path.inv .path-ic{color:#ffc627}
+.path.inv li em{border-color:#ffc627;color:#ffc627;opacity:1}
+.path.inv .btn.b1{background:#ffc627;color:#171717}.path.inv .btn.b1:hover{background:#fff}
+:root .ip-path.dk{background:#333dec;color:#fff;border-color:#333dec;box-shadow:0 30px 70px -34px rgba(51,61,236,.7)}
+:root .ip-path.dk p{color:rgba(255,255,255,.82)}
+:root .ip-path.dk .ip-tags a{border-color:rgba(255,255,255,.3)}
+:root .ip-path.dk .ip-tags a:hover{border-color:#ffc627;background:rgba(255,198,39,.16)}
+
+/* membership: investor = blue, partner = yellow */
+:root .ip-tier.pop{border-color:#333dec;box-shadow:0 40px 80px -40px rgba(51,61,236,.7)}
+:root .ip-tier:nth-child(2) .ip-ic.big{color:#8a90ff;background:rgba(51,61,236,.22)}
+:root .ip-tier:nth-child(3) .ip-ic.big{color:#171717;background:rgba(255,198,39,.35)}
+:root .ip-path.dk .ip-ic.big{color:#ffc627;background:rgba(255,255,255,.14)}
+:root .ip-pop{background:#ffc627;color:#171717}
+:root .ip-mc:nth-child(3) .ip-ic{color:#ffc627}
+
+/* grades: A orange, B blue, C yellow, X red */
+.gr.gB,.hc-g.gB,.rk-gl .gB{background:#333dec;color:#fff}
+.gr.gC,.hc-g.gC,.rk-gl .gC{background:#ffc627;color:#171717;border-color:#ffc627}
+.rk-chips .gB em{background:#333dec}.rk-chips .gC em{background:#ffc627}
+.rk-lv .gB{--rc:#333dec}.rk-lv .gC{--rc:#ffc627}
+.rk-lv .gB .rk-lv-g{color:#fff}.rk-lv .gC .rk-lv-g{color:#171717}
+.ring.gB{--rc:#333dec}.ring.gC{--rc:#ffc627}
+
+/* radar: sector average in blue */
+.rad-avg{fill:rgba(51,61,236,.1);stroke:#333dec}
+.rad-leg .a::before,.rad-leg span:not(.b)::before{background:#333dec}
+.rad-leg .a{color:light-dark(#333dec,#8a90ff)}
+
+/* compare toggle: chosen = blue (comparison colour) */
+.cmp[aria-pressed=true]{border-color:#333dec}.cmp[aria-pressed=true] i{background:#333dec;border-color:#333dec}
+
+/* orange CTA band: the shopping-bag diagonal bands from the brand book, static */
+:root .ip-cta{background:
+  linear-gradient(118deg,transparent 0 58%,rgba(23,23,23,.06) 58% 66%,rgba(23,23,23,.1) 66% 74%,rgba(23,23,23,.14) 74% 82%,rgba(23,23,23,.18) 82% 100%),
+  #ff5200}
+
+/* light surfaces use the brand light grey */
+:root{--gy:#f2f2f2}
+
+/* research split bars: second share in blue so both halves read */
+:root .rs-sb{background:#333dec}
+:root .rs-sb i{background:#ff5200;border-radius:99px 0 0 99px}
+.rs-sl span:last-child b{color:light-dark(#333dec,#8a90ff)}
+
+/* membership: two tiers only (Françayzor, Françayzi) — partner tier removed 2026-12-18 */
+:root .ip-tiers{grid-template-columns:repeat(2,minmax(0,1fr));max-width:920px;margin-inline:auto}
+@media (max-width:720px){:root .ip-tiers{grid-template-columns:minmax(0,1fr)}}
+:root .ip-mc{width:60%}
+:root .ip-mc:nth-child(1){left:0;top:34%;z-index:1}
+:root .ip-mc:nth-child(2){left:auto;right:2%;top:4%;z-index:2}
+:root .ip-tri.on .ip-mc:nth-child(1){transform:rotate(-6deg)}
+:root .ip-tri.on .ip-mc:nth-child(2){transform:rotate(4deg)}
+
+/* MOS-F level names need wider chips than single letters */
+:root .levels button{grid-template-columns:14px auto minmax(0,1fr) auto}
+:root .levels button b{font-size:16px;letter-spacing:-.01em;white-space:nowrap}
+:root .rk-gl i{width:26px;font-size:11px}
+:root .st-lg2{width:auto;min-width:58px;padding:0 14px;font-size:20px;letter-spacing:-.01em;white-space:nowrap}
+:root .st-l.b .st-lg2{background:#333dec;color:#fff}
+:root[data-theme=dark] .st-l.b .st-lg2{background:#333dec;color:#fff}
+:root .st-l.c .st-lg2{background:#ffc627;color:#171717}
+:root .st-stamp b{font-size:20px;letter-spacing:-.02em}
+:root .cc-g{font-size:20px;letter-spacing:-.02em}
+:root .cert-g{font-size:clamp(46px,5vw,76px);letter-spacing:-.03em}
+:root .st-ill .st-s3{font-size:34px}
+:root .st-ill .st-s4{font-size:8.5px}
+
+:root .rk-gl .gB{background:#333dec;color:#fff}:root .rk-gl .gC{background:#ffc627;color:#171717;border-color:#ffc627}

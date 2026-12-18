@@ -73,7 +73,7 @@ export function Roi({ lang, preset }: { lang: Lang; preset?: RoiPreset }) {
         <Field id={id} k="rev" label={tx(lang, "Oylik tuşum")} v={rev} set={setRev} min={2} max={120} step={0.5} fmt={(n) => money(n) + unit(lang, "k")} />
         <Field id={id} k="mar" label={tx(lang, "Sof marja (royaltigaça)")} v={mar} set={setMar} min={5} max={45} step={1} fmt={(n) => `${n}%`} />
         <Field id={id} k="roy" label={fixed ? `${tx(lang, "Royalti")} (+${money(fixed)}${unit(lang, "k")} / ${unit(lang, "mo")})` : tx(lang, "Royalti")} v={roy} set={setRoy} min={0} max={12} step={0.5} fmt={(n) => `${n}%`} />
-        <p className="roi-note">{tx(lang, "Boşlanğiç qiymatlar françayzer vaʼdasidan olingan. Öz raqamlaringizni kiriting.")}</p>
+        <p className="roi-note">{tx(lang, "Boşlanğiç qiymatlar françayzor vaʼdasidan olingan. Öz raqamlaringizni kiriting.")}</p>
       </div>
       <div className="roi-out">
         <div className="roi-kpis">
@@ -101,7 +101,7 @@ export function Roi({ lang, preset }: { lang: Lang; preset?: RoiPreset }) {
           <div>
             <b>{verdict}</b>
             {gap !== null && Math.abs(gap) >= 2 && (
-              <span>{gap > 0 ? tx(lang, "Sizning hisobingiz françayzer vaʼdasidan uzoqroq:") : tx(lang, "Sizning hisobingiz françayzer vaʼdasidan qisqaroq:")} {Math.abs(gap)} {unit(lang, "mo")} ({tx(lang, "vaʼda")}: {p.payClaim} {unit(lang, "mo")})</span>
+              <span>{gap > 0 ? tx(lang, "Sizning hisobingiz françayzor vaʼdasidan uzoqroq:") : tx(lang, "Sizning hisobingiz françayzor vaʼdasidan qisqaroq:")} {Math.abs(gap)} {unit(lang, "mo")} ({tx(lang, "vaʼda")}: {p.payClaim} {unit(lang, "mo")})</span>
             )}
           </div>
         </div>

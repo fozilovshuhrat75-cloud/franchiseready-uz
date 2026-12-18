@@ -1,5 +1,5 @@
 /* Uzbekistan franchise map */
-.um-s{background:#0b0b0b;color:#f4f4f1;padding-block:clamp(72px,9vw,130px);position:relative;overflow:clip;isolation:isolate}
+.um-s{background:#0b0b0b;color:#f2f2f2;padding-block:clamp(72px,9vw,130px);position:relative;overflow:clip;isolation:isolate}
 .um-s::before{content:"";position:absolute;right:-10%;top:10%;width:900px;aspect-ratio:1;border-radius:50%;background:radial-gradient(closest-side,rgba(255,82,0,.14),transparent);z-index:-1;pointer-events:none}
 .um{display:grid;grid-template-columns:minmax(0,.78fr) minmax(0,1.5fr);gap:clamp(28px,4vw,64px);align-items:center}
 .um .kick{color:#cfcfc9}
@@ -35,7 +35,7 @@
 .um-arc.sel{stroke:#ff7a2e;stroke-width:2.2}
 .um-pk{fill:#ffb36b}
 .um-c{cursor:pointer}
-.um-dot{fill:#f4f4f1;stroke:#0b0b0b;stroke-width:2;transform-box:fill-box;transform-origin:center;transform:scale(0);transition:transform .6s cubic-bezier(.3,1.6,.5,1) calc(1.9s + var(--d)*80ms),fill .25s}
+.um-dot{fill:#f2f2f2;stroke:#0b0b0b;stroke-width:2;transform-box:fill-box;transform-origin:center;transform:scale(0);transition:transform .6s cubic-bezier(.3,1.6,.5,1) calc(1.9s + var(--d)*80ms),fill .25s}
 .um.on .um-dot{transform:none}
 .um-c.hub .um-dot,.um-c.sel .um-dot{fill:#ff5200}
 .um-ring{fill:none;stroke:#ff7a2e;stroke-width:1.5;opacity:0;transition:opacity .25s}

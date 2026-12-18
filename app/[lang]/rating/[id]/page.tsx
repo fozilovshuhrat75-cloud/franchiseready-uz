@@ -90,7 +90,7 @@ export default async function BrandPage({ params }: { params: Promise<{ lang: La
             <div><span>{tx(lang, "Nuqtalar")}</span><b>{f.loc}</b><em>+{f.gr}%</em></div>
             <div><span>{tx(lang, "Yopilgan (yil)")}</span><b>{f.cl}</b></div>
           </div>
-          <Note>{tx(lang, "Raqamlar françayzer hujjatlari va FSA auditi asosida ·")} {t(lang, "sample")}</Note>
+          <Note>{tx(lang, "Raqamlar françayzor hujjatlari va FSA auditi asosida ·")} {t(lang, "sample")}</Note>
         </div>
       </section>
       <section className="band">
@@ -101,7 +101,7 @@ export default async function BrandPage({ params }: { params: Promise<{ lang: La
       </section>
       <section className="band soft">
         <div className="w">
-          <div className="sh"><div><div className="kick">{tx(lang, "Investor kalkulyatori")}</div><h2>{tx(lang, "Bu franşiza sizga qança vaqtda qoplanadi?")}</h2></div></div>
+          <div className="sh"><div><div className="kick">{tx(lang, "Françayzi kalkulyatori")}</div><h2>{tx(lang, "Bu franşiza sizga qança vaqtda qoplanadi?")}</h2></div></div>
           <Roi lang={lang} preset={preset} />
         </div>
       </section>
@@ -127,10 +127,10 @@ export default async function BrandPage({ params }: { params: Promise<{ lang: La
             </div>
             <div className="card pc neg">
               <h3>{tx(lang, "Eʼtibor beriş kerak")}</h3>
-              {cons.length ? <ul>{cons.map(([i, r]) => <li key={i}>{dl(lang).CRIT[i].t}: {Math.round(r * 100)}{tx(lang, "% — françayzerdan qöşimça hujjat sörang.")}</li>)}</ul> : <p>{tx(lang, "Jiddiy zaif tomon aniqlanmadi.")}</p>}
+              {cons.length ? <ul>{cons.map(([i, r]) => <li key={i}>{dl(lang).CRIT[i].t}: {Math.round(r * 100)}{tx(lang, "% — françayzordan qöşimça hujjat sörang.")}</li>)}</ul> : <p>{tx(lang, "Jiddiy zaif tomon aniqlanmadi.")}</p>}
             </div>
             <div className="btns">
-              <ApplyButton source={`${f.n} — brend sahifasi`} title={`${f.n} — françayzer bilan boğlaniş`}>{tx(lang, "Françayzer bilan boğlaniş")}</ApplyButton>
+              <ApplyButton source={`${f.n} — brend sahifasi`} title={`${f.n} — françayzer bilan boğlaniş`}>{tx(lang, "Françayzor bilan boğlaniş")}</ApplyButton>
               <CompareButton id={f.id} label={t(lang, "compare")} big />
             </div>
           </div>

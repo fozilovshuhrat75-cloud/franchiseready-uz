@@ -9,11 +9,11 @@ import { media } from "@/lib/media";
 import { tx } from "@/lib/tx";
 import "../app/fix19.css";
 import { useSeen } from "@/lib/seen";
+import { INFRAN_URL } from "@/lib/data";
 
 
 export function AboutPage({ lang }: { lang: Lang }) {
   const [sRef, sOn] = useSeen<HTMLDivElement>();
-  const [tRef, tOn] = useSeen<HTMLDivElement>();
   const scores: [string, string, string, number, string][] = [
     ["IELTS", tx(lang, "Ingliz tili"), "7.5", 7.5 / 9, "/ 9"],
     ["TOEFL", tx(lang, "Ingliz tili"), "102", 102 / 120, "/ 120"],
@@ -23,19 +23,7 @@ export function AboutPage({ lang }: { lang: Lang }) {
     ["01", tx(lang, "Mustaqillik"), tx(lang, "Baholaş natijasi aʼzolik töloviga boğliq emas.")],
     ["02", tx(lang, "Oçiqlik"), tx(lang, "Mezonlar va baholaş tizimi hammaga oçiq.")],
     ["03", tx(lang, "Professionallik"), tx(lang, "Xalqaro tajriba va mahalliy bozor bilimi.")],
-    ["04", tx(lang, "Hamjamiyat"), tx(lang, "Françayzer, investor va ekspertlar bir maydonda.")],
-  ];
-  const story: [string, string, string][] = [
-    ["2025", tx(lang, "Ğoya va işçi guruh"), tx(lang, "inFran tajribasi asosida bozor muammolari örganildi, assotsiatsiya konsepsiyasi tuzildi.")],
-    ["2026", tx(lang, "FSA taʼsis etildi"), tx(lang, "fsa.uz domeni olindi, birinçi aʼzolar qabul qilindi.")],
-    ["2026", tx(lang, "Standart v1.0 va reyting"), tx(lang, "10 mezon va 100 ballik baholaş tizimi eʼlon qilindi, birinçi brendlar baholandi.")],
-    ["2026", tx(lang, "Birinçi bozor tadqiqoti"), tx(lang, "Özbekiston franşiza bozori böyiça birinçi yillik tadqiqot çop etildi.")],
-    ["2027", tx(lang, "Kengayiş"), tx(lang, "Markaziy Osiyo bozorlari va xalqaro hamkorlik.")],
-  ];
-  const docs: [string, string, string][] = [
-    [tx(lang, "Ustav"), "PDF · 12", "v0"],
-    [tx(lang, "Davlat röyxatidan ötganlik guvohnomasi"), "PDF · 2", "v1"],
-    [tx(lang, "Franşiza standarti v1.0"), "PDF · 24", "v2"],
+    ["04", tx(lang, "Hamjamiyat"), tx(lang, "Françayzor, françayzi va ekspertlar bir maydonda.")],
   ];
 
   return (
@@ -60,7 +48,7 @@ export function AboutPage({ lang }: { lang: Lang }) {
           <div className="ab-hd">
             <div className="kick">{tx(lang, "Ğoya")}</div>
             <h2>{tx(lang, "Franşiza uçun IELTS")}</h2>
-            <p>{tx(lang, "Universitet talabaning tilini IELTS balli orqali bir zumda tuşunadi. Investor ham franşizani FSA balli orqali xuddi şunday tez va işonçli baholaşi kerak.")}</p>
+            <p>{tx(lang, "Universitet talabaning tilini IELTS balli orqali bir zumda tuşunadi. Françayzi ham franşizani FSA balli orqali xuddi şunday tez va işonçli baholaşi kerak.")}</p>
           </div>
           <div className={`ab-sc${sOn ? " on" : ""}`} ref={sRef}>
             {scores.map(([n, sub, v, k, max], i) => (
@@ -73,7 +61,7 @@ export function AboutPage({ lang }: { lang: Lang }) {
           <div className="ab-why">
             <div><b>{tx(lang, "Bitta raqam")}</b><p>{tx(lang, "10 mezon bitta 100 ballik natijaga jamlanadi.")}</p></div>
             <div><b>{tx(lang, "Bir xil qoida")}</b><p>{tx(lang, "Har bir brend bir xil metodika bilan baholanadi.")}</p></div>
-            <div><b>{tx(lang, "Sertifikat")}</b><p>{tx(lang, "A, B, C daraja va reyestrda tekşiriladigan raqam.")}</p></div>
+            <div><b>{tx(lang, "Sertifikat")}</b><p>{tx(lang, "MOS-F1, F2, F3 daraja va reyestrda tekşiriladigan raqam.")}</p></div>
           </div>
         </div>
       </section>
@@ -83,24 +71,10 @@ export function AboutPage({ lang }: { lang: Lang }) {
         <div className="w">
           <div className="ab-mis">
             <div><div className="kick">{tx(lang, "Missiya")}</div><h2>{tx(lang, "Franşiza — tuşunarli va xavfsiz investitsiya bölişi kerak")}</h2></div>
-            <p>{tx(lang, "Markaziy Osiyoda franşizani tanlaş va sotiş uçun yagona, oçiq standartni yaratamiz. Françayzerlarga sifatni isbotlaşga, investorlarga esa ongli qaror qabul qilişga yordam beramiz.")}</p>
+            <p>{tx(lang, "Markaziy Osiyoda franşizani tanlaş va sotiş uçun yagona, oçiq standartni yaratamiz. Françayzorlarga sifatni isbotlaşga, françayzilarga esa ongli qaror qabul qilişga yordam beramiz.")}</p>
           </div>
           <div className="ab-vals">
             {values.map(([n, h, p]) => <div key={n} className="ab-v"><i>{n}</i><h3>{h}</h3><p>{p}</p></div>)}
-          </div>
-        </div>
-      </section>
-
-      {/* story */}
-      <section className="ab-sec">
-        <div className="w">
-          <div className="ab-hd"><div className="kick">{tx(lang, "Tarix")}</div><h2>{tx(lang, "Ğoyadan standartgaça")}</h2></div>
-          <div className={`ab-tl${tOn ? " on" : ""}`} ref={tRef}>
-            {story.map(([y, h, p], i) => (
-              <div key={i} className="ab-st" style={{ "--d": i } as React.CSSProperties}>
-                <b>{y}</b><i aria-hidden="true" /><h3>{h}</h3><p>{p}</p>
-              </div>
-            ))}
           </div>
         </div>
       </section>
@@ -115,14 +89,18 @@ export function AboutPage({ lang }: { lang: Lang }) {
             <div className="kick">{tx(lang, "Rahbariyat")}</div>
             <blockquote>«{tx(lang, "Franşiza — bu tayyor biznes emas, tayyor tizim. Tizimni esa ölçaş mumkin.")}»</blockquote>
             <h3>{tx(lang, "Jurabek Kulnazarov")}</h3>
-            <p className="ab-role">{tx(lang, "Asosçi, rais · inFran asosçisi, IFA aʼzosi")}</p>
-            <div className="ab-badges"><span>inFran</span><span>IFA</span><span>{tx(lang, "Franşiza eksperti")}</span></div>
-            <div className="ab-team">
-              <div>
-                <b>{tx(lang, "Jamoa şakllanmoqda")}</b>
-                <p>{tx(lang, "Ijroçi direktor, standartlar eksperti va tadqiqotlar rahbari lavozimlari oçiq.")}</p>
+            <p className="ab-role">{tx(lang, "FSA asosçisi va raisi")}</p>
+            <p className="ab-bio">{tx(lang, "Jurabek Kulnazarov — franşiza upakovkasi va rivojlantiriş bilan şuğullanuvçi inFran kompaniyasi asosçisi, International Franchise Association (IFA) aʼzosi. U franşiza bozoriga yagona va oçiq ölçov kerakligini körib, FSA ni taʼsis etdi.")}</p>
+            <div className="ab-aff">
+              <a className="ab-af in" href={INFRAN_URL} target="_blank" rel="noopener noreferrer">
+                <span className="ab-af-l">inFran</span>
+                <span className="ab-af-t"><b>{tx(lang, "inFran asosçisi")}</b><small>{tx(lang, "Franşiza upakovkasi va rivojlantiriş")}</small></span>
+                <i aria-hidden="true">↗</i>
+              </a>
+              <div className="ab-af ifa">
+                <span className="ab-af-l">IFA</span>
+                <span className="ab-af-t"><b>{tx(lang, "IFA aʼzosi")}</b><small>International Franchise Association</small></span>
               </div>
-              <ApplyButton className="btn b1 arrow" source="Biz haqimizda — jamoa" title={tx(lang, "Jamoaga qöşiliş")}>{tx(lang, "Jamoaga qöşiliş")}</ApplyButton>
             </div>
           </div>
         </div>
@@ -147,21 +125,6 @@ export function AboutPage({ lang }: { lang: Lang }) {
         </div>
       </section>
 
-      {/* documents */}
-      <section className="ab-sec">
-        <div className="w">
-          <div className="ab-hd"><div className="kick">{tx(lang, "Şaffoflik")}</div><h2>{tx(lang, "Hujjatlar")}</h2></div>
-          <div className="ab-docs">
-            {docs.map(([h, s, v]) => (
-              <ApplyButton key={h} className="ab-doc" source={`Hujjat: ${h}`} title={h} gate="doc">
-                <span className={`ab-cv ${v}`}><em>FSA</em><b>{h}</b></span>
-                <span className="ab-dm"><b>{h}</b><small>{s} {tx(lang, "bet")}</small></span>
-                <span className="ab-dl" aria-hidden="true">↓</span>
-              </ApplyButton>
-            ))}
-          </div>
-        </div>
-      </section>
     </>
   );
 }

@@ -16,7 +16,7 @@ export default async function News({ params }: { params: Promise<{ lang: Lang }>
     <>
       <section className="ph-h nw-h"><div className="w">
         <h1 aria-label={t(lang, "news")}><Words text={t(lang, "news")} /></h1>
-        <p className="lead" style={{ maxWidth: "60ch" }}>{tx(lang, "Franşiza bozori, reyting yangilanişlari, investor va françayzerlar uçun maqolalar.")}</p>
+        <p className="lead" style={{ maxWidth: "60ch" }}>{tx(lang, "Franşiza bozori, reyting yangilanişlari, françayzi va françayzorlar uçun maqolalar.")}</p>
         <span className="nw-date">{tx(lang, "Yangilandi")}: {fmtDate(lang, built)}</span>
       </div></section>
       <section className="band nw-band"><div className="w"><NewsHub lang={lang} built={built} /><Note>{t(lang, "sample")}</Note></div></section>

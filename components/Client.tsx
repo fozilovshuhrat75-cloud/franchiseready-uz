@@ -127,9 +127,9 @@ export function Quiz({ lang }: { lang: Lang }) {
         <div className="res-score">{s}<span style={{ fontSize: ".3em", color: "var(--mut)" }}>/100</span></div>
         <div className="prog" style={{ margin: "18px 0" }}><i style={{ width: `${s}%` }} /></div>
         <h2 style={{ fontSize: 28 }}>{L.g === "—" ? "" : L.g + " — "}{L.n}</h2>
-        <p className="mut">{s >= 70 ? tx(lang, "Franşiza asosiy mezonlarga mos. Şartnomani imzolaşdan oldin baribir mustaqil tekşiruv ötkazing.") : tx(lang, "Muhim xavflar bor. Sotib olişdan oldin françayzerdan qöşimça hujjatlar sörang yoki FSA tekşiruviga murojaat qiling.")}</p>
+        <p className="mut">{s >= 70 ? tx(lang, "Franşiza asosiy mezonlarga mos. Şartnomani imzolaşdan oldin baribir mustaqil tekşiruv ötkazing.") : tx(lang, "Muhim xavflar bor. Sotib olişdan oldin françayzordan qöşimça hujjatlar sörang yoki FSA tekşiruviga murojaat qiling.")}</p>
         <div className="btns">
-          <ApplyButton source={tx(lang, "Test natijasi")} title={tx(lang, "Investorlar uçun franşiza tekşiruvi")}>{tx(lang, "Ekspert tekşiruvi")}</ApplyButton>
+          <ApplyButton source={tx(lang, "Test natijasi")} title={tx(lang, "Françayzilar uçun franşiza tekşiruvi")}>{tx(lang, "Ekspert tekşiruvi")}</ApplyButton>
           <button className="btn b2" type="button" onClick={reset}>{tx(lang, "Qaytadan")}</button>
         </div>
       </div>

@@ -108,7 +108,7 @@ const TAGS: Record<Chapter["v"], string[]> = {
   fin: ["Investitsiya", "Qoplaniş", "Marja"],
   aud: ["Filiallarga taşrif", "Anonim suhbat", "Standartlar"],
   score: ["10 mezon", "100 ball", "Oçiq metodika"],
-  cert: ["A · B · C", "Yillik tekşiruv", "Onlayn tasdiq"],
+  cert: ["MOS-F1 · F2 · F3", "Yillik tekşiruv", "Onlayn tasdiq"],
 };
 const AUDIT = ["Standartlar kitobi", "Xodimlar öqitilgani", "Mahsulot sifati", "Kassa va hisobot", "Mijoz tajribasi"];
 const BARS = [9, 8, 10, 7, 9, 8, 9, 10, 8, 9];
@@ -169,7 +169,7 @@ function Vis({ v, lp, lang }: { v: Chapter["v"]; lp: number; lang: Lang }) {
     <div className="vz vz-cert" style={{ "--lp": lp } as React.CSSProperties}>
       <div className={`cert-c${lp > 0.6 ? " on" : ""}`}>
         <div className="cert-top"><span>FSA.UZ</span><small>{tx(lang, "Sertifikat № 0042")}</small></div>
-        <div className="cert-g">A</div>
+        <div className="cert-g">MOS-F1</div>
         <div className="cert-n">{tx(lang, "Franşiza standartiga muvofiq")}</div>
         <div className="cert-f"><span>2026</span><span className="seal" /></div>
       </div>

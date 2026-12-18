@@ -12,4 +12,4 @@
 .mpv .mp-card{background:rgba(16,16,15,.72);border-color:rgba(255,255,255,.1);-webkit-backdrop-filter:blur(14px) saturate(1.1);backdrop-filter:blur(14px) saturate(1.1)}
 .mpv .mp-tabs{background:rgba(31,31,30,.8)}
 @media(max-width:960px){.mpv::before{background:linear-gradient(180deg,#0b0b0b 0%,rgba(11,11,11,.7) 14%,rgba(11,11,11,.6) 60%,#0b0b0b 100%)}}
-.mpv .b3{background:#f4f4f1;color:#171717}.mpv .b3:hover{background:var(--or);color:#171717}
+.mpv .b3{background:#f2f2f2;color:#171717}.mpv .b3:hover{background:var(--or);color:#171717}

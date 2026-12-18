@@ -1,8 +1,8 @@
 
 :root{color-scheme:light dark;
---bg:light-dark(#ffffff,#111111);--ink:light-dark(#171717,#f3f3f1);--mut:light-dark(#5b5b58,#a9a9a4);
---line:light-dark(#e4e4e0,#2b2b2a);--soft:light-dark(#f4f4f1,#1a1a19);--card:light-dark(#ffffff,#171716);
---or:#FF5200;--or2:#ff7a1f;--or3:#c43e00;--dk:#171717;--r:14px}
+--bg:light-dark(#ffffff,#111111);--ink:light-dark(#171717,#f2f2f2);--mut:light-dark(#5b5b58,#a9a9a4);
+--line:light-dark(#e4e4e0,#2b2b2a);--soft:light-dark(#f2f2f2,#1a1a19);--card:light-dark(#ffffff,#171716);
+--or:#FF5200;--or2:#ff7a1f;--or3:#c43e00;--dk:#171717;--bl:#333dec;--bl2:#4a53f0;--yl:#ffc627;--gy:#f2f2f2;--r:14px}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 :root.tong{--bg:#fff5ec;--soft:#ffe8d6;--card:#fffaf5;--line:#f0d9c6;--mut:#6b5a4e;--ink:#1d1611}
 :root.tong .soft{background:linear-gradient(180deg,#ffe8d6,#fff1e4)}
@@ -17,7 +17,7 @@ p{margin:0 0 1em;max-width:68ch}
 .w{max-width:1240px;margin:0 auto;padding-inline:max(20px,4vw)}
 .band{padding-block:clamp(56px,7vw,104px)}
 .soft{background:var(--soft)}
-.dark{background:#171717;color:#f3f3f1;--mut:#a9a9a4;--line:#2e2e2c;--card:#1f1f1e;--soft:#1f1f1e;--ink:#f3f3f1}
+.dark{background:#171717;color:#f2f2f2;--mut:#a9a9a4;--line:#2e2e2c;--card:#1f1f1e;--soft:#1f1f1e;--ink:#f2f2f2}
 .lead{font-size:clamp(17px,1.5vw,20px);color:var(--mut)}
 .mut{color:var(--mut)}.sm{font-size:14px}
 .note{font-size:13px;color:var(--mut);margin-top:14px}
@@ -27,7 +27,7 @@ p{margin:0 0 1em;max-width:68ch}
 .b1{background:var(--or);color:#171717}.b1:hover{background:var(--or2)}
 .b2{background:transparent;color:var(--ink);border-color:currentColor}.b2:hover{background:var(--ink);color:var(--bg)}
 .b3{background:var(--ink);color:var(--bg)}.b3:hover{background:var(--or);color:#171717}
-.dark .b2:hover{background:#f3f3f1;color:#171717}
+.dark .b2:hover{background:#f2f2f2;color:#171717}
 .btns{display:flex;flex-wrap:wrap;gap:12px}
 :focus-visible{outline:3px solid var(--or);outline-offset:3px}
 .arrow::after{content:"→";font-weight:700}
@@ -125,7 +125,7 @@ a.card:hover{border-color:var(--ink)}
 .aud{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
 .aud>div{border-radius:20px;padding:clamp(26px,3.4vw,48px);display:flex;flex-direction:column}
 .aud .a1{background:var(--or);color:#171717}
-.aud .a2{background:#171717;color:#f3f3f1}
+.aud .a2{background:#171717;color:#f2f2f2}
 .aud ul{list-style:none;padding:0;margin:8px 0 28px}
 .aud li{padding:12px 0 12px 30px;border-top:1px solid rgba(0,0,0,.18);position:relative}
 .aud .a2 li{border-color:#333}
@@ -285,7 +285,7 @@ form.f .full{grid-column:1/-1}
 
 /* membership */
 .tier{position:relative}
-.tier.pop{background:#171717;color:#f3f3f1;border-color:#171717;--mut:#b5b5b0;--line:#333}
+.tier.pop{background:#171717;color:#f2f2f2;border-color:#171717;--mut:#b5b5b0;--line:#333}
 .tier .pr{font-size:30px;font-weight:800;letter-spacing:-.03em;margin:6px 0 18px}
 .tier ul{list-style:none;padding:0;margin:0 0 26px}
 .tier li{padding:10px 0 10px 26px;border-top:1px solid var(--line);position:relative;font-size:15px}
@@ -419,7 +419,7 @@ footer a{text-decoration:none}footer a:hover{color:var(--or)}
 .qchips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:26px}
 .qchips a{font-size:14px;font-weight:700;text-decoration:none;padding:8px 14px;border-radius:99px;background:var(--soft)}
 .qchips a:hover{background:var(--ink);color:var(--bg)}
-.lb{position:absolute;left:6%;right:6%;top:7%;background:#fff;color:#171717;border-radius:16px;padding:18px 18px 8px;box-shadow:0 30px 60px -20px rgba(0,0,0,.6);--card:#fff;--line:#ececE8;--ink:#171717;--bg:#fff;--soft:#f4f4f1;--mut:#6b6b66}
+.lb{position:absolute;left:6%;right:6%;top:7%;background:#fff;color:#171717;border-radius:16px;padding:18px 18px 8px;box-shadow:0 30px 60px -20px rgba(0,0,0,.6);--card:#fff;--line:#ececE8;--ink:#171717;--bg:#fff;--soft:#f2f2f2;--mut:#6b6b66}
 .lb .hd2{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
 .lb a.r{display:grid;grid-template-columns:22px 40px minmax(0,1fr) auto;gap:12px;align-items:center;padding:9px 0;border-top:1px solid #ecece8;text-decoration:none}
 .lb a.r:hover b.nm{color:var(--or)}

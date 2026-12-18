@@ -1,8 +1,8 @@
 /* ===== Cinema: dark editorial sections (manifest, sticky chapters, finale) ===== */
-.cx{position:relative;isolation:isolate;background:#0b0b0b;color:#f4f4f1;--ink:#f4f4f1;--mut:#9d9d97;--line:#262624}
+.cx{position:relative;isolation:isolate;background:#0b0b0b;color:#f2f2f2;--ink:#f2f2f2;--mut:#9d9d97;--line:#262624}
 .cx-eb{display:inline-flex;align-items:center;gap:10px;font-size:11px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:#8d8d87}
 .cx-eb::before{content:"";width:22px;height:1px;background:var(--or)}
-.cx-cta{display:inline-flex;align-items:center;gap:14px;margin-top:28px;font-size:11px;font-weight:800;letter-spacing:.22em;text-transform:uppercase;color:#f4f4f1;text-decoration:none}
+.cx-cta{display:inline-flex;align-items:center;gap:14px;margin-top:28px;font-size:11px;font-weight:800;letter-spacing:.22em;text-transform:uppercase;color:#f2f2f2;text-decoration:none}
 .cx-cta i{position:relative;width:46px;height:1px;background:rgba(255,255,255,.35);overflow:hidden}
 .cx-cta i::after{content:"";position:absolute;inset:0;background:var(--or);transform:translateX(-101%);transition:transform .5s cubic-bezier(.2,.7,.2,1)}
 .cx-cta:hover i::after,.cx-cta:focus-visible i::after{transform:none}
@@ -22,13 +22,13 @@
 .ch-st{position:sticky;top:0;height:100vh;height:100svh;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);overflow:hidden;border-top:1px solid #1c1c1b}
 .ch-txt{position:relative;padding:clamp(90px,10vw,130px) max(20px,5vw) clamp(40px,6vw,80px)}
 .ch-num{position:absolute;top:clamp(90px,10vw,120px);left:max(20px,5vw);font-size:12px;letter-spacing:.18em;color:#6e6e69;font-variant-numeric:tabular-nums}
-.ch-num b{color:#f4f4f1;font-weight:700}
+.ch-num b{color:#f2f2f2;font-weight:700}
 .ch-item{position:absolute;left:max(20px,5vw);right:max(20px,4vw);bottom:clamp(48px,8vh,96px);transition:opacity .6s,transform .8s cubic-bezier(.2,.7,.2,1)}
 .ch-item.next{opacity:0;transform:translateY(40px);pointer-events:none}
 .ch-item.past{opacity:0;transform:translateY(-40px);pointer-events:none}
 .ch-h{margin:18px 0 20px;font-size:clamp(44px,6.4vw,104px);line-height:.98;font-weight:300;letter-spacing:-.05em}
 .ch-h span{color:#5a1d05;transition:color .35s}
-.ch-h span.on{color:#f4f4f1}
+.ch-h span.on{color:#f2f2f2}
 .ch-item p{max-width:44ch;margin:0;color:#a3a39d;font-size:15px;line-height:1.7}
 .ch-media{position:relative;overflow:hidden;background:#111110}
 .ch-fig{position:absolute;inset:0;margin:0;clip-path:inset(calc((1 - var(--r)) * 100%) 0 0 0);transition:clip-path 1s cubic-bezier(.7,0,.2,1)}
@@ -105,11 +105,11 @@
 .fn p{max-width:56ch;margin:0 auto 36px;color:#a3a39d;text-wrap:balance}
 
 /* Header goes dark over cinematic sections */
-html.cx-on header{--bg:#0b0b0b;--ink:#f4f4f1;--mut:#a3a39d;--line:#222221;--soft:#1a1a19;--card:#151514;background:rgba(11,11,11,.92)!important;color:#f4f4f1;border-bottom-color:#1d1d1c;transition:background .4s,color .4s}
-html.cx-on header .lang button[aria-pressed=true]{background:#f4f4f1;color:#0b0b0b}
+html.cx-on header{--bg:#0b0b0b;--ink:#f2f2f2;--mut:#a3a39d;--line:#222221;--soft:#1a1a19;--card:#151514;background:rgba(11,11,11,.92)!important;color:#f2f2f2;border-bottom-color:#1d1d1c;transition:background .4s,color .4s}
+html.cx-on header .lang button[aria-pressed=true]{background:#f2f2f2;color:#0b0b0b}
 
 /* Light/tong theme keeps these sections dark on purpose (cinematic contrast) */
-:root[data-theme=light] .cx,:root.tong .cx{background:#0b0b0b;color:#f4f4f1}
+:root[data-theme=light] .cx,:root.tong .cx{background:#0b0b0b;color:#f2f2f2}
 
 @media (max-width:860px){
   .ch{height:calc(var(--n) * 80vh + 100vh)}
@@ -135,8 +135,8 @@ html.cx-on header .lang button[aria-pressed=true]{background:#f4f4f1;color:#0b0b
   .ch-num,.ch-bar{display:none}
   .ch-media{display:none}
   .ch-item{position:relative;left:auto;right:auto;bottom:auto;opacity:1!important;transform:none!important;padding:28px 0;border-bottom:1px solid #262624}
-  .ch-h span{color:#f4f4f1}
+  .ch-h span{color:#f2f2f2}
   .ch-txt{padding:60px max(20px,5vw)}
-  .mf-t span{color:#f4f4f1}.mf-t span.ac{color:var(--or)}
+  .mf-t span{color:#f2f2f2}.mf-t span.ac{color:var(--or)}
   .fn h2 span{transform:none;opacity:1}
 }

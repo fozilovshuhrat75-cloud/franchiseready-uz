@@ -30,7 +30,7 @@
 .fab.on::after{display:none}
 :root[data-theme=dark] .fab{background:rgba(244,244,241,.95);color:#171717;border-color:rgba(0,0,0,.08)}
 :root[data-theme=dark] .fab i{border:0}
-:root[data-theme=dark] .fab::after{border-color:#f4f4f1}
+:root[data-theme=dark] .fab::after{border-color:#f2f2f2}
 /* one-time hint bubble */
 .fab::before{content:attr(data-hint);position:absolute;right:0;bottom:calc(100% + 12px);white-space:nowrap;padding:10px 14px;border-radius:14px 14px 4px 14px;background:#fff;color:#171717;font:600 13px/1.2 var(--font,Manrope),system-ui,sans-serif;box-shadow:0 14px 34px -12px rgba(0,0,0,.35);opacity:0;transform:translateY(6px);pointer-events:none;animation:fsaHint 7s 3.5s both}
 .fab.on::before{display:none}

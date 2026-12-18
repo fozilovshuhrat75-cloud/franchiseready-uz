@@ -7,14 +7,14 @@
 .mp-k .hl b{color:var(--or)}
 .mp-k span{display:block;margin-top:6px;font-size:14px;color:var(--mut);line-height:1.35}
 
-.mp-card{background:#141413;color:#f4f4f1;border-radius:26px;padding:clamp(20px,2.4vw,30px);border:1px solid #262624;box-shadow:0 40px 90px -50px rgba(0,0,0,.6);position:relative;overflow:hidden;isolation:isolate;
+.mp-card{background:#141413;color:#f2f2f2;border-radius:26px;padding:clamp(20px,2.4vw,30px);border:1px solid #262624;box-shadow:0 40px 90px -50px rgba(0,0,0,.6);position:relative;overflow:hidden;isolation:isolate;
   --mline:#2c2c2a;--mmut:#9a9a94}
 .mp-card::before{content:"";position:absolute;right:-20%;top:-40%;width:70%;aspect-ratio:1;background:radial-gradient(closest-side,rgba(255,82,0,.22),transparent);z-index:-1}
 .mp-top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:22px}
 .mp-tabs{display:flex;gap:4px;padding:4px;border-radius:99px;background:#1f1f1e;border:1px solid var(--mline)}
 .mp-tabs button{appearance:none;border:0;background:none;font:inherit;font-size:14px;font-weight:700;color:var(--mmut);padding:8px 16px;border-radius:99px;cursor:pointer;transition:background .25s,color .25s}
 .mp-tabs button:hover{color:#fff}
-.mp-tabs button[aria-selected=true]{background:#f4f4f1;color:#171717}
+.mp-tabs button[aria-selected=true]{background:#f2f2f2;color:#171717}
 .mp-src{font-size:12px;font-weight:700;color:var(--mmut);letter-spacing:.04em}
 .mp-stage{min-height:330px;display:flex;flex-direction:column}
 .mp-cap{margin:0 0 18px;font-size:14px;color:var(--mmut);display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;max-width:none}
@@ -86,7 +86,7 @@ button.dc{appearance:none;font:inherit;color:var(--ink);text-align:left;cursor:p
 .dc-cv .dc-tt{font-size:clamp(11px,1vw,14px);font-weight:800;line-height:1.18;letter-spacing:-.01em}
 .dc-cv .dc-ft{display:flex;justify-content:space-between;align-items:flex-end;font-size:9px;font-weight:800;letter-spacing:.08em}
 .dc-cv .dc-ft svg{width:26%;height:auto}
-.dc-cv.v0{background:linear-gradient(160deg,#232322,#0f0f0e);color:#f4f4f1}
+.dc-cv.v0{background:linear-gradient(160deg,#232322,#0f0f0e);color:#f2f2f2}
 .dc-cv.v0 .dc-tt span{color:#ff8a4c}
 .dc-cv.v1{background:linear-gradient(160deg,#ff6a1f,#ff5200);color:#171717}
 .dc-cv.v1 .dc-tg{background:rgba(0,0,0,.12)}

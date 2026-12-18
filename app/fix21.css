@@ -2,7 +2,7 @@
 .st-sec{position:relative;isolation:isolate;overflow-x:clip;padding-block:clamp(72px,9vw,124px)}
 .st-sec::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(34% 50% at 92% 10%,rgba(255,82,0,.08),transparent 70%)}
 .st-soft{background:var(--soft)}
-.st-dark{background:#0b0b0b;color:#f4f4f1}
+.st-dark{background:#0b0b0b;color:#f2f2f2}
 .st-dark::before{background:radial-gradient(40% 60% at 10% 85%,rgba(255,82,0,.16),transparent 70%)}
 .st-hd{max-width:780px;margin-bottom:clamp(30px,4vw,52px)}
 .st-hd h2,.st-rt-t h2,.st-cta h2{margin:10px 0 12px;font-size:clamp(30px,4vw,54px);line-height:1.05;letter-spacing:-.035em}
@@ -10,7 +10,7 @@
 .st-sec .dr,.st-ill .dr{fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1}
 
 /* hero */
-.st-hero{position:relative;isolation:isolate;overflow:clip;background:#0b0b0b;color:#f4f4f1;padding-block:clamp(64px,8vw,118px)}
+.st-hero{position:relative;isolation:isolate;overflow:clip;background:#0b0b0b;color:#f2f2f2;padding-block:clamp(64px,8vw,118px)}
 .st-hero::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(46% 70% at 78% 40%,rgba(255,82,0,.22),transparent 70%),radial-gradient(40% 60% at 0% 100%,rgba(255,82,0,.1),transparent 70%)}
 .st-hg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,4vw,64px);align-items:center}
 .st-hin .kick{color:#cfcfc9}
@@ -134,7 +134,7 @@
 .st-rt-t p{color:#cfcfc9;font-size:18px;line-height:1.6;margin:0 0 20px}
 .st-rt-t .kick{color:#cfcfc9}
 .st-rl{list-style:none;margin:0 0 30px;padding:0;display:grid;gap:10px}
-.st-rl li{position:relative;padding-left:30px;font-weight:600;color:#f4f4f1}
+.st-rl li{position:relative;padding-left:30px;font-weight:600;color:#f2f2f2}
 .st-rl li::before{content:"";position:absolute;left:0;top:2px;width:20px;height:20px;border-radius:50%;background:rgba(255,82,0,.18) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18'%3E%3Cpath d='M5 9.4l2.6 2.6L13 6.6' fill='none' stroke='%23ff5200' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat}
 .st-rep{position:relative;background:#fafaf7;color:#171717;border-radius:26px;padding:clamp(20px,2.6vw,32px);box-shadow:0 50px 100px -40px rgba(255,82,0,.45),0 30px 60px -30px rgba(0,0,0,.6);transform:translateY(30px) rotate(1.2deg);opacity:0;transition:transform 1s cubic-bezier(.2,.8,.2,1),opacity .6s}
 .st-rep.on{transform:rotate(-1deg);opacity:1}

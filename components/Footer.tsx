@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { dl } from "@/lib/data";
 import { NAV, type Lang, t } from "@/lib/i18n";
-import { Logo } from "./Logo";
+import { LogoFull } from "./Logo";
 import { SocialIcon } from "./SocialIcon";
 import { tx } from "@/lib/tx";
 import { FootLogo, ToTop } from "./ToTop";
@@ -12,7 +12,7 @@ export function Footer({ lang }: { lang: Lang }) {
       <div className="w">
         <div className="ft">
           <div>
-            <FootLogo label={tx(lang, "Tepaga")}><Logo height={28} /></FootLogo>
+            <FootLogo label={tx(lang, "Tepaga")}><LogoFull height={46} /></FootLogo>
             <p style={{ marginTop: 18, color: "#a9a9a4" }}>{t(lang, "ftAbout")}</p>
             <div className="soc">
               {dl(lang).CONTACT.social.map(([n, , h]) => (

@@ -2,7 +2,7 @@
 
 /* Manifest: each word rises out of blur and settles in */
 .mf-t{letter-spacing:-.032em;line-height:1.08;font-weight:300;font-kerning:normal;text-rendering:optimizeLegibility}
-.mf-t span{display:inline-block;color:#f4f4f1;opacity:calc(.16 + var(--k) * .84);filter:blur(calc((1 - var(--k)) * 6px));transform:translateY(calc((1 - var(--k)) * .32em)) scale(calc(.96 + var(--k) * .04));transition:opacity .2s linear,filter .2s linear,transform .3s cubic-bezier(.2,.7,.2,1);will-change:transform,filter}
+.mf-t span{display:inline-block;color:#f2f2f2;opacity:calc(.16 + var(--k) * .84);filter:blur(calc((1 - var(--k)) * 6px));transform:translateY(calc((1 - var(--k)) * .32em)) scale(calc(.96 + var(--k) * .04));transition:opacity .2s linear,filter .2s linear,transform .3s cubic-bezier(.2,.7,.2,1);will-change:transform,filter}
 .mf-t span.ac{position:relative;font-weight:500;color:transparent;background:linear-gradient(100deg,#ff5200 0%,#ff8a3d 35%,#ffd2b0 50%,#ff8a3d 65%,#ff5200 100%);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;animation:fsaSheen 4.5s linear infinite}
 .mf-t span.ac::after{content:none}
 .mf-in{position:relative}
@@ -38,7 +38,7 @@
 .ch-item.now .cx-eb{animation:fsaRise .7s .05s cubic-bezier(.2,.7,.2,1) both}
 .ch-h{font-size:clamp(48px,6.8vw,112px);font-weight:300;letter-spacing:-.035em;line-height:1;font-kerning:normal}
 .ch-h span{display:inline-block;color:rgba(255,82,0,.28);transform:translateY(.22em);filter:blur(3px);transition:color .45s,transform .6s cubic-bezier(.2,.8,.2,1),filter .45s}
-.ch-h span.on{color:#f4f4f1;transform:none;filter:none}
+.ch-h span.on{color:#f2f2f2;transform:none;filter:none}
 .ch-item p{font-size:16px;line-height:1.65;letter-spacing:-.005em;color:#b0b0aa}
 .ch-item.now p{animation:fsaRise .8s .15s cubic-bezier(.2,.7,.2,1) both}
 .ch-tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
@@ -71,7 +71,7 @@
 .vz-doc .sheet i.hl{background:rgba(255,82,0,.85);box-shadow:0 0 12px rgba(255,82,0,.6)}
 .vz-doc .stamp{opacity:0;transform:rotate(-14deg) scale(2.2);transition:opacity .2s,transform .45s cubic-bezier(.3,1.6,.5,1)}
 .vz-doc .stamp.hit{opacity:1;transform:rotate(-14deg) scale(1)}
-.vz-note{position:absolute;left:8%;top:12%;display:flex;align-items:center;gap:10px;padding:10px 16px 10px 10px;border-radius:14px;background:rgba(20,20,19,.8);border:1px solid rgba(255,82,0,.35);color:#f4f4f1;font-size:13px;font-weight:600;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);opacity:0;transform:translateY(10px);transition:opacity .4s,transform .5s cubic-bezier(.2,.7,.2,1)}
+.vz-note{position:absolute;left:8%;top:12%;display:flex;align-items:center;gap:10px;padding:10px 16px 10px 10px;border-radius:14px;background:rgba(20,20,19,.8);border:1px solid rgba(255,82,0,.35);color:#f2f2f2;font-size:13px;font-weight:600;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);opacity:0;transform:translateY(10px);transition:opacity .4s,transform .5s cubic-bezier(.2,.7,.2,1)}
 .vz-note.on{opacity:1;transform:none}
 .vz-note em{display:grid;place-items:center;width:24px;height:24px;border-radius:8px;background:var(--or);color:#171717;font-style:normal;font-weight:800}
 
@@ -110,6 +110,6 @@
   .mf-t span{filter:none;transform:none;opacity:1}
   .mf-t span.ac{animation:none}
   .ch-rail,.ch-big,.ch-label,.ch-tags{display:none}
-  .ch-h span{color:#f4f4f1;transform:none;filter:none}
+  .ch-h span{color:#f2f2f2;transform:none;filter:none}
   .ch-fig.cur::after,.aud-scan{animation:none;display:none}
 }

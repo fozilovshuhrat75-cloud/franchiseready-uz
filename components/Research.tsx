@@ -45,7 +45,7 @@ function Count({ v, on }: { v: string; on: boolean }) {
   return <>{m[1]}{s}{m[3]}</>;
 }
 
-const DONUT = ["#ff5200", "#ff8a4c", "#ffc29b", "#5b5b57"];
+const DONUT = ["#ff5200", "#333dec", "#ffc627", "#5b5b57"];
 
 export function ResearchPage({ lang, R, stats }: { lang: Lang; R: R; stats: SectorStat[] }) {
   const y = R.year;
@@ -73,7 +73,7 @@ export function ResearchPage({ lang, R, stats }: { lang: Lang; R: R; stats: Sect
 
   const toc: [string, string][] = [
     ["raqamlar", tx(lang, "Asosiy raqamlar")], ["osish", tx(lang, "Bozor ösişi")], ["sohalar", tx(lang, "Sohalar")],
-    ["tarmoq", tx(lang, "Tarmoq va hududlar")], ["xulosa", tx(lang, "Investorlar uçun xulosa")], ["metodika", tx(lang, "Metodika")],
+    ["tarmoq", tx(lang, "Tarmoq va hududlar")], ["xulosa", tx(lang, "Françayzilar uçun xulosa")], ["metodika", tx(lang, "Metodika")],
   ];
 
   return (
@@ -215,7 +215,7 @@ export function ResearchPage({ lang, R, stats }: { lang: Lang; R: R; stats: Sect
       {/* 05 takeaways */}
       <section className="rs-sec" id="xulosa">
         <div className="w">
-          <div className="rs-head"><i>05</i><div><h2>{tx(lang, "Investorlar uçun xulosa")}</h2><p>{tx(lang, "Raqamlar amalda nimani anglatadi.")}</p></div></div>
+          <div className="rs-head"><i>05</i><div><h2>{tx(lang, "Françayzilar uçun xulosa")}</h2><p>{tx(lang, "Raqamlar amalda nimani anglatadi.")}</p></div></div>
           <div className="rs-take">
             <Link href={`/${lang}/rating?sort=pay`} className="rs-t">
               <em>{kp(6)}</em>
@@ -227,7 +227,7 @@ export function ResearchPage({ lang, R, stats }: { lang: Lang; R: R; stats: Sect
               <em>{kp(2)}</em>
               <h3>{tx(lang, "Hamma brend ham tayyor emas")}</h3>
               <p>{tx(lang, "412 brenddan faqat 137 tasi töliq franşiza paketiga ega. Sertifikatli brendlarni tanlang.")}</p>
-              <span>{tx(lang, "A darajali brendlar")} →</span>
+              <span>{tx(lang, "MOS-F1 darajali brendlar")} →</span>
             </Link>
             <Link href={`/${lang}/check`} className="rs-t">
               <em>{regions}%</em>
@@ -244,7 +244,7 @@ export function ResearchPage({ lang, R, stats }: { lang: Lang; R: R; stats: Sect
         <div className="w">
           <div className="rs-head"><i>06</i><div><h2>{tx(lang, "Metodika")}</h2><p>{tx(lang, "Raqamlar qayerdan olingan.")}</p></div></div>
           <div className="rs-meth">
-            <div className="rs-card"><b>01</b><h3>{tx(lang, "Manbalar")}</h3><p>{tx(lang, "Françayzerlar sörovnomasi, oçiq reyestrlar va FSA audit maʼlumotlari.")}</p></div>
+            <div className="rs-card"><b>01</b><h3>{tx(lang, "Manbalar")}</h3><p>{tx(lang, "Françayzorlar sörovnomasi, oçiq reyestrlar va FSA audit maʼlumotlari.")}</p></div>
             <div className="rs-card"><b>02</b><h3>{tx(lang, "Qamrov")}</h3><p>{tx(lang, "Özbekistonda faol işlayotgan 412 ta franşiza brendi.")}</p></div>
             <div className="rs-card"><b>03</b><h3>{tx(lang, "Davr")}</h3><p>{tx(lang, "2021–2026 yillar, maʼlumotlar har yili yangilanadi.")}</p></div>
             <div className="rs-card"><b>04</b><h3>{tx(lang, "Eslatma")}</h3><p>{tx(lang, "Saytdagi raqamlar namuna: yakuniy qiymatlar tadqiqot PDFʼidan kiritiladi.")}</p></div>

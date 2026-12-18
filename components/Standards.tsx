@@ -44,8 +44,8 @@ function HeroSheet({ on, total }: { on: boolean; total: string }) {
       <g className="st-seal">
         <circle cx="384" cy="318" r="44" className="st-s1" />
         <circle cx="384" cy="318" r="36" className="st-s2" />
-        <text x="384" y="334" textAnchor="middle" className="st-s3">A</text>
-        <text x="384" y="296" textAnchor="middle" className="st-s4">FSA · 2026</text>
+        <text x="384" y="334" textAnchor="middle" className="st-s3">F1</text>
+        <text x="384" y="296" textAnchor="middle" className="st-s4">MOS-F · 2026</text>
       </g>
     </svg>
   );
@@ -114,8 +114,8 @@ export function StandardsPage({ lang }: { lang: Lang }) {
 
   const why: [string, string][] = [
     [tx(lang, "Nima uçun kerak"), tx(lang, "Bozorda franşiza sifati turliça. Standart «yaxşi franşiza» nima ekanini ölçanadigan qiladi.")],
-    [tx(lang, "Françayzerga"), tx(lang, "Sifatni mustaqil tasdiqlaş, işonç va sotuvni tezlaştiriş.")],
-    [tx(lang, "Investorga"), tx(lang, "Sotib olişdan oldin aniq savollar röyxati va xavflarni köriş.")],
+    [tx(lang, "Françayzorga"), tx(lang, "Sifatni mustaqil tasdiqlaş, işonç va sotuvni tezlaştiriş.")],
+    [tx(lang, "Françayziga"), tx(lang, "Sotib olişdan oldin aniq savollar röyxati va xavflarni köriş.")],
   ];
   const steps: [string, string][] = [
     [tx(lang, "Ariza"), tx(lang, "Brend onlayn ariza va dastlabki anketani töldiradi.")],
@@ -133,7 +133,7 @@ export function StandardsPage({ lang }: { lang: Lang }) {
           <div className="st-hin">
             <div className="kick">{tx(lang, "Standart")} v1.0 · 2026</div>
             <h1>{tx(lang, "Franşizani ölçaşning")} <em>{tx(lang, "yagona standarti.")}</em></h1>
-            <p className="st-lead">{tx(lang, "Franşizani baholaş uçun 10 ta oçiq mezon va 100 ballik tizim. Françayzer özini tekşiradi, investor esa nimaga qaraş kerakligini biladi.")}</p>
+            <p className="st-lead">{tx(lang, "Franşizani baholaş uçun 10 ta oçiq mezon va 100 ballik tizim. Françayzor özini tekşiradi, françayzi esa nimaga qaraş kerakligini biladi.")}</p>
             <div className="st-btns">
               <a className="pill pw" href="#mezonlar">{tx(lang, "Mezonlarni köriş")}<span aria-hidden="true">↓</span></a>
               <ApplyButton className="pill pg" source={tx(lang, "Standart PDF")} title={tx(lang, "Franşiza standarti v1.0")} gate="standart">{t(lang, "dlPdf")}</ApplyButton>
@@ -141,7 +141,7 @@ export function StandardsPage({ lang }: { lang: Lang }) {
             <div className="st-kp">
               <div><b>10</b><span>{tx(lang, "mezon")}</span></div>
               <div><b>100</b><span>{tx(lang, "ballik şkala")}</span></div>
-              <div><b>A · B · C</b><span>{tx(lang, "daraja")}</span></div>
+              <div><b>MOS-F1·F2·F3</b><span>{tx(lang, "daraja")}</span></div>
               <div><b>2</b><span>{tx(lang, "yilgaça sertifikat")}</span></div>
             </div>
           </div>
@@ -183,7 +183,7 @@ export function StandardsPage({ lang }: { lang: Lang }) {
       {/* MEZONLAR + BALLAR TAQSIMOTI */}
       <section className="st-sec" id="mezonlar">
         <div className="w">
-          <div className="st-hd"><div className="kick">{tx(lang, "Mezonlar")}</div><h2>{tx(lang, "10 mezon va ballar taqsimoti")}</h2><p>{tx(lang, "Eng katta vazn — model isboti va moliyaviy şaffoflikda: investor uçun eng muhim xavflar şu yerda.")}</p></div>
+          <div className="st-hd"><div className="kick">{tx(lang, "Mezonlar")}</div><h2>{tx(lang, "10 mezon va ballar taqsimoti")}</h2><p>{tx(lang, "Eng katta vazn — model isboti va moliyaviy şaffoflikda: françayzi uçun eng muhim xavflar şu yerda.")}</p></div>
           <div className={`st-ex${eOn ? " on" : ""}`} ref={eRef}>
             <div className="st-stack" role="list" aria-label={tx(lang, "Ballar taqsimoti")}>
               {CRIT.map((x, i) => (
@@ -258,7 +258,7 @@ export function StandardsPage({ lang }: { lang: Lang }) {
             <div className="st-rf">
               <div className="st-ro"><small>{tx(lang, "Umumiy ball")}</small><b>{sample.sc}</b><span>/ 100</span></div>
               <svg className="st-sg" viewBox="0 0 160 40" aria-hidden="true"><path className="dr" pathLength={1} d="M6 30c10-16 20-18 20-6s-4 14 6 6 12-18 18-10-2 11 7 7 13-11 19-5 6 8 16 2 14-5 22-1 14 2 22-4" /></svg>
-              <div className="st-stamp" aria-label={`${tx(lang, "Daraja")} ${sample.g}`}><b>{sample.g}</b><small>FSA</small></div>
+              <div className="st-stamp" aria-label={`${tx(lang, "Daraja")} ${sample.g}`}><b>{sample.g.replace("MOS-", "")}</b><small>MOS-F</small></div>
             </div>
             <p className="st-note">{tx(lang, "Namuna: reytingdagi sinov maʼlumotlari asosida.")}</p>
           </div>

@@ -53,16 +53,16 @@ type Entry = Item | Group;
 const isGroup = (e: Entry): e is Group => "items" in e;
 const MENU: Entry[] = [
   { href: "/rating", t: "Reyting", d: "" },
-  { k: "inv", label: "Investorlarga", items: [
+  { k: "inv", label: "Françayzilarga", items: [
     { href: "/rating", t: "Franşiza reytingi", d: "Ball, daraja va asosiy raqamlar" },
     { href: "/check", t: "Bepul test va kalkulyator", d: "Qoplaniş muddatini özingiz hisoblang" },
     { href: "/compare", t: "Soliştiriş", d: "3 tagaça franşizani yonma-yon" },
     { href: "/services", t: "Ekspert tekşiruvi", d: "Sotib olişdan oldin mustaqil xulosa" },
   ] },
-  { k: "frz", label: "Françayzerlarga", items: [
+  { k: "frz", label: "Françayzorlarga", items: [
     { href: "/standards", t: "Standart va mezonlar", d: "10 mezon, 100 ball, darajalar" },
     { href: "/services", t: "Baholaş va sertifikat", d: "Audit, konsultatsiya, taʼlim" },
-    { href: "/membership", t: "Aʼzolik", d: "Françayzer, investor va hamkorlar uçun" },
+    { href: "/membership", t: "Aʼzolik", d: "Françayzor va françayzilar uçun" },
   ] },
   { href: "/research", t: "Tadqiqot", d: "" },
   { href: "/news", t: "Yangiliklar", d: "" },

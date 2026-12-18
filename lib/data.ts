@@ -9,7 +9,7 @@ export type Criterion = { t: string; w: number; d: string; l: string[] };
 export const CRIT: Criterion[] = [
   { t: "Brend va huquqiy himoya", w: 10, d: "Tovar belgisi röyxatdan ötgan, franşiza beriş huquqi aniq.", l: ["Tovar belgisi guvohnomasi (Özbekiston)", "Brend egasining franşiza beriş huquqi", "Oçiq sud nizolari yöqligi"] },
   { t: "Biznes modelning isboti", w: 15, d: "Model kamida 2 ta filialda va 1 yildan ortiq vaqt işlab, natija körsatgan.", l: ["Kamida 2 ta işlayotgan nuqta", "12 oydan ortiq faoliyat tarixi", "Kamida bitta filial foydada"] },
-  { t: "Moliyaviy şaffoflik", w: 15, d: "Investorga daromad, xarajat va qoplaniş muddati haqida tasdiqlangan maʼlumot beriladi.", l: ["Bir nuqtaning P&L namunasi", "Investitsiya hajmi va tarkibi", "Qoplaniş muddatining hisob-kitobi"] },
+  { t: "Moliyaviy şaffoflik", w: 15, d: "Françayziga daromad, xarajat va qoplaniş muddati haqida tasdiqlangan maʼlumot beriladi.", l: ["Bir nuqtaning P&L namunasi", "Investitsiya hajmi va tarkibi", "Qoplaniş muddatining hisob-kitobi"] },
   { t: "Franşiza paketi va qöllanmalar", w: 10, d: "Operatsion qöllanma, standartlar kitobi va brendbuk tayyor.", l: ["Operatsion qöllanma (brendbuk, standartlar)", "Nuqtani oçiş böyiça reja", "Yetkazib beruvçilar röyxati"] },
   { t: "Öqitiş tizimi", w: 10, d: "Françayzi jamoasi uçun boşlanğiç va doimiy öqitiş mavjud.", l: ["Boşlanğiç öquv dasturi", "Xodimlar uçun materiallar", "Bilimni tekşiriş tartibi"] },
   { t: "Qöllab-quvvatlaş", w: 10, d: "Oçilişdan keyin ham marketing, operatsion va IT yordam beriladi.", l: ["Oçilişda joyida yordam", "Masʼul menejer (account manager)", "Javob beriş muddati belgilangan"] },
@@ -20,9 +20,9 @@ export const CRIT: Criterion[] = [
 ];
 
 export const LEVELS = [
-  { g: "A", r: "85–100 ball", n: "Namunaviy", d: "Standartga töliq mos. Sertifikat 2 yilga beriladi.", term: "2 yil" },
-  { g: "B", r: "70–84 ball", n: "Mos", d: "Standartga mos, kiçik tavsiyalar bilan. Sertifikat 1 yilga.", term: "1 yil" },
-  { g: "C", r: "50–69 ball", n: "Şartli mos", d: "6 oy içida kamçiliklarni tuzatiş şarti bilan.", term: "6 oy (şartli)" },
+  { g: "MOS-F1", r: "85–100 ball", n: "Namunaviy", d: "Standartga töliq mos. Sertifikat 2 yilga beriladi.", term: "2 yil" },
+  { g: "MOS-F2", r: "70–84 ball", n: "Mos", d: "Standartga mos, kiçik tavsiyalar bilan. Sertifikat 1 yilga.", term: "1 yil" },
+  { g: "MOS-F3", r: "50–69 ball", n: "Şartli mos", d: "6 oy içida kamçiliklarni tuzatiş şarti bilan.", term: "6 oy (şartli)" },
   { g: "—", r: "0–49 ball", n: "Mos emas", d: "Sertifikat berilmaydi, tuzatişlar rejasi taqdim etiladi.", term: "—" },
 ];
 
@@ -47,14 +47,18 @@ const RAW: RawFranchise[] = [
   { id: "burger-point", n: "Burger Point", s: "Umumiy ovqatlaniş", c: "Toşkent", y: 2023, inv: [35, 60], fee: 12, roy: "6%", pay: 30, loc: 3, lp: 1, cl: 1, cs: [4, 6, 3, 4, 4, 4, 4, 3, 2, 1], no: "", v: "" },
 ];
 
+/** FSA levels are named MOS-F1/F2/F3 (bek, 2026-12-18); gk keeps A/B/C/X as the internal key for styles and URL filters */
+export const GRADE_NAME = { A: "MOS-F1", B: "MOS-F2", C: "MOS-F3", X: "—" } as const;
+
 export const FRANCHISES: Franchise[] = RAW.map((f) => {
   const sc = f.cs.reduce((a, b) => a + b, 0);
-  const g = sc >= 85 ? "A" : sc >= 70 ? "B" : sc >= 50 ? "C" : "—";
+  const gk: Franchise["gk"] = sc >= 85 ? "A" : sc >= 70 ? "B" : sc >= 50 ? "C" : "X";
+  const g = GRADE_NAME[gk];
   return {
     ...f,
     sc,
     g,
-    gk: (g === "—" ? "X" : g) as Franchise["gk"],
+    gk,
     gr: Math.round(((f.loc - f.lp) / Math.max(f.lp, 1)) * 100),
     ini: f.n.split(" ").map((w) => w[0]).join("").slice(0, 2),
   };
@@ -64,15 +68,15 @@ export const SECTORS = [...new Set(FRANCHISES.map((f) => f.s))];
 const THOUSAND: Record<Lang, string> = { uz: " ming", ru: " тыс.", en: "k" };
 export const usd = (a: [number, number], lang: Lang = "uz") => `$${a[0]}–${a[1]}${THOUSAND[lang]}`;
 export const usdOne = (v: number, lang: Lang = "uz") => `$${v}${THOUSAND[lang]}`;
-export const levelOf = (f: Franchise, lang: Lang = "uz") => dl(lang).LEVELS[f.g === "—" ? 3 : "ABC".indexOf(f.g)];
+export const levelOf = (f: Franchise, lang: Lang = "uz") => dl(lang).LEVELS["ABCX".indexOf(f.gk)];
 export const getFranchise = (id: string, lang: Lang = "uz") => dl(lang).FRANCHISES.find((f) => f.id === id);
 
 export const SERVICES = [
   { id: "cert", icon: "cert", t: "Franşiza sertifikatlaş", d: "Brendni FSA standartining 10 mezoni böyiça baholaymiz va mos kelsa, sertifikat beramiz.", who: "Franşiza sotayotgan yoki sotmoqçi bölgan brendlar", res: "FSA sertifikati, ball va daraja, reytingga kiritiş", time: "3–4 hafta" },
-  { id: "audit", icon: "audit", t: "Franşizani audit qiliş", d: "Franşiza paketi, şartnoma va iqtisodiy modelni tekşirib, kamçiliklar röyxatini beramiz.", who: "Franşiza paketini tayyorlagan françayzerlar", res: "Yozma xulosa va tuzatişlar böyiça reja", time: "2–3 hafta" },
-  { id: "cons", icon: "talk", t: "Françayzerlar uçun konsultatsiya", d: "Biznesni franşizaga tayyorlaş: model, qöllanmalar, narx siyosati, şartnoma.", who: "Biznesini franşiza qilmoqçi bölgan kompaniyalar", res: "Franşizaga tayyorlik rejasi va hujjatlar röyxati", time: "1–6 hafta" },
-  { id: "inv", icon: "search", t: "Investorlar uçun franşiza tekşiruvi", d: "Sotib olişdan oldin tanlangan franşizani mustaqil tekşiramiz.", who: "Franşiza sotib olmoqçi bölgan investorlar", res: "Xavflar röyxati va «oliş / olmaslik» böyiça tavsiya", time: "5–10 iş kuni" },
-  { id: "edu", icon: "learn", t: "Taʼlim va seminarlar", d: "Françayzer va françayzilar uçun amaliy seminarlar va yopiq dasturlar.", who: "Jamoalar, investorlar, boşlovçi françayzerlar", res: "Sertifikatli kurs va amaliy materiallar", time: "1 kundan 4 haftagaça" },
+  { id: "audit", icon: "audit", t: "Franşizani audit qiliş", d: "Franşiza paketi, şartnoma va iqtisodiy modelni tekşirib, kamçiliklar röyxatini beramiz.", who: "Franşiza paketini tayyorlagan françayzorlar", res: "Yozma xulosa va tuzatişlar böyiça reja", time: "2–3 hafta" },
+  { id: "cons", icon: "talk", t: "Françayzorlar uçun konsultatsiya", d: "Biznesni franşizaga tayyorlaş: model, qöllanmalar, narx siyosati, şartnoma.", who: "Biznesini franşiza qilmoqçi bölgan kompaniyalar", res: "Franşizaga tayyorlik rejasi va hujjatlar röyxati", time: "1–6 hafta" },
+  { id: "inv", icon: "search", t: "Françayzilar uçun franşiza tekşiruvi", d: "Sotib olişdan oldin tanlangan franşizani mustaqil tekşiramiz.", who: "Franşiza sotib olmoqçi bölgan françayzilar", res: "Xavflar röyxati va «oliş / olmaslik» böyiça tavsiya", time: "5–10 iş kuni" },
+  { id: "edu", icon: "learn", t: "Taʼlim va seminarlar", d: "Françayzor va françayzilar uçun amaliy seminarlar va yopiq dasturlar.", who: "Jamoalar, françayzilar, boşlovçi françayzorlar", res: "Sertifikatli kurs va amaliy materiallar", time: "1 kundan 4 haftagaça" },
 ];
 
 export const RESEARCH = {
@@ -90,26 +94,26 @@ export const RESEARCH = {
 
 export type NewsItem = { s: string; c: "news" | "articles" | "events"; d: string; t: string; x: string; h: number; tm?: string; r?: string; img?: string; v?: number; m?: number };
 export const NEWS: NewsItem[] = [
-  { s: "reyting-dekabr", c: "news", d: "2026-12-14", tm: "18:20", r: "Reyting", img: "cafe-wide", v: 4820, m: 3, t: "Dekabr reytingi: 3 ta brend A darajaga kötarildi", x: "Yangi audit natijalari bilan reyting yangilandi: kim ösdi, kim tuşdi va nima uçun.", h: 22 },
-  { s: "royalti-ortacha", c: "articles", d: "2026-12-14", tm: "11:05", r: "Investorlarga", img: "counter", v: 2310, m: 6, t: "Royalti qança böliş kerak? Sohalar böyiça örtaça körsatkiçlar", x: "Umumiy ovqatlaniş, taʼlim va xizmatlarda royalti va marketing yiğimlari taqqoslandi.", h: 30 },
-  { s: "audit-qanday", c: "articles", d: "2026-12-13", tm: "16:40", r: "Françayzerlarga", img: "barista", v: 1975, m: 7, t: "Joyida audit qanday ötadi: bir kunlik tekşiruv içidan", x: "Ekspertlar nuqtada nimalarni tekşiradi va françayzer qanday tayyorlaniş kerak.", h: 16 },
+  { s: "reyting-dekabr", c: "news", d: "2026-12-14", tm: "18:20", r: "Reyting", img: "cafe-wide", v: 4820, m: 3, t: "Dekabr reytingi: 3 ta brend MOS-F1 darajaga kötarildi", x: "Yangi audit natijalari bilan reyting yangilandi: kim ösdi, kim tuşdi va nima uçun.", h: 22 },
+  { s: "royalti-ortacha", c: "articles", d: "2026-12-14", tm: "11:05", r: "Françayzilarga", img: "counter", v: 2310, m: 6, t: "Royalti qança böliş kerak? Sohalar böyiça örtaça körsatkiçlar", x: "Umumiy ovqatlaniş, taʼlim va xizmatlarda royalti va marketing yiğimlari taqqoslandi.", h: 30 },
+  { s: "audit-qanday", c: "articles", d: "2026-12-13", tm: "16:40", r: "Françayzorlarga", img: "barista", v: 1975, m: 7, t: "Joyida audit qanday ötadi: bir kunlik tekşiruv içidan", x: "Ekspertlar nuqtada nimalarni tekşiradi va françayzor qanday tayyorlaniş kerak.", h: 16 },
   { s: "hududlar-osish", c: "news", d: "2026-12-13", tm: "10:15", r: "Bozor", img: "cafe-serve", v: 1540, m: 2, t: "Viloyatlarda franşiza nuqtalari uluşi 31% ga yetdi", x: "Toşkentdan taşqarida eng tez ösayotgan sohalar — taʼlim va qahvaxonalar.", h: 24 },
   { s: "tovar-belgisi", c: "articles", d: "2026-12-10", tm: "14:00", r: "Huquq", img: "guest", v: 3120, m: 5, t: "Tovar belgisini röyxatdan ötkazmasdan franşiza sotiş mumkinmi?", x: "Huquqiy xavflar va röyxatdan ötkaziş bosqiçlari — qisqa qöllanma.", h: 10 },
   { s: "standart-v1", c: "news", d: "2026-11-28", tm: "12:00", r: "Standart", img: "cafe-meet", v: 5210, m: 4, t: "FSA franşiza standartining birinçi versiyasini eʼlon qildi", x: "10 ta mezon va 100 ballik baholaş tizimi jamoatçilik muhokamasiga çiqarildi.", h: 12 },
   { s: "tadqiqot-2026", c: "articles", d: "2026-11-14", tm: "09:30", r: "Tadqiqot", v: 3870, m: 8, t: "Özbekiston franşiza bozori 2026: asosiy xulosalar", x: "Tadqiqotdan 8 ta raqam: içki brendlar uluşi, sohalar va hududlar böyiça taqsimot.", h: 25 },
-  { s: "forum-dekabr", c: "events", d: "2026-12-19", tm: "15:00", v: 960, m: 2, t: "Toşkentda françayzerlar uçun oçiq uçraşuv", x: "Standart mezonlari böyiça savol-javob va sertifikatlaş jarayoni taqdimoti.", h: 200 },
-  { s: "investor-xato", c: "articles", d: "2026-10-30", tm: "17:10", r: "Investorlarga", v: 6140, m: 6, t: "Franşiza sotib olişda investorlarning 5 ta xatosi", x: "Şartnoma, qoplaniş muddati va qöllab-quvvatlaşni qanday tekşiriş kerak.", h: 340 },
+  { s: "forum-dekabr", c: "events", d: "2026-12-19", tm: "15:00", v: 960, m: 2, t: "Toşkentda françayzorlar uçun oçiq uçraşuv", x: "Standart mezonlari böyiça savol-javob va sertifikatlaş jarayoni taqdimoti.", h: 200 },
+  { s: "investor-xato", c: "articles", d: "2026-10-30", tm: "17:10", r: "Françayzilarga", v: 6140, m: 6, t: "Franşiza sotib olişda françayzilarning 5 ta xatosi", x: "Şartnoma, qoplaniş muddati va qöllab-quvvatlaşni qanday tekşiriş kerak.", h: 340 },
   { s: "ifa", c: "news", d: "2026-10-12", tm: "13:45", r: "Standart", v: 1210, m: 4, t: "Xalqaro tajriba: IFA standartlaridan nimani örganamiz", x: "Xalqaro franşiza assotsiatsiyasi amaliyoti va mahalliy bozorga moslaştiriş.", h: 18 },
   { s: "seminar-paket", c: "events", d: "2026-09-25", tm: "10:00", v: 1430, m: 3, t: "Seminar: franşiza paketini qanday yiğiş kerak", x: "Operatsion qöllanma, brendbuk va öquv dasturi — amaliy seminar yozuvi.", h: 300 },
   { s: "shartnoma", c: "articles", d: "2026-09-10", tm: "11:20", r: "Huquq", img: "handshake", v: 2760, m: 7, t: "Adolatli franşiza şartnomasi: 7 ta muhim band", x: "Hudud, royalti, eksklyuzivlik va çiqiş şartlari — nimaga eʼtibor beriş kerak.", h: 8 },
-  { s: "azolik", c: "news", d: "2026-08-29", tm: "16:00", r: "FSA", v: 880, m: 2, t: "FSA aʼzoligiga qabul boşlandi", x: "Françayzer, investor va hamkorlar uçun aʼzolik turlari va qabul bosqiçlari.", h: 30 },
-  { s: "investor-uchrashuv", c: "events", d: "2026-12-26", tm: "15:00", v: 540, m: 2, t: "Investorlar uçun yopiq uçraşuv: reytingdagi brendlar taqdimoti", x: "A va B darajali brendlar asosçilari bilan töğridan-töğri savol-javob.", h: 180 },
+  { s: "azolik", c: "news", d: "2026-08-29", tm: "16:00", r: "FSA", v: 880, m: 2, t: "FSA aʼzoligiga qabul boşlandi", x: "Françayzor va françayzilar uçun aʼzolik turlari va qabul bosqiçlari.", h: 30 },
+  { s: "investor-uchrashuv", c: "events", d: "2026-12-26", tm: "15:00", v: 540, m: 2, t: "Françayzilar uçun yopiq uçraşuv: reytingdagi brendlar taqdimoti", x: "MOS-F1 va F2 darajali brendlar asosçilari bilan töğridan-töğri savol-javob.", h: 180 },
   { s: "sertifikat-taqdimot", c: "events", d: "2027-01-16", tm: "11:00", v: 310, m: 2, t: "Birinçi FSA sertifikatlarini topşiriş marosimi", x: "Audit va baholaşdan ötgan brendlarga sertifikatlar topşiriladi.", h: 200 },
 ];
 
 export const QUIZ: [string, [string, number][]][] = [
   ["Brendning tovar belgisi röyxatdan ötganmi?", [["Ha, guvohnoma bor", 10], ["Ariza topşirilgan", 5], ["Yöq / bilmayman", 0]]],
-  ["Françayzerda neçta işlayotgan nuqta bor?", [["5 va undan köp", 10], ["2–4 ta", 7], ["Faqat 1 ta", 2]]],
+  ["Françayzorda neçta işlayotgan nuqta bor?", [["5 va undan köp", 10], ["2–4 ta", 7], ["Faqat 1 ta", 2]]],
   ["Birinçi nuqta qança vaqtdan beri işlaydi?", [["3 yildan ortiq", 10], ["1–3 yil", 7], ["1 yildan kam", 2]]],
   ["Sizga bir nuqtaning daromad-xarajat (P&L) namunasi berildimi?", [["Ha, raqamlar bilan", 10], ["Faqat oğzaki", 3], ["Yöq", 0]]],
   ["Qoplaniş muddati qanday asoslangan?", [["Işlayotgan nuqtalar maʼlumoti bilan", 10], ["Taxminiy hisob", 4], ["Asoslanmagan", 0]]],
@@ -120,6 +124,9 @@ export const QUIZ: [string, [string, number][]][] = [
   ["Mavjud françayzilar bilan gaplaşa oldingizmi?", [["Ha, 2 tadan köp", 10], ["Bitta bilan", 5], ["Imkon berilmadi", 0]]],
 ];
 
+/** inFran website: bek asked the About-page inFran mention to link there (2026-12-18). Confirm the exact address with bek. */
+export const INFRAN_URL = "https://t.me/inFran_officiall";
+
 export const CONTACT = {
   phone: "+998 71 555-00-00",
   phoneHref: "tel:+998715550000",
@@ -129,10 +136,9 @@ export const CONTACT = {
   hours: "Du–Ju, 9:00–18:00",
   social: [
     ["Telegram", "TG", "https://t.me/fsa_uz"],
-    ["Instagram", "IG", "https://instagram.com/"],
-    ["YouTube", "YT", "https://youtube.com/"],
-    ["LinkedIn", "in", "https://linkedin.com/"],
-    ["Facebook", "FB", "https://facebook.com/"],
+    // Add FSA's real accounts here when bek sends them (only real profile links, never bare homepages):
+    // ["Instagram", "IG", "https://instagram.com/<handle>"], ["YouTube", "YT", "https://youtube.com/@<handle>"],
+    // ["LinkedIn", "in", "https://linkedin.com/company/<handle>"], ["Facebook", "FB", "https://facebook.com/<handle>"],
   ] as [string, string, string][],
 };
 

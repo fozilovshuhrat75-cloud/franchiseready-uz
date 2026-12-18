@@ -7,7 +7,7 @@ import type { Lang } from "@/lib/i18n";
 import { tx } from "@/lib/tx";
 
 type View = "sec" | "yr" | "br";
-const DONUT = ["#FF5200", "#ff8a4c", "#8a8a85", "#3a3a38"];
+const DONUT = ["#FF5200", "#333dec", "#ffc627", "#8a8a85"];
 
 /* Home "market in numbers": one dashboard card with three switchable charts, animated on view and on switch. */
 export function MarketPulse({ lang }: { lang: Lang }) {

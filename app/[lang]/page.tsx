@@ -21,25 +21,25 @@ import { loc, tx } from "@/lib/tx";
 
 const CHAPTERS: Chapter[] = [
   { t: "Hujjatlar", v: "doc", alt: "Franşiza hujjatlari tahlili", href: "/standards", p: "Franşiza paketi, şartnoma va P&L: har bir band yuridik va moliyaviy jihatdan tekşiriladi. Yaşirin tölov va bir tomonlama şartlar şu yerda çiqadi." },
-  { t: "Moliya", v: "fin", alt: "Moliyaviy model", href: "/research", p: "Investitsiya, qoplaniş muddati va marja françayzer vaʼdasi bilan emas, amaldagi filiallar raqamlari bilan qayta hisoblanadi." },
+  { t: "Moliya", v: "fin", alt: "Moliyaviy model", href: "/research", p: "Investitsiya, qoplaniş muddati va marja françayzor vaʼdasi bilan emas, amaldagi filiallar raqamlari bilan qayta hisoblanadi." },
   { t: "Audit", v: "aud", alt: "Joyida audit", href: "/services", p: "Ekspertlarimiz amaldagi filiallarga borib, standartlar qoğozda emas, hayotda işlaşini tekşiradi." },
   { t: "Ball", v: "score", alt: "100 ballik baho", href: "/rating", p: "Natija 10 mezon böyiça 100 ballik oçiq şkalaga aylanadi. Har bir ball qayerdan kelgani körinib turadi." },
-  { t: "Sertifikat", v: "cert", alt: "FSA sertifikati", href: "/membership", p: "A, B yoki C darajali sertifikat beriladi va har yili qayta tekşiriladi. Investor buni bir bosişda tekşira oladi." },
+  { t: "Sertifikat", v: "cert", alt: "FSA sertifikati", href: "/membership", p: "MOS-F1, F2 yoki F3 darajali sertifikat beriladi va har yili qayta tekşiriladi. Françayzi buni bir bosişda tekşira oladi." },
 ];
 
 const RES: [string, string, string, string][] = [
-  ["Qöllanma", "Franşiza şartnomasida nimani tekşiriş kerak", "Imzolaşdan oldin investor beradigan asosiy savollar.", "PDF · 12 bet"],
-  ["Şablon", "Franşiza paketining minimal tarkibi", "Françayzer investorga beradigan hujjatlar röyxati.", "DOCX · tahrirlanadi"],
+  ["Qöllanma", "Franşiza şartnomasida nimani tekşiriş kerak", "Imzolaşdan oldin françayzi beradigan asosiy savollar.", "PDF · 12 bet"],
+  ["Şablon", "Franşiza paketining minimal tarkibi", "Françayzor françayziga beradigan hujjatlar röyxati.", "DOCX · tahrirlanadi"],
   ["Keys", "Bitta filialdan tarmoqqa: özbek brendi tajribasi", "Raqamlar, xatolar va qanday tuzatilgani.", "PDF · 8 daqiqa"],
 ];
 
 const FAQ: [string, string][] = [
-  ["FSA bahosi nima beradi?", "Franşizaning 10 ta oçiq mezon böyiça mustaqil bahosi: 100 ballik şkala, daraja (A, B, C) va xavflar röyxati. Investor qaror qabul qilişdan oldin franşizani boşqalar bilan soliştira oladi."],
+  ["FSA bahosi nima beradi?", "Franşizaning 10 ta oçiq mezon böyiça mustaqil bahosi: 100 ballik şkala, daraja (MOS-F1, F2, F3) va xavflar röyxati. Françayzi qaror qabul qilişdan oldin franşizani boşqalar bilan soliştira oladi."],
   ["Baholaşni kim ötkazadi?", "FSA ekspertlari: hujjatlar tahlili, nuqtalarga taşrif va françayzilar bilan anonim suhbat asosida. Saytdagi bepul test esa faqat tavsiya beradi."],
-  ["Baholaş uçun kim tölaydi?", "Baholaş va sertifikatlaş uçun françayzer tölaydi. Reyting va onlayn test investorlar uçun bepul. Muayyan franşizani çuqur tekşiriş — investor uçun alohida xizmat."],
+  ["Baholaş uçun kim tölaydi?", "Baholaş va sertifikatlaş uçun françayzor tölaydi. Reyting va onlayn test françayzilar uçun bepul. Muayyan franşizani çuqur tekşiriş — françayzi uçun alohida xizmat."],
   ["Natija tölovga boğliqmi?", "Yöq. Ball faqat mezonlar böyiça qöyiladi, metodika oçiq. Past ball olgan brendga tuzatişlar rejasi beriladi."],
-  ["Natijalar hammaga oçiqmi?", "Ha, françayzer roziligi bilan reytingda oçiq eʼlon qilinadi: ball, daraja, mezonlar va asosiy raqamlar."],
-  ["Sertifikat qança muddatga beriladi?", "A darajada 2 yilga, B darajada 1 yilga, C darajada 6 oyga (kamçiliklarni tuzatiş şarti bilan)."],
+  ["Natijalar hammaga oçiqmi?", "Ha, françayzor roziligi bilan reytingda oçiq eʼlon qilinadi: ball, daraja, mezonlar va asosiy raqamlar."],
+  ["Sertifikat qança muddatga beriladi?", "MOS-F1 darajada 2 yilga, MOS-F2 darajada 1 yilga, MOS-F3 darajada 6 oyga (kamçiliklarni tuzatiş şarti bilan)."],
 ];
 
 export default async function Home({ params }: { params: Promise<{ lang: Lang }> }) {
@@ -81,7 +81,7 @@ export default async function Home({ params }: { params: Promise<{ lang: Lang }>
           </div>
         </div>
         <div className="hx-float f1" aria-hidden="true"><b className="fi">★</b><span>{tx(lang, "Reytingda")}<strong>{dl(lang).FRANCHISES.length} {{ uz: "brend", ru: "брендов", en: "brands" }[lang]}</strong></span></div>
-        <div className="hx-float f2" aria-hidden="true"><b className="fi">✓</b><span>{tx(lang, "Sertifikat")}<strong>A · B · C</strong></span></div>
+        <div className="hx-float f2" aria-hidden="true"><b className="fi">✓</b><span>{tx(lang, "Sertifikat")}<strong>MOS-F1 · F2 · F3</strong></span></div>
       </section>
 
       <section className="w hx-sheet" aria-label={tx(lang, "Franşiza reytingi: eng yuqori ball olgan brendlar")}>
@@ -109,7 +109,7 @@ export default async function Home({ params }: { params: Promise<{ lang: Lang }>
         </div>
         <div className="paths-g">
           <article className="path inv">
-            <div className="path-top"><span className="path-ic" aria-hidden="true">↗</span><span className="path-tag">{tx(lang, "Investorlarga")}</span></div>
+            <div className="path-top"><span className="path-ic" aria-hidden="true">↗</span><span className="path-tag">{tx(lang, "Françayzilarga")}</span></div>
             <h3>{tx(lang, "Franşiza sotib olmoqçiman")}</h3>
             <p>{tx(lang, "Pulni tikişdan oldin franşizaning haqiqiy holatini biling.")}</p>
             <ol>
@@ -120,15 +120,15 @@ export default async function Home({ params }: { params: Promise<{ lang: Lang }>
             <Link className="btn b1 arrow" href={`/${lang}/rating`}>{tx(lang, "Reytingni oçiş")}</Link>
           </article>
           <article className="path frz">
-            <div className="path-top"><span className="path-ic" aria-hidden="true">★</span><span className="path-tag">{tx(lang, "Françayzerlarga")}</span></div>
+            <div className="path-top"><span className="path-ic" aria-hidden="true">★</span><span className="path-tag">{tx(lang, "Françayzorlarga")}</span></div>
             <h3>{tx(lang, "Franşiza sotaman")}</h3>
-            <p>{tx(lang, "Brendingiz sifatini mustaqil tasdiqlang va investorlar işonçini qozoning.")}</p>
+            <p>{tx(lang, "Brendingiz sifatini mustaqil tasdiqlang va françayzilar işonçini qozoning.")}</p>
             <ol>
               <li><Link href={`/${lang}/standards`}><em>1</em><span><b>{tx(lang, "Standartni örganing")}</b><small>{tx(lang, "10 mezon, 100 ball, darajalar")}</small></span><i aria-hidden="true">→</i></Link></li>
               <li><Link href={`/${lang}/services`}><em>2</em><span><b>{tx(lang, "Baholaşdan öting")}</b><small>{tx(lang, "Hujjatlar, moliya va joyida audit")}</small></span><i aria-hidden="true">→</i></Link></li>
-              <li><Link href={`/${lang}/membership`}><em>3</em><span><b>{tx(lang, "Sertifikat va reyting")}</b><small>{tx(lang, "A, B yoki C daraja, reytingda brend sahifasi")}</small></span><i aria-hidden="true">→</i></Link></li>
+              <li><Link href={`/${lang}/membership`}><em>3</em><span><b>{tx(lang, "Sertifikat va reyting")}</b><small>{tx(lang, "MOS-F1, F2 yoki F3 daraja, reytingda brend sahifasi")}</small></span><i aria-hidden="true">→</i></Link></li>
             </ol>
-            <ApplyButton className="btn b3 arrow" source={tx("uz", "Boş sahifa — françayzer")} title={tx(lang, "Brendimni baholatiş")}>{tx(lang, "Brendimni baholatiş")}</ApplyButton>
+            <ApplyButton className="btn b3 arrow" source={tx("uz", "Boş sahifa — françayzor")} title={tx(lang, "Brendimni baholatiş")}>{tx(lang, "Brendimni baholatiş")}</ApplyButton>
           </article>
         </div>
       </section>
@@ -272,7 +272,7 @@ export default async function Home({ params }: { params: Promise<{ lang: Lang }>
         kick={tx(lang, "Taxminlar davri tugadi")}
         a={tx(lang, "Taxmin bilan tanlaş")}
         b={tx(lang, "şu yerda tugaydi.")}
-        p={tx(lang, "Franşizani sotib olişdan oldin uning ballini bilib oling. Yoki öz brendingizni baholatib, investorlar işonçini qozoning.")}
+        p={tx(lang, "Franşizani sotib olişdan oldin uning ballini bilib oling. Yoki öz brendingizni baholatib, françayzilar işonçini qozoning.")}
         href={`/${lang}/check`}
         cta={tx(lang, "Franşizani tekşiriş")}
         video={media("finale-city.mp4")}

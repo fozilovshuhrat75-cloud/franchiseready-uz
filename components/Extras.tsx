@@ -10,9 +10,9 @@ import "../app/fix20.css";
 
 /* ---------- Ball shkalasi (spidometr) ---------- */
 const GAUGE = [
-  { v: 93, c: "#1F8A4C" },
-  { v: 77, c: "#7DBB2E" },
-  { v: 60, c: "#E0A100" },
+  { v: 93, c: "#FF5200" },
+  { v: 77, c: "#333DEC" },
+  { v: 60, c: "#FFC627" },
   { v: 30, c: "#C8321E" },
 ];
 
@@ -121,7 +121,7 @@ export function CertCheck({ lang }: { lang: Lang }) {
             <div className="hc-id">
               <span className="hc-logo">{f.ini}</span>
               <div><b>{f.n}</b><small>{f.s} · {f.c}</small></div>
-              <span className={`hc-g g${f.gk}`}>{f.gk === "X" ? "—" : f.gk}</span>
+              <span className={`hc-g g${f.gk}`}>{f.gk === "X" ? "—" : f.g.replace("MOS-", "")}</span>
             </div>
             <dl className="hc-dl">
               <div><dt>{tx(lang, "Ball")}</dt><dd>{f.sc}<small>/100</small></dd></div>
@@ -157,7 +157,7 @@ type Msg = { b: boolean; t: string; l?: [string, string] };
 const QA: { k: RegExp; a: string; l?: [string, string] }[] = [
   { k: /sotib|tekshir|tekşir|investor|xavf|купи|покуп|провер|риск|buy|check|risk/i, a: "Sotib olişdan oldin 3 narsani tekşiring: işlayotgan nuqtalar soni va yoşi, raqamli P&L namunasi va şartnomadagi hudud hamda çiqiş şartlari. Bepul onlayn test 2 daqiqada tavsiya beradi.", l: ["Bepul testni boşlaş", "check"] },
   { k: /tayyor|biznesim|franchayzer|françayzer|baholat|готов|бизнес|оцен|ready|my business|assess/i, a: "Biznes franşizaga tayyor bölişi uçun kamida 1 yil işlagan nuqta, yozma standartlar va tuşunarli moliyaviy model kerak. FSA ekspertlari 10 mezon böyiça baholab, sertifikat beradi.", l: ["Baholaş xizmati", "services"] },
-  { k: /a.?zo|member|narx|qancha|qança|член|цен|стоим|price|cost/i, a: "Aʼzolik françayzerlar, investorlar va hamkorlar uçun oçiq. Tariflar va imkoniyatlar Aʼzolik sahifasida.", l: ["Aʼzolik şartlari", "membership"] },
+  { k: /a.?zo|member|narx|qancha|qança|член|цен|стоим|price|cost/i, a: "Aʼzolik françayzorlar va françayzilar uçun oçiq. Tariflar va imkoniyatlar Aʼzolik sahifasida.", l: ["Aʼzolik şartlari", "membership"] },
   { k: /reyting|ball|daraja|mezon|standart|рейтинг|балл|уров|критер|стандарт|rating|score|grade|criteri/i, a: "Har bir franşiza 10 oçiq mezon böyiça 100 ballik şkalada baholanadi: A (85+), B (70+), C (50+). Mezonlar va oğirliklar töliq oçiq.", l: ["Mezonlarni köriş", "standards"] },
 ];
 const CHIPS = ["Franşiza sotib olişdan oldin nimani tekşiray?", "Biznesim franşizaga tayyormi?", "Aʼzolik qanday böladi?"];

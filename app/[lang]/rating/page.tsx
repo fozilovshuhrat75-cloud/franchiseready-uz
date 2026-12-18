@@ -56,7 +56,7 @@ export default async function RatingPage({ params }: { params: Promise<{ lang: L
           <div className="rk-cta">
             <div>
               <h3>{tx(lang, "Brendingiz reytingda yöqmi?")}</h3>
-              <p>{tx(lang, "Baholaşdan öting — investorlar sizni ball va daraja orqali topadi.")}</p>
+              <p>{tx(lang, "Baholaşdan öting — françayzilar sizni ball va daraja orqali topadi.")}</p>
             </div>
             <ApplyButton source={tx(lang, "Reyting sahifasi")} title={tx(lang, "Brendni baholaş")}>{tx(lang, "Brendimni baholatiş")} →</ApplyButton>
           </div>

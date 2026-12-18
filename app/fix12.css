@@ -94,7 +94,7 @@ a:hover>.nw-img img,a:hover>.nw-img svg,.nw-th:hover img,.nw-th:hover svg{transf
 .nw-ev a{font-size:14px;font-weight:600;line-height:1.35;color:var(--ink);text-decoration:none}
 .nw-ev a small{display:block;font-weight:500;color:var(--mut);margin-top:4px;font-size:12px}
 .nw-ev a:hover{color:var(--or3)}
-.nw-tg{display:flex;flex-direction:column;gap:8px;text-decoration:none;background:#171717;color:#f3f3f1;border-color:#171717;position:relative;overflow:hidden}
+.nw-tg{display:flex;flex-direction:column;gap:8px;text-decoration:none;background:#171717;color:#f2f2f2;border-color:#171717;position:relative;overflow:hidden}
 .nw-tg::after{content:"";position:absolute;right:-30px;top:-30px;width:120px;height:120px;border-radius:50%;background:radial-gradient(circle,rgba(255,82,0,.55),transparent 70%)}
 .nw-tg b{font-size:17px;line-height:1.3}
 .nw-tg span{font-size:14px;color:#a9a9a4}
