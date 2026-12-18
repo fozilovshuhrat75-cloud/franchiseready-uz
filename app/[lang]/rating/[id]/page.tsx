@@ -18,7 +18,7 @@ export async function generateMetadata({ params }: { params: Promise<{ lang: Lan
   const f = getFranchise(id, lang);
   if (!f) return {};
   return {
-    title: { uz: `${f.n} franşizasi: FSA bahosi ${f.sc}/100`, ru: `Франшиза ${f.n}: оценка FSA ${f.sc}/100`, en: `${f.n} franchise: FSA score ${f.sc}/100` }[lang],
+    title: { uz: `${f.n} franşizasi: MOS-F bahosi ${f.sc}/100`, ru: `Франшиза ${f.n}: оценка MOS-F ${f.sc}/100`, en: `${f.n} franchise: MOS-F score ${f.sc}/100` }[lang],
     description: {
       uz: `${f.n} (${f.s}) franşizasi FSA standarti böyiça ${f.sc} ball oldi. Investitsiya ${usd(f.inv, lang)}, qoplaniş ${f.pay} oy, ${f.loc} ta nuqta.`,
       ru: `Франшиза ${f.n} (${f.s}) получила ${f.sc} баллов по стандарту FSA. Инвестиции ${usd(f.inv, lang)}, окупаемость ${f.pay} мес., точек: ${f.loc}.`,
