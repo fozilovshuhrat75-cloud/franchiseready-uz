@@ -314,7 +314,7 @@ export function ContactPage({ lang }: { lang: Lang }) {
             <div className="kick">{t(lang, "apply")}</div>
             <h2>{tx(lang, "Murojaat yuborish")}</h2>
             <p className="ip-p">{tx(lang, "1 ish kunida javob beramiz.")}</p>
-            <ul className="ip-ok"><li>{tx(lang, "Ariza Telegram va emailga darhol yetadi.")}</li></ul>
+            <ul className="ip-ok"><li>{tx(lang, "Ariza pochtamizga darhol yetadi:")} <a className="ip-mail" href={`mailto:${C.email}`}>{C.email}</a></li></ul>
           </div>
           <div className="ip-fbox"><LeadForm lang={lang} source={tx(lang, "Aloqa")} /></div>
         </div>

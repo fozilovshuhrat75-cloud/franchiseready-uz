@@ -84,7 +84,7 @@ export function LeadForm({ lang, source, variant = "lead", submitLabel, onDone }
   }
 
   const F = ({ n, label, type = "text", req = true, full = false }: { n: string; label: string; type?: string; req?: boolean; full?: boolean }) => (
-    <div className={`fl${errs[n] ? " err" : ""}${full ? " full" : ""}`}>
+    <div key={n} className={`fl${errs[n] ? " err" : ""}${full ? " full" : ""}`}>
       <label htmlFor={id(n)}>{label}{req && <i> *</i>}</label>
       {type === "textarea" ? (
         <textarea id={id(n)} name={n} />
@@ -97,8 +97,8 @@ export function LeadForm({ lang, source, variant = "lead", submitLabel, onDone }
 
   return (
     <form className="f" noValidate onSubmit={submit}>
-      {member && <F n="company" label={tx(lang, "Kompaniya nomi")} full />}
-      <F n="name" label={t(lang, "name")} />
+      {member && F({ n: "company", label: tx(lang, "Kompaniya nomi"), full: true })}
+      {F({ n: "name", label: t(lang, "name") })}
       <div className={`fl${errs.phone ? " err" : ""}`}>
         <label htmlFor={id("phone")}>{t(lang, "phone")}<i> *</i></label>
         <input
@@ -110,7 +110,7 @@ export function LeadForm({ lang, source, variant = "lead", submitLabel, onDone }
         />
         <div className="em" role="alert">{errs.phone}</div>
       </div>
-      {member && <F n="email" label="Email" type="email" />}
+      {member && F({ n: "email", label: "Email", type: "email" })}
       {member && (
         <div className={`fl${errs.sector ? " err" : ""}`}>
           <label htmlFor={id("sector")}>{tx(lang, "Faoliyat sohasi")}<i> *</i></label>
@@ -142,7 +142,7 @@ export function LeadForm({ lang, source, variant = "lead", submitLabel, onDone }
           </div>
         </fieldset>
       )}
-      {!short && <F n="comment" label={t(lang, "comment")} type="textarea" req={false} full />}
+      {!short && F({ n: "comment", label: t(lang, "comment"), type: "textarea", req: false, full: true })}
       <div className="full">
         <button className="btn b1 arrow" type="submit" disabled={busy}>{busy ? t(lang, "sending") : submitLabel || t(lang, "send")}</button>
         {fail && <p className="em" style={{ display: "block", color: "#d92d20", fontWeight: 600, marginTop: 10 }}>{t(lang, "sendErr")}</p>}
