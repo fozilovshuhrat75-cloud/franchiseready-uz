@@ -21,16 +21,17 @@ export async function sendViaFormSubmit(data: Record<string, string>): Promise<b
   };
   if (data.email && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.email)) body._replyto = data.email;
   for (const [k, v] of Object.entries(data)) if (v && !k.startsWith("_") && k !== "website") body[LABEL[k] || k] = String(v).slice(0, 2000);
-  try {
-    const ctl = new AbortController();
-    const tm = setTimeout(() => ctl.abort(), 12000);
-    const r = await fetch(`https://formsubmit.co/ajax/${to}`, {
-      method: "POST", headers: { "content-type": "application/json", accept: "application/json" },
-      body: JSON.stringify(body), signal: ctl.signal,
-    });
-    clearTimeout(tm);
-    if (!r.ok) return false;
-    const j = (await r.json().catch(() => ({}))) as { success?: string | boolean };
-    return String(j.success) === "true";
-  } catch { return false; }
+  /* form-urlencoded + Accept only = a "simple" CORS request (no preflight); keepalive lets it finish even after we navigate to /thanks.
+     FormSubmit can take 30+ s to answer once a form is active, so we do not wait for it: a quick refusal counts as failure, silence as sent. */
+  const form = new URLSearchParams(body);
+  const req = fetch(`https://formsubmit.co/ajax/${to}`, { method: "POST", headers: { accept: "application/json" }, body: form, keepalive: true })
+    .then(async (r) => {
+      if (!r.ok) return false;
+      const j = (await r.json().catch(() => ({}))) as { success?: string | boolean; message?: string };
+      if (String(j.success) === "true") return true;
+      return !/activat/i.test(String(j.message || "")) && String(j.success) !== "false";
+    })
+    .catch(() => false);
+  const wait = new Promise<boolean>((res) => setTimeout(() => res(true), 4000));
+  return Promise.race([req, wait]);
 }
