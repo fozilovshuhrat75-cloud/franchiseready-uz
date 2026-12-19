@@ -33,7 +33,7 @@ export function AboutPage({ lang }: { lang: Lang }) {
         <BgVideo src={media("manifest-globe.mp4")} poster={media("manifest-globe.jpg")} className="ab-vid" />
         <div className="w ab-hin">
           <div className="kick">{tx(lang, "Biz haqimizda")}</div>
-          <h1>{tx(lang, "IELTS tilni oʻlchaydi.")}<br /><em>{tx(lang, "MOS-F — franshizani.")}</em></h1>
+          <h1><span className="l1">{tx(lang, "IELTS tilni oʻlchaydi.")}</span><br /><em>{tx(lang, "MOS-F — franshizani.")}</em></h1>
           <p className="ab-lead">{tx(lang, "FSA — franshiza bozorida ishonch va shaffoflikni oshirish uchun tuzilgan mustaqil, notijorat assotsiatsiya. Biz franshizaga xalqaro darajadagi yagona ball beramiz.")}</p>
           <div className="ab-btns">
             <Link className="pill pw" href={`/${lang}/standards`}>{tx(lang, "Standartni oʻqish")}<span aria-hidden="true">↗</span></Link>
