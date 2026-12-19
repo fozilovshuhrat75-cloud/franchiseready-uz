@@ -172,6 +172,8 @@ export const CONTACT = {
   phone: "+998 71 555-00-00",
   phoneHref: "tel:+998715550000",
   email: "info@fsa.uz",
+  members: "members@fsa.uz",
+  cert: "certification@fsa.uz",
   telegram: "@fsa_uz",
   telegramHref: "https://t.me/fsa_uz",
   hours: "Du–Ju, 9:00–18:00",

@@ -970,6 +970,9 @@ const TX: Record<string, [string, string]> = {
   "Raqamlar qanday hisoblangan.": ["Как посчитаны цифры.", "How the figures were counted."],
   "Franshiza tarmoqlari sohalar boʻyicha, %": ["Франчайзинговые сети по отраслям, %", "Franchise chains by sector, %"],
   "Brendlar savdo nuqtalari soni boʻyicha, %": ["Бренды по числу точек, %", "Brands by number of outlets, %"],
+  "Ariza aʼzolik boʻlimi pochtasiga darhol yetadi:": ["Заявка сразу приходит на почту отдела членства:", "Your application goes straight to the membership mailbox:"],
+  "Baholash va sertifikat boʻyicha:": ["По оценке и сертификату:", "Evaluation and certificate questions:"],
+  "Sertifikat boʻyicha savollar:": ["Вопросы по сертификату:", "Certificate questions:"],
 };
 
 const IX = { ru: 0, en: 1 } as const;

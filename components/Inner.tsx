@@ -236,7 +236,7 @@ export function MembershipPage({ lang }: { lang: Lang }) {
           <div>
             <div className="kick">{t(lang, "apply")}</div>
             <h2>{tx(lang, "Aʼzolik uchun ariza")}</h2>
-            <p className="ip-p">{tx(lang, "Ariza Telegram va emailga darhol yetadi.")}</p>
+            <p className="ip-p">{tx(lang, "Ariza aʼzolik boʻlimi pochtasiga darhol yetadi:")} <a className="ip-mail" href={`mailto:${dl(lang).CONTACT.members}`}>{dl(lang).CONTACT.members}</a></p>
             <ul className="ip-ok"><li>{tx(lang, "Menejer 1 ish kunida bogʻlanadi va hujjatlarni soʻraydi.")}</li><li>{tx(lang, "Kengash arizani 5 ish kunida koʻrib chiqadi.")}</li></ul>
           </div>
           <div className="ip-fbox"><LeadForm lang={lang} source={tx(lang, "Aʼzolik")} variant="membership" /></div>

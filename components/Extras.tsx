@@ -110,6 +110,7 @@ export function CertCheck({ lang }: { lang: Lang }) {
           <span>{tx(lang, "Sinab koʻring:")}</span>
           {tries.map((t) => <button key={t} type="button" onClick={() => setQ(t)}>{t}</button>)}
         </div>
+        <p className="hc-mail">{tx(lang, "Sertifikat boʻyicha savollar:")} <a href={`mailto:${dl(lang).CONTACT.cert}`}>{dl(lang).CONTACT.cert}</a></p>
       </div>
       <div className="hc-r" aria-live="polite">
         {f ? (

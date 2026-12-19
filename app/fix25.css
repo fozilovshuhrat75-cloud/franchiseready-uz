@@ -100,3 +100,8 @@
 /* membership steps: number badges rotate */
 :root .ip-st:nth-child(3n+2) .ip-si em{background:#333dec;color:#fff}
 :root .ip-st:nth-child(3n) .ip-si em{background:#ffc627;color:#171717}
+
+/* FSA mailboxes shown next to forms (members@, certification@) */
+.ip-mail,.st-mail a,.hc-mail a{color:inherit;font-weight:700;text-decoration:underline;text-decoration-color:color-mix(in srgb,currentColor 35%,transparent);text-underline-offset:3px;white-space:nowrap}
+.st-mail{margin-top:10px!important;font-size:15px;opacity:.85}
+.hc-mail{margin-top:14px!important;font-size:14px;opacity:.8}

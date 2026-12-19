@@ -298,6 +298,7 @@ export function StandardsPage({ lang }: { lang: Lang }) {
           <div>
             <h2>{tx(lang, "Standartning toʻliq matni")}</h2>
             <p>PDF · v1.0, 2026 · {tx(lang, "Mezonlar, tekshiruv tartibi va hujjatlar roʻyxati")}</p>
+            <p className="st-mail">{tx(lang, "Baholash va sertifikat boʻyicha:")} <a href={`mailto:${dl(lang).CONTACT.cert}`}>{dl(lang).CONTACT.cert}</a></p>
           </div>
           <div className="st-cb">
             <ApplyButton className="pill pd" source={tx(lang, "Standart PDF")} title={tx(lang, "Franshiza standarti v1.0")} gate="standart">{t(lang, "dlPdf")}</ApplyButton>
