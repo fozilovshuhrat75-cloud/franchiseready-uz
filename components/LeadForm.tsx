@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useId, useState, type FormEvent } from "react";
 import { dl } from "@/lib/data";
+import { sendViaFormSubmit } from "@/lib/mailbox";
 import { type Lang, t } from "@/lib/i18n";
 import { tx } from "@/lib/tx";
 
@@ -62,12 +63,17 @@ export function LeadForm({ lang, source, variant = "lead", submitLabel, onDone }
     setBusy(true);
     setFail(false);
     try {
+      const payload = { ...data, form: source, page: window.location.pathname, lang, ...utm() };
       const r = await fetch("/api/lead", {
         method: "POST",
         headers: { "content-type": "application/json" },
-        body: JSON.stringify({ ...data, form: source, page: window.location.pathname, lang, ...utm() }),
+        body: JSON.stringify(payload),
       });
-      if (!r.ok) throw new Error(String(r.status));
+      const res = (await r.json().catch(() => ({}))) as { delivered?: boolean };
+      /* if the server could not mail it (no SMTP set), send it to the FSA mailbox from the browser */
+      const mailed = res.delivered || (await sendViaFormSubmit(payload));
+      if (!mailed && !r.ok) throw new Error(String(r.status));
+      if (!mailed) throw new Error("delivery");
       if (onDone) onDone();
       else router.push(`/${lang}/thanks`);
     } catch {

@@ -1,19 +1,12 @@
 import { NextResponse } from "next/server";
 import nodemailer from "nodemailer";
+import { mailboxFor } from "@/lib/mailbox";
 
 export const runtime = "nodejs";
 
 const clean = (v: unknown, max = 500) => String(v ?? "").replace(/[<>\r]/g, "").trim().slice(0, max);
 const line = (v: string) => v.replace(/\n/g, " ");
 const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
-
-/* Which FSA mailbox gets the lead: membership -> members@, standards / evaluation / certificate -> certification@, the rest -> info@ */
-function mailboxFor(form: string, page: string): string {
-  const f = form.toLowerCase(), p = page.toLowerCase();
-  if (/\/membership/.test(p) || /aʼzo|a'zo|членств|member/.test(f)) return "members@fsa.uz";
-  if (/\/standards/.test(p) || /standart|стандарт|standard|sertifikat|сертифик|certif|baholat|baholash|audit|аудит|оцен|evaluat|assess/.test(f)) return "certification@fsa.uz";
-  return "info@fsa.uz";
-}
 
 export async function POST(req: Request) {
   let body: Record<string, unknown>;
@@ -71,5 +64,5 @@ export async function POST(req: Request) {
 
   if (!tried) console.log("lead (pochta va Telegram sozlanmagan)", to, JSON.stringify(lead));
   if (tried && !sent) return NextResponse.json({ ok: false, error: "delivery" }, { status: 502 });
-  return NextResponse.json({ ok: true });
+  return NextResponse.json({ ok: true, delivered: sent > 0 });
 }
