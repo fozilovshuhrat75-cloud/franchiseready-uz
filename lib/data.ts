@@ -166,7 +166,7 @@ export const QUIZ: [string, [string, number][]][] = [
 ];
 
 /** inFran website: bek asked the About-page inFran mention to link there (2026-12-18). Confirm the exact address with bek. */
-export const INFRAN_URL = "https://t.me/inFran_officiall";
+export const INFRAN_URL = "https://in-fran.com";
 
 export const CONTACT = {
   phone: "+998 71 555-00-00",
