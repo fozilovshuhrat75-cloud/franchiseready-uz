@@ -29,6 +29,8 @@ export async function sendViaFormSubmit(data: Record<string, string>): Promise<b
       body: JSON.stringify(body), signal: ctl.signal,
     });
     clearTimeout(tm);
-    return r.ok;
+    if (!r.ok) return false;
+    const j = (await r.json().catch(() => ({}))) as { success?: string | boolean };
+    return String(j.success) === "true";
   } catch { return false; }
 }
