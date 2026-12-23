@@ -251,6 +251,7 @@ export default async function Home({ params }: { params: Promise<{ lang: Lang }>
             <dl className="cl-list">
               <div><dt>{tx(lang, "Telefon")}</dt><dd><a href={dl(lang).CONTACT.phoneHref}>{dl(lang).CONTACT.phone}</a></dd></div>
               <div><dt>Telegram</dt><dd><a href={dl(lang).CONTACT.telegramHref}>{dl(lang).CONTACT.telegram}</a></dd></div>
+              <div><dt>Instagram</dt><dd><a href={dl(lang).CONTACT.instagramHref} target="_blank" rel="noopener noreferrer">{dl(lang).CONTACT.instagram}</a></dd></div>
             </dl>
           </div>
           <div className="fbox"><LeadForm lang={lang} source={tx(lang, "Bosh sahifa")} /></div>

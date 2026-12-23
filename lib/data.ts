@@ -175,11 +175,14 @@ export const CONTACT = {
   cert: "certification@fsa.uz",
   telegram: "@fsa_uz",
   telegramHref: "https://t.me/fsa_uz",
+  instagram: "@fsa_uzbekistan",
+  instagramHref: "https://www.instagram.com/fsa_uzbekistan/",
   hours: "Du–Ju, 9:00–18:00",
   social: [
     ["Telegram", "TG", "https://t.me/fsa_uz"],
-    // Add FSA's real accounts here when bek sends them (only real profile links, never bare homepages):
-    // ["Instagram", "IG", "https://instagram.com/<handle>"], ["YouTube", "YT", "https://youtube.com/@<handle>"],
+    ["Instagram", "IG", "https://www.instagram.com/fsa_uzbekistan/"], // bek 2026-12-23
+    // Add FSA's other real accounts here when bek sends them (only real profile links, never bare homepages):
+    // ["YouTube", "YT", "https://youtube.com/@<handle>"],
     // ["LinkedIn", "in", "https://linkedin.com/company/<handle>"], ["Facebook", "FB", "https://facebook.com/<handle>"],
   ] as [string, string, string][],
 };

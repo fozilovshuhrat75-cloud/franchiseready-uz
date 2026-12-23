@@ -270,6 +270,7 @@ export function ContactPage({ lang }: { lang: Lang }) {
             <p className="ip-lead">{tx(lang, "Savolingiz boʻlsa — qoʻngʻiroq qiling, Telegramga yozing yoki formani toʻldiring.")}</p>
             <div className="ip-btns">
               <a className="pill pw" href={C.telegramHref} target="_blank" rel="noopener noreferrer">{tx(lang, "Telegramga yozish")}<span aria-hidden="true">↗</span></a>
+              <a className="pill pg" href={C.instagramHref} target="_blank" rel="noopener noreferrer">Instagram<span aria-hidden="true">↗</span></a>
               <a className="pill pg" href="#form">{tx(lang, "Murojaat yuborish")}</a>
             </div>
           </div>
