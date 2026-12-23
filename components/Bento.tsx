@@ -31,7 +31,7 @@ function Tile({ cls, kick, title, href, cta, children, i }: { cls: string; kick:
   );
 }
 
-function MiniRadar({ v, avg }: { v: number[]; avg: number[] }) {
+function MiniRadar({ v, avg }: { v: number[]; avg?: number[] }) {
   const n = v.length, c = 80, R = 62;
   const pt = (k: number, s: number) => {
     const a = (Math.PI * 2 * k) / n - Math.PI / 2;
@@ -41,7 +41,7 @@ function MiniRadar({ v, avg }: { v: number[]; avg: number[] }) {
     <svg viewBox="0 0 160 160" className="bt-rad" aria-hidden="true">
       {[0.33, 0.66, 1].map((s) => <polygon key={s} points={v.map((_, k) => pt(k, s)).join(" ")} className="gridl" />)}
       {v.map((_, k) => <line key={k} x1={c} y1={c} x2={pt(k, 1).split(",")[0]} y2={pt(k, 1).split(",")[1]} className="gridl" />)}
-      <polygon points={avg.map((s, k) => pt(k, s)).join(" ")} className="avg" />
+      {avg && <polygon points={avg.map((s, k) => pt(k, s)).join(" ")} className="avg" />}
       <polygon points={v.map((s, k) => pt(k, s)).join(" ")} className="brand" />
       {v.map((s, k) => { const [x, y] = pt(k, s).split(","); return <circle key={k} cx={x} cy={y} r="2.6" className="dot" />; })}
     </svg>
@@ -50,11 +50,10 @@ function MiniRadar({ v, avg }: { v: number[]; avg: number[] }) {
 
 export function Bento({ lang }: { lang: Lang }) {
   const D = dl(lang);
-  const top = D.FRANCHISES.slice().sort((a, b) => b.sc - a.sc).slice(0, 7);
-  const lead = top[0];
   const W = D.CRIT.map((c) => c.w);
-  const norm = (cs: number[]) => cs.map((x, i) => x / W[i]);
-  const avg = W.map((_, i) => D.FRANCHISES.reduce((a, f) => a + f.cs[i] / W[i], 0) / D.FRANCHISES.length);
+  const wmax = Math.max(...W);
+  const LV = D.LEVELS;
+  const TOP = [100, 84, 69, 49];
   const [ref, seen] = useSeen<HTMLDivElement>();
 
   // live payback demo
@@ -74,25 +73,25 @@ export function Bento({ lang }: { lang: Lang }) {
         </div>
 
         <div ref={ref} className={`bento${seen ? " on" : ""}`}>
-          <Tile cls="b-rank" i={0} kick={tx(lang, "Reyting")} title={tx(lang, "Eng yuqori ball olgan franshizalar")} href={`/${lang}/rating`} cta={tx(lang, "Toʻliq reyting")}>
-            <ol className="bt-lb">
-              {top.map((f, k) => (
-                <li key={f.id} className={`g${f.gk}`} style={{ ["--d" as string]: k }}>
-                  <Link href={`/${lang}/rating/${f.id}`}>
+          <Tile cls="b-rank" i={0} kick={tx(lang, "Reyting")} title={tx(lang, "Daraja ballga qarab beriladi")} href={`/${lang}/rating`} cta={tx(lang, "Reyting haqida")}>
+            <ol className="bt-lb bt-lv">
+              {LV.map((l, k) => (
+                <li key={l.g} className={`g${"ABCX"[k]}`} style={{ ["--d" as string]: k }}>
+                  <Link href={`/${lang}/standards`}>
                     <span className="n">{k + 1}</span>
-                    <span className="bl">{f.ini}</span>
-                    <span className="nm"><b>{f.n}</b><small>{f.s}</small></span>
-                    <span className="lbar"><i style={{ width: `${f.sc}%` }} /></span>
-                    <span className={`sc g${f.gk}`}>{f.sc}</span>
+                    <span className="bl">{l.g === "—" ? "—" : l.g.replace("MOS-", "")}</span>
+                    <span className="nm"><b>{l.g === "—" ? l.n : `${l.g} · ${l.n}`}</b><small>{l.r}</small></span>
+                    <span className="lbar"><i style={{ width: `${TOP[k]}%` }} /></span>
+                    <span className={`sc g${"ABCX"[k]}`}>{l.r.split("–")[0]}+</span>
                   </Link>
                 </li>
               ))}
             </ol>
           </Tile>
 
-          <Tile cls="b-rad" i={1} kick={tx(lang, "Brend profili")} title={tx(lang, "10 mezon, bir qarashda")} href={`/${lang}/rating/${lead.id}`} cta={lead.n}>
-            <MiniRadar v={norm(lead.cs)} avg={avg} />
-            <div className="bt-leg"><span><i className="o" />{lead.n}</span><span><i />{tx(lang, "Soha oʻrtachasi")}</span></div>
+          <Tile cls="b-rad" i={1} kick={tx(lang, "Standart")} title={tx(lang, "10 mezon, bir qarashda")} href={`/${lang}/standards`} cta={tx(lang, "10 mezonni koʻrish")}>
+            <MiniRadar v={W.map((w) => w / wmax)} />
+            <div className="bt-leg"><span><i className="o" />{tx(lang, "Har bir mezonning ulushi")}</span></div>
           </Tile>
 
           <Tile cls="b-roi" i={2} kick={tx(lang, "Kalkulyator")} title={tx(lang, "Pulingiz qancha vaqtda qaytadi?")} href={`/${lang}/check`} cta={tx(lang, "Toʻliq hisob-kitob")}>
@@ -106,14 +105,14 @@ export function Bento({ lang }: { lang: Lang }) {
             </div>
           </Tile>
 
-          <Tile cls="b-cert" i={3} kick={tx(lang, "Sertifikat")} title={tx(lang, "Bir bosishda tekshiriladi")} href={`/${lang}/rating/${lead.id}`} cta={tx(lang, "Sertifikatni tekshirish")}>
+          <Tile cls="b-cert" i={3} kick={tx(lang, "Sertifikat")} title={tx(lang, "Bir bosishda tekshiriladi")} href={`/${lang}/standards`} cta={tx(lang, "Sertifikat haqida")}>
             <div className="bt-cert">
               <div className="cc">
-                <span className="cc-g">{lead.g}</span>
+                <span className="cc-g">MOS-F1</span>
                 <span className="cc-t">FSA · {tx(lang, "Sertifikat")}</span>
-                <b>{lead.n}</b>
-                <span className="cc-no">{lead.no}</span>
-                <span className="cc-ok"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5 9-10" /></svg>{tx(lang, "Haqiqiy")} · {lead.v}</span>
+                <b>{tx(lang, "Sizning brendingiz")}</b>
+                <span className="cc-no">FSA · {tx(lang, "reyestr raqami")}</span>
+                <span className="cc-ok"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5 9-10" /></svg>{tx(lang, "Reyestrda tekshiriladi")}</span>
                 <i className="shine" />
               </div>
             </div>

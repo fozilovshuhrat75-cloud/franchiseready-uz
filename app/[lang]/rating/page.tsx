@@ -1,7 +1,5 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Suspense } from "react";
-import { Catalog, RatingStats } from "@/components/Rating";
 import { ApplyButton } from "@/components/Apply";
 import { PageHead } from "@/components/ui";
 import { dl } from "@/lib/data";
@@ -24,13 +22,29 @@ export default async function RatingPage({ params }: { params: Promise<{ lang: L
   const L = dl(lang).LEVELS;
   return (
     <>
-      <PageHead cls="rk-h" lang={lang} title={t(lang, "rating")} lead={tx(lang, "Oʻzbekiston franshizalari mustaqil baholangan: ball qancha yuqori boʻlsa, franshiza shuncha ishonchli. Oʻzingizga mosini tanlang va brend sahifasida batafsil koʻring.")}>
-        <RatingStats lang={lang} />
-      </PageHead>
+      <PageHead cls="rk-h" lang={lang} title={t(lang, "rating")} lead={tx(lang, "Bu yerda FSA mustaqil baholashidan oʻtgan franshizalar eʼlon qilinadi: ball qancha yuqori boʻlsa, franshiza shuncha ishonchli.")} />
       <section className="band rk-band">
         <div className="w">
-          <Suspense><Catalog lang={lang} /></Suspense>
-          <p className="rk-note">{t(lang, "sample")}{tx(lang, ": brendlar va ballar shartli, haqiqiy reyting emas.")}</p>
+          <div className="rk-empty">
+            <div className="rk-e-l">
+              <span className="rk-e-k"><i />{tx(lang, "Reyting shakllanmoqda")}</span>
+              <h2>{tx(lang, "Birinchi natijalar shu yerda eʼlon qilinadi")}</h2>
+              <p>{tx(lang, "Reytingga faqat FSA baholashidan haqiqatan oʻtgan brendlar kiradi. Har bir natija franchayzor roziligi bilan eʼlon qilinadi: ball, daraja va asosiy raqamlar.")}</p>
+              <div className="rk-e-b">
+                <ApplyButton className="btn b1 arrow" source={tx("uz", "Reyting sahifasi")} title={tx(lang, "Brendni baholash")}>{tx(lang, "Brendimni baholatish")}</ApplyButton>
+                <Link className="btn b2" href={`/${lang}/check`}>{tx(lang, "Franshizani tekshirish")}</Link>
+              </div>
+            </div>
+            <ol className="rk-e-s">
+              {[
+                [tx(lang, "Ariza"), tx(lang, "Franchayzor baholashga ariza qoldiradi")],
+                [tx(lang, "Baholash"), tx(lang, "Hujjatlar, moliya va joyida audit: 10 mezon, 100 ball")],
+                [tx(lang, "Eʼlon"), tx(lang, "Ball va daraja franchayzor roziligi bilan reytingga chiqadi")],
+              ].map(([h, p], i) => (
+                <li key={h}><em>{String(i + 1).padStart(2, "0")}</em><div><b>{h}</b><small>{p}</small></div></li>
+              ))}
+            </ol>
+          </div>
         </div>
       </section>
       <section className="band rk-how">
@@ -49,13 +63,12 @@ export default async function RatingPage({ params }: { params: Promise<{ lang: L
                 <b>{l.n}</b>
                 <small>{l.r}</small>
                 <p>{l.d}</p>
-                <Link href={`/${lang}/rating?g=${GK[i]}`}>{tx(lang, "Bu darajadagilar →")}</Link>
               </li>
             ))}
           </ol>
           <div className="rk-cta">
             <div>
-              <h3>{tx(lang, "Brendingiz reytingda yoʻqmi?")}</h3>
+              <h3>{tx(lang, "Reytingga birinchilardan boʻlib kiring")}</h3>
               <p>{tx(lang, "Baholashdan oʻting — franchayzilar sizni ball va daraja orqali topadi.")}</p>
             </div>
             <ApplyButton source={tx(lang, "Reyting sahifasi")} title={tx(lang, "Brendni baholash")}>{tx(lang, "Brendimni baholatish")} →</ApplyButton>

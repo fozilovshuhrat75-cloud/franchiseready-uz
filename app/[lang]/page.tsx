@@ -1,8 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ApplyButton } from "@/components/Apply";
-import { HeroSearch } from "@/components/Client";
-import { Bento, Marquee } from "@/components/Bento";
+import { Bento } from "@/components/Bento";
 import { LeadForm } from "@/components/LeadForm";
 import { CertCheck, Gauge } from "@/components/Extras";
 import { Logo } from "@/components/Logo";
@@ -13,8 +12,8 @@ import "../fix14.css";
 import "../fix15.css";
 import { media } from "@/lib/media";
 import "../fix4.css";
-import { Icon, JsonLd, Note, PostCard, Ring, TrnNotice } from "@/components/ui";
-import { INFRAN_URL, usd, dl } from "@/lib/data";
+import { Icon, JsonLd, Note, PostCard, TrnNotice } from "@/components/ui";
+import { INFRAN_URL, dl } from "@/lib/data";
 import { type Lang, t } from "@/lib/i18n";
 import { loc, tx } from "@/lib/tx";
 
@@ -37,7 +36,6 @@ const FAQ: [string, string][] = [
 
 export default async function Home({ params }: { params: Promise<{ lang: Lang }> }) {
   const { lang } = await params;
-  const certified = dl(lang).FRANCHISES.filter((f) => f.g !== "—").length;
   return (
     <>
       <TrnNotice lang={lang} />
@@ -63,32 +61,25 @@ export default async function Home({ params }: { params: Promise<{ lang: Lang }>
           </div>
           <h1 id="hx-h">{(() => { const w = t(lang, "heroT").split(" "); return <>{w.slice(0, -2).join(" ")} <em>{w.slice(-2).join(" ")}</em></>; })()}</h1>
           <p className="lead">{t(lang, "heroL")}</p>
-          <HeroSearch lang={lang} />
           <div className="hx-cta">
             <Link className="pill pw" href={`/${lang}/check`}>{tx(lang, "Franshizani tekshirish")}<span aria-hidden="true">↗</span></Link>
             <Link className="pill pg" href={`/${lang}/services`}>{tx(lang, "Brendimni baholatish")}</Link>
           </div>
-          <div className="qchips">
-            {dl(lang).SECTORS.slice(0, 4).map((x) => <Link key={x} href={`/${lang}/rating?s=${encodeURIComponent(x)}`}>{x}</Link>)}
-            <Link href={`/${lang}/rating?inv=20`}>{tx(lang, "$20 minggacha")}</Link>
-          </div>
         </div>
-        <div className="hx-float f1" aria-hidden="true"><b className="fi">★</b><span>{tx(lang, "Reytingda")}<strong>{dl(lang).FRANCHISES.length} {{ uz: "brend", ru: "брендов", en: "brands" }[lang]}</strong></span></div>
+        <div className="hx-float f1" aria-hidden="true"><b className="fi">★</b><span>{tx(lang, "Metodika")}<strong>{tx(lang, "Ochiq va mustaqil")}</strong></span></div>
         <div className="hx-float f2" aria-hidden="true"><b className="fi">✓</b><span>{tx(lang, "Sertifikat")}<strong>MOS-F1 · F2 · F3</strong></span></div>
       </section>
 
-      <section className="w hx-sheet" aria-label={tx(lang, "Franshiza reytingi: eng yuqori ball olgan brendlar")}>
+      <section className="w hx-sheet hx-lv" aria-label={tx(lang, "MOS-F darajalari")}>
         <div className="hs-head">
-          <div className="hs-t"><Logo height={16} /><span>{tx(lang, "Reyting ·")} {dl(lang).RESEARCH.year}</span></div>
-          <Link className="lnk" href={`/${lang}/rating`}>{tx(lang, "Toʻliq reyting →")}</Link>
+          <div className="hs-t"><Logo height={16} /><span>{tx(lang, "MOS-F darajalari")}</span></div>
+          <Link className="lnk" href={`/${lang}/rating`}>{tx(lang, "Reyting haqida →")}</Link>
         </div>
         <div className="hs-row">
-          {dl(lang).FRANCHISES.slice(0, 5).map((f, i) => (
-            <Link className="hs-it" key={f.id} href={`/${lang}/rating/${f.id}`}>
-              <span className="rk">{String(i + 1).padStart(2, "0")}</span>
-              <span className="blogo">{f.ini}</span>
-              <span className="hs-n"><b>{f.n}</b><small>{f.s}</small></span>
-              <Ring f={f} />
+          {dl(lang).LEVELS.map((l, i) => (
+            <Link className={`hs-it hs-l g${"ABCX"[i]}`} key={l.g} href={`/${lang}/standards`}>
+              <span className="hs-lg">{l.g === "—" ? "—" : l.g.replace("MOS-", "")}</span>
+              <span className="hs-n"><b>{l.g === "—" ? l.n : `${l.g} · ${l.n}`}</b><small>{l.r} · {l.term === "—" ? tx(lang, "sertifikat berilmaydi") : `${tx(lang, "sertifikat")} ${l.term}`}</small></span>
             </Link>
           ))}
         </div>
@@ -126,22 +117,14 @@ export default async function Home({ params }: { params: Promise<{ lang: Lang }>
         </div>
       </section>
 
-      <div className="tick" aria-hidden="true">
-        <div className="tick-in">
-          {[...dl(lang).FRANCHISES, ...dl(lang).FRANCHISES].map((f, i) => (
-            <span key={i}><b>{f.n}</b><em>{f.sc}</em><i className={`gr g${f.gk}`}>{f.g}</i></span>
-          ))}
-        </div>
-      </div>
-
       <section className="w" aria-label={tx(lang, "FSA raqamlarda")}>
         <div className="stats">
-          <div className="stat"><b>{dl(lang).FRANCHISES.length}</b><span>{tx(lang, "baholangan franshiza")}</span></div>
-          <div className="stat"><b>{certified}</b><span>{tx(lang, "sertifikatlangan brend")}</span></div>
+          <div className="stat"><b>159+</b><span>{tx(lang, "franshiza bilan ishlaydigan brend")}</span></div>
           <div className="stat"><b>10</b><span>{tx(lang, "ochiq baholash mezoni")}</span></div>
           <div className="stat"><b>100</b><span>{tx(lang, "ballik shkala")}</span></div>
+          <div className="stat"><b>3</b><span>{tx(lang, "sertifikat darajasi: MOS-F1, F2, F3")}</span></div>
         </div>
-        <Note>{t(lang, "sample")}{tx(lang, ": brendlar va ballar shartli, haqiqiy reyting emas.")}</Note>
+        <Note>{tx(lang, "FSA tadqiqoti, dekabr 2026")}</Note>
       </section>
 
       <Manifest
@@ -202,12 +185,6 @@ export default async function Home({ params }: { params: Promise<{ lang: Lang }>
         </div>
       </section>
 
-      <Marquee label={tx(lang, "Hamkorlar va reytingdagi brendlar")} items={[
-        { n: "inFran", img: "/img/infran-logo.webp", w: 1338, h: 444 }, { n: "Choyxona Plus", k: "cup", st: "s-b" }, { n: "Gul Beauty", k: "flower", st: "s-l" },
-        { n: "Bilim Lab", k: "flask", st: "s-m" }, { n: "IFA", img: "/img/ifa-logo.webp", w: 272, h: 82 }, { n: "FitZone", k: "bolt", st: "s-i s-up" },
-        { n: "Somsa House", k: "house", st: "s-b" }, { n: "Kids English", k: "bubble", st: "s-r" }, { n: "Toza Servis", k: "drop", st: "s-l" },
-        { n: "Lavash Express", k: "wrap", st: "s-i" }, { n: "Non Market", k: "wheat", st: "s-m s-up" }, { n: "Smart Robotics", k: "robot", st: "s-mono" },
-      ]} />
 
       <section className="band soft">
         <div className="w">

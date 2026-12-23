@@ -98,7 +98,8 @@ export function StandardsPage({ lang }: { lang: Lang }) {
   const D = dl(lang);
   const CRIT = D.CRIT;
   const LV = D.LEVELS;
-  const sample = D.FRANCHISES.find((f) => f.id === "choyxona-plus") ?? D.FRANCHISES[0];
+  /* illustrative score report form (no real or sample brand behind it) */
+  const sample = { n: tx(lang, "Brend nomi"), no: "FSA-0000-000", v: "—", cs: [10, 14, 13, 9, 9, 9, 9, 9, 4, 5], sc: 91, g: "MOS-F1" };
   const [hRef, hOn] = useSeen<HTMLDivElement>(0.1);
   const [wRef, wOn] = useSeen<HTMLDivElement>();
   const [pRef, pOn] = useSeen<HTMLDivElement>();
@@ -239,7 +240,7 @@ export function StandardsPage({ lang }: { lang: Lang }) {
               <li>{tx(lang, "Raqam orqali reyestrda tekshiriladi")}</li>
               <li>{tx(lang, "Amal qilish muddati yozilgan")}</li>
             </ul>
-            <Link className="pill pw" href={`/${lang}/rating/${sample.id}`}>{tx(lang, "Namuna brend sahifasi")}<span aria-hidden="true">↗</span></Link>
+            <Link className="pill pw" href={`/${lang}/rating`}>{tx(lang, "Reyting haqida")}<span aria-hidden="true">↗</span></Link>
           </div>
           <div className={`st-rep${rOn ? " on" : ""}`} ref={rRef}>
             <div className="st-rh"><Logo height={22} /><span>Franchise Score Report</span></div>
@@ -260,7 +261,7 @@ export function StandardsPage({ lang }: { lang: Lang }) {
               <svg className="st-sg" viewBox="0 0 160 40" aria-hidden="true"><path className="dr" pathLength={1} d="M6 30c10-16 20-18 20-6s-4 14 6 6 12-18 18-10-2 11 7 7 13-11 19-5 6 8 16 2 14-5 22-1 14 2 22-4" /></svg>
               <div className="st-stamp" aria-label={`${tx(lang, "Daraja")} ${sample.g}`}><b>{sample.g.replace("MOS-", "")}</b><small>MOS-F</small></div>
             </div>
-            <p className="st-note">{tx(lang, "Namuna: reytingdagi sinov maʼlumotlari asosida.")}</p>
+            <p className="st-note">{tx(lang, "Natija varaqasi shakli. Raqamlar tushunarli boʻlishi uchun misol sifatida berilgan.")}</p>
           </div>
         </div>
       </section>

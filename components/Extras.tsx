@@ -84,15 +84,15 @@ export function CertCheck({ lang }: { lang: Lang }) {
   const r = useRouter();
   const [q, setQ] = useState("");
   const all = dl(lang).FRANCHISES;
-  const ex = all.find((f) => f.gk === "A") ?? all[0];
+  const ex = all.find((f) => f.gk === "A") ?? all[0]; // undefined while the registry is empty
   const k = q.trim().toLowerCase();
   const hit = k ? all.find((f) => f.no.toLowerCase() === k || f.n.toLowerCase().includes(k) || f.no.toLowerCase().includes(k)) : undefined;
   const f = k ? hit : ex;
   const go = (e: FormEvent) => {
     e.preventDefault();
-    r.push(hit ? `/${lang}/rating/${hit.id}` : `/${lang}/rating${k ? "?q=" + encodeURIComponent(q.trim()) : ""}`);
+    if (hit) r.push(`/${lang}/rating/${hit.id}`);
   };
-  const tries = [all[0]?.n, all.find((x) => x.gk === "X")?.n, ex.no].filter(Boolean) as string[];
+  const tries = [all[0]?.n, all.find((x) => x.gk === "X")?.n, ex?.no].filter(Boolean) as string[];
   const ok = f && f.gk !== "X";
   return (
     <div className="hc-in">
@@ -103,13 +103,15 @@ export function CertCheck({ lang }: { lang: Lang }) {
         <form className="hc-form" role="search" onSubmit={go}>
           <label className="sr" htmlFor="cq">{tx(lang, "Brend nomi yoki sertifikat raqami")}</label>
           <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.6-3.6" /></svg>
-          <input id="cq" value={q} onChange={(e) => setQ(e.target.value)} placeholder={`${tx(lang, "Brend yoki")} ${ex.no}`} autoComplete="off" spellCheck={false} />
+          <input id="cq" value={q} onChange={(e) => setQ(e.target.value)} placeholder={ex ? `${tx(lang, "Brend yoki")} ${ex.no}` : tx(lang, "Brend nomi yoki sertifikat raqami")} autoComplete="off" spellCheck={false} />
           <button className="btn b1 arrow" type="submit">{tx(lang, "Tekshirish")}</button>
         </form>
-        <div className="hc-try">
-          <span>{tx(lang, "Sinab koʻring:")}</span>
-          {tries.map((t) => <button key={t} type="button" onClick={() => setQ(t)}>{t}</button>)}
-        </div>
+        {tries.length > 0 && (
+          <div className="hc-try">
+            <span>{tx(lang, "Sinab koʻring:")}</span>
+            {tries.map((t) => <button key={t} type="button" onClick={() => setQ(t)}>{t}</button>)}
+          </div>
+        )}
         <p className="hc-mail">{tx(lang, "Sertifikat boʻyicha savollar:")} <a href={`mailto:${dl(lang).CONTACT.cert}`}>{dl(lang).CONTACT.cert}</a></p>
       </div>
       <div className="hc-r" aria-live="polite">
@@ -131,6 +133,13 @@ export function CertCheck({ lang }: { lang: Lang }) {
             </dl>
             <span className="hc-more">{tx(lang, "Brend sahifasini ochish →")}</span>
           </Link>
+        ) : !k ? (
+          <div className="hc-card none">
+            <div className="hc-top"><span className="hc-lbl">{tx(lang, "FSA reyestri")}</span><span className="hc-st">{tx(lang, "Ochiq reyestr")}</span></div>
+            <b className="hc-nf">{tx(lang, "Sertifikat olgan brendlar shu yerda eʼlon qilinadi")}</b>
+            <p>{tx(lang, "Brend reyestrda topilmasa, demak u FSA mustaqil baholashidan oʻtmagan. Pul tikishdan oldin 2 daqiqalik bepul testdan oʻting.")}</p>
+            <Link className="btn b1 arrow" href={`/${lang}/check`}>{tx(lang, "Bepul testni boshlash")}</Link>
+          </div>
         ) : (
           <div className="hc-card none">
             <div className="hc-top"><span className="hc-lbl">{tx(lang, "FSA reyestri")}</span><span className="hc-st no">{tx(lang, "Topilmadi")}</span></div>

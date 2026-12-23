@@ -1,0 +1,32 @@
+/* 2026-12-23: sample brands removed (bek). Home hero sheet shows MOS-F levels; rating page shows an honest empty state. */
+.hx-lv .hs-row{grid-template-columns:repeat(4,minmax(0,1fr))}
+.hx-lv .hs-it.hs-l{grid-template-columns:auto minmax(0,1fr);grid-template-areas:"lg name";row-gap:0;column-gap:14px}
+.hx-lv .hs-lg{grid-area:lg;width:48px;height:48px;border-radius:14px;display:grid;place-items:center;font-weight:800;font-size:17px;letter-spacing:-.01em;background:var(--lc);color:var(--lt)}
+.hx-lv .gA{--lc:#ff5200;--lt:#171717}.hx-lv .gB{--lc:#333dec;--lt:#fff}.hx-lv .gC{--lc:#ffc627;--lt:#171717}.hx-lv .gX{--lc:#ececea;--lt:#6b6b66}
+.hx-lv .hs-n b{font-size:15px}.hx-lv .hs-n small{white-space:normal;line-height:1.35;margin-top:2px}
+@media(max-width:1100px){.hx-lv .hs-row{grid-template-columns:repeat(2,minmax(0,1fr))}.hx-lv .hs-it:nth-child(n+4){display:grid}}
+@media(max-width:700px){.hx-lv .hs-row{grid-template-columns:minmax(0,1fr)}.hx-lv .hs-it.hs-l{grid-template-columns:auto minmax(0,1fr);grid-template-areas:"lg name"}}
+
+.rk-empty{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:center;background:var(--card);border:1px solid var(--line);border-radius:28px;padding:clamp(24px,4vw,56px)}
+.rk-e-k{display:inline-flex;align-items:center;gap:10px;font-size:13px;font-weight:700;color:var(--mut);letter-spacing:.02em}
+.rk-e-k i{width:8px;height:8px;border-radius:50%;background:#ffc627;box-shadow:0 0 0 4px rgba(255,198,39,.22)}
+.rk-empty h2{font-size:clamp(26px,3vw,40px);line-height:1.12;margin:14px 0 12px;letter-spacing:-.02em}
+.rk-empty p{color:var(--mut);font-size:17px;line-height:1.6;max-width:56ch;margin:0}
+.rk-e-b{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.rk-e-s{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.rk-e-s li{display:flex;gap:16px;align-items:flex-start;padding:18px 20px;border-radius:18px;background:var(--soft);border:1px solid var(--line)}
+.rk-e-s em{flex:none;font-style:normal;font-weight:800;font-size:13px;border-radius:10px;padding:7px 9px;line-height:1;background:#ff5200;color:#171717}
+.rk-e-s li:nth-child(2) em{background:#333dec;color:#fff}.rk-e-s li:nth-child(3) em{background:#ffc627;color:#171717}
+.rk-e-s b{display:block;font-size:16px;margin-bottom:3px}.rk-e-s small{color:var(--mut);font-size:14px;line-height:1.45}
+@media(max-width:900px){.rk-empty{grid-template-columns:minmax(0,1fr)}}
+
+/* Bento "Reyting" tile now lists the 4 MOS-F levels; rows fill the tall tile */
+:root .b-rank .bt-ui{justify-content:stretch}
+:root .bt-lv{flex:1;grid-auto-rows:1fr;gap:10px}
+:root .bt-lv a{height:100%;padding:14px 18px}
+:root .bt-lv .bl{width:48px;height:48px;font-size:16px}
+:root .bt-lv li.gA .bl{background:#ff5200;color:#171717}:root .bt-lv li.gB .bl{background:#333dec;color:#fff}:root .bt-lv li.gC .bl{background:#ffc627;color:#171717}
+:root .bt-lv li.gX .lbar i{background:linear-gradient(90deg,#4a4a47,#8a8a85)}:root .bt-lv .sc.gX{color:#a3a39d}
+:root .bt-lv .nm b{font-size:17px}:root .bt-lv .nm small{font-size:14px}
+:root .bt-lv li:first-child .n{color:var(--bmut)}
+@media(max-width:1000px){:root .bt-lv{grid-auto-rows:auto}}

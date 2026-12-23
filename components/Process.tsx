@@ -71,9 +71,9 @@ function Visual({ k, lang }: { k: number; lang: Lang }) {
       <div className="cc">
         <span className="cc-g">MOS-F1</span>
         <span className="cc-t">FSA · {tx(lang, "Sertifikat")}</span>
-        <b>Choyxona Plus</b>
-        <span className="cc-no">FSA-2026-001</span>
-        <span className="cc-ok"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5 9-10" /></svg>{tx(lang, "Haqiqiy")} · 2028-11</span>
+        <b>{tx(lang, "Sizning brendingiz")}</b>
+        <span className="cc-no">FSA · {tx(lang, "reyestr raqami")}</span>
+        <span className="cc-ok"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5 9-10" /></svg>{tx(lang, "Reyestrda tekshiriladi")}</span>
         <i className="shine" />
       </div>
       <p className="pv-note">{tx(lang, "Franchayzi sertifikatni raqami boʻyicha bir bosishda tekshiradi.")}</p>

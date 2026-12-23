@@ -33,19 +33,9 @@ type RawFranchise = {
 
 export type Franchise = RawFranchise & { sc: number; g: string; gk: "A" | "B" | "C" | "X"; gr: number; ini: string };
 
-const RAW: RawFranchise[] = [
-  { id: "choyxona-plus", n: "Choyxona Plus", s: "Umumiy ovqatlanish", c: "Toshkent", y: 2017, inv: [45, 80], fee: 8, roy: "5%", pay: 18, loc: 24, lp: 17, cl: 1, cs: [10, 14, 13, 9, 9, 9, 9, 9, 4, 5], no: "FSA-2026-001", v: "2028-11" },
-  { id: "gul-beauty", n: "Gul Beauty", s: "Goʻzallik va sogʻliq", c: "Buxoro", y: 2019, inv: [20, 35], fee: 4, roy: "4%", pay: 16, loc: 15, lp: 10, cl: 0, cs: [10, 13, 12, 9, 9, 9, 9, 8, 5, 4], no: "FSA-2026-006", v: "2028-12" },
-  { id: "bilim-lab", n: "Bilim Lab", s: "Taʼlim", c: "Toshkent", y: 2018, inv: [15, 30], fee: 5, roy: "7%", pay: 12, loc: 41, lp: 29, cl: 2, cs: [10, 14, 12, 9, 10, 8, 8, 8, 4, 4], no: "FSA-2026-002", v: "2028-11" },
-  { id: "fitzone", n: "FitZone", s: "Goʻzallik va sogʻliq", c: "Toshkent", y: 2020, inv: [60, 120], fee: 10, roy: "6%", pay: 26, loc: 9, lp: 6, cl: 0, cs: [10, 12, 11, 8, 8, 9, 8, 7, 4, 4], no: "FSA-2026-008", v: "2027-12" },
-  { id: "somsa-house", n: "Somsa House", s: "Umumiy ovqatlanish", c: "Samarqand", y: 2016, inv: [25, 40], fee: 5, roy: "4%", pay: 14, loc: 33, lp: 30, cl: 4, cs: [9, 13, 10, 8, 7, 8, 8, 8, 4, 4], no: "FSA-2026-003", v: "2027-11" },
-  { id: "kids-english", n: "Kids English", s: "Taʼlim", c: "Fargʻona", y: 2019, inv: [10, 18], fee: 3, roy: "$200 / oy", pay: 10, loc: 18, lp: 12, cl: 1, cs: [8, 12, 10, 8, 9, 8, 7, 8, 3, 3], no: "FSA-2026-004", v: "2027-11" },
-  { id: "toza-servis", n: "Toza Servis", s: "Xizmatlar", c: "Toshkent", y: 2020, inv: [8, 15], fee: 2, roy: "5%", pay: 9, loc: 11, lp: 7, cl: 1, cs: [10, 11, 9, 7, 8, 8, 7, 8, 2, 2], no: "FSA-2026-005", v: "2027-12" },
-  { id: "lavash-express", n: "Lavash Express", s: "Umumiy ovqatlanish", c: "Andijon", y: 2021, inv: [18, 28], fee: 4, roy: "5%", pay: 15, loc: 7, lp: 4, cl: 1, cs: [8, 9, 8, 6, 6, 7, 7, 7, 3, 3], no: "FSA-2026-009", v: "2027-06" },
-  { id: "non-market", n: "Non Market", s: "Chakana savdo", c: "Namangan", y: 2018, inv: [30, 55], fee: 6, roy: "3%", pay: 22, loc: 12, lp: 11, cl: 3, cs: [9, 10, 8, 6, 6, 6, 7, 6, 3, 2], no: "FSA-2026-007", v: "2027-06" },
-  { id: "smart-robotics", n: "Smart Robotics", s: "Taʼlim", c: "Toshkent", y: 2022, inv: [12, 20], fee: 4, roy: "8%", pay: 14, loc: 5, lp: 2, cl: 0, cs: [5, 8, 6, 5, 7, 6, 5, 6, 2, 1], no: "FSA-2026-010", v: "2027-06" },
-  { id: "burger-point", n: "Burger Point", s: "Umumiy ovqatlanish", c: "Toshkent", y: 2023, inv: [35, 60], fee: 12, roy: "6%", pay: 30, loc: 3, lp: 1, cl: 1, cs: [4, 6, 3, 4, 4, 4, 4, 3, 2, 1], no: "", v: "" },
-];
+/* Rated brands. Sample brands were removed at the client's request (bek, 2026-12-23):
+   only brands that really pass the FSA evaluation (and agree to publish) go here. */
+const RAW: RawFranchise[] = [];
 
 /** FSA levels are named MOS-F1/F2/F3 (bek, 2026-12-18); gk keeps A/B/C/X as the internal key for styles and URL filters */
 export const GRADE_NAME = { A: "MOS-F1", B: "MOS-F2", C: "MOS-F3", X: "—" } as const;
@@ -135,7 +125,6 @@ export function fnum(lang: Lang, n: number, dec = n % 1 ? 1 : 0): string {
 
 export type NewsItem = { s: string; c: "news" | "articles" | "events"; d: string; t: string; x: string; h: number; tm?: string; r?: string; img?: string; v?: number; m?: number };
 export const NEWS: NewsItem[] = [
-  { s: "reyting-dekabr", c: "news", d: "2026-12-14", tm: "18:20", r: "Reyting", img: "cafe-wide", v: 4820, m: 3, t: "Dekabr reytingi: 3 ta brend MOS-F1 darajaga koʻtarildi", x: "Yangi audit natijalari bilan reyting yangilandi: kim oʻsdi, kim tushdi va nima uchun.", h: 22 },
   { s: "royalti-ortacha", c: "articles", d: "2026-12-14", tm: "11:05", r: "Franchayzilarga", img: "counter", v: 2310, m: 6, t: "Royalti qancha boʻlish kerak? Sohalar boʻyicha oʻrtacha koʻrsatkichlar", x: "Umumiy ovqatlanish, taʼlim va xizmatlarda royalti va marketing yigʻimlari taqqoslandi.", h: 30 },
   { s: "audit-qanday", c: "articles", d: "2026-12-13", tm: "16:40", r: "Franchayzorlarga", img: "barista", v: 1975, m: 7, t: "Joyida audit qanday oʻtadi: bir kunlik tekshiruv ichidan", x: "Ekspertlar nuqtada nimalarni tekshiradi va franchayzor qanday tayyorlanish kerak.", h: 16 },
   { s: "tovar-belgisi", c: "articles", d: "2026-12-10", tm: "14:00", r: "Huquq", img: "guest", v: 3120, m: 5, t: "Tovar belgisini roʻyxatdan oʻtkazmasdan franshiza sotish mumkinmi?", x: "Huquqiy xavflar va roʻyxatdan oʻtkazish bosqichlari — qisqa qoʻllanma.", h: 10 },

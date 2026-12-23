@@ -83,7 +83,7 @@ export function AboutPage({ lang }: { lang: Lang }) {
       <section className="ab-sec ab-soft">
         <div className="w ab-lead-g">
           <div className="ab-ph">
-            <Image src="/jk2.webp" alt={tx(lang, "Jurabek Kulnazarov")} fill sizes="(max-width:900px) 100vw, 480px" style={{ objectFit: "cover", objectPosition: "50% 18%" }} />
+            <Image src="/jk3.webp" alt={tx(lang, "Jurabek Kulnazarov")} fill sizes="(max-width:900px) 100vw, 480px" style={{ objectFit: "cover", objectPosition: "50% 30%" }} />
           </div>
           <div className="ab-fd">
             <div className="kick">{tx(lang, "Rahbariyat")}</div>

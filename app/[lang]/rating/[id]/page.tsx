@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { notFound } from "next/navigation";
+import { redirect } from "next/navigation";
 import { ApplyButton } from "@/components/Apply";
 import { Radar, Roi } from "@/components/Deep";
 import { BrandCard, Crumb, Grade, JsonLd, Note, Ring, TrnNotice } from "@/components/ui";
@@ -30,7 +30,7 @@ export async function generateMetadata({ params }: { params: Promise<{ lang: Lan
 export default async function BrandPage({ params }: { params: Promise<{ lang: Lang; id: string }> }) {
   const { lang, id } = await params;
   const f = getFranchise(id, lang);
-  if (!f) notFound();
+  if (!f) redirect(`/${lang}/rating`); // brand not (or no longer) in the rating
   const rat = f.cs.map((v, i) => [i, v / dl(lang).CRIT[i].w] as const);
   const pros = rat.slice().sort((a, b) => b[1] - a[1]).slice(0, 3).filter((x) => x[1] >= 0.8);
   const cons = rat.slice().sort((a, b) => a[1] - b[1]).slice(0, 3).filter((x) => x[1] < 0.75);
