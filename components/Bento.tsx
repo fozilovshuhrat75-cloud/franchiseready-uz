@@ -64,20 +64,13 @@ export function Bento({ lang }: { lang: Lang }) {
   const pay = Math.round(inv / profit);
   const verdict = pay <= 24 ? "ok" : pay <= 36 ? "mid" : "bad";
 
-  const [a, b] = [top[0], top[3] || top[1]];
-  const cmp: [string, number, number, boolean][] = [
-    [tx(lang, "Ball"), a.sc, b.sc, true],
-    [tx(lang, "Qoplanish"), a.pay, b.pay, false],
-    [tx(lang, "Nuqtalar"), a.loc, b.loc, true],
-  ];
-
   return (
     <section className="bento-s" aria-labelledby="bento-h">
       <div className="w">
         <div className="bento-head">
           <span className="bt-pill"><i />{tx(lang, "Bitta platforma")}</span>
           <h2 id="bento-h">{tx(lang, "Taxmin emas — tekshirilgan tizim.")}</h2>
-          <p>{tx(lang, "Reyting, brend profili, kalkulyator, solishtirish va sertifikat — franshiza haqida qaror qabul qilish uchun kerak boʻlgan hamma narsa bir joyda.")}</p>
+          <p>{tx(lang, "Reyting, brend profili, kalkulyator va sertifikat — franshiza haqida qaror qabul qilish uchun kerak boʻlgan hamma narsa bir joyda.")}</p>
         </div>
 
         <div ref={ref} className={`bento${seen ? " on" : ""}`}>
@@ -126,24 +119,6 @@ export function Bento({ lang }: { lang: Lang }) {
             </div>
           </Tile>
 
-          <Tile cls="b-cmp" i={4} kick={tx(lang, "Solishtirish")} title={tx(lang, "Yonma-yon, raqamlar bilan")} href={`/${lang}/compare`} cta={tx(lang, "Solishtirish")}>
-            <div className="bt-cmp">
-              <div className="hd"><b>{a.n}</b><span>vs</span><b>{b.n}</b></div>
-              {cmp.map(([l, x, y, hi]) => {
-                const m = Math.max(x, y);
-                const win = hi ? x >= y : x <= y;
-                return (
-                  <div key={l} className="r">
-                    <span className={`cv${win ? " win" : ""}`}>{x}</span>
-                    <span className="bars"><i className="l" style={{ width: `${(x / m) * 50}%` }} /><i className="rr" style={{ width: `${(y / m) * 50}%` }} /></span>
-                    <span className={`cv${!win ? " win" : ""}`}>{y}</span>
-                    <small>{l}</small>
-                  </div>
-                );
-              })}
-            </div>
-          </Tile>
-
           <Tile cls="b-stat" i={5} kick={tx(lang, "Metodika")} title={tx(lang, "Ochiq va bir xil qoida")} href={`/${lang}/standards`} cta={tx(lang, "Standartni oʻqish")}>
             <div className="bt-st">
               <div><b>10</b><span>{tx(lang, "mezon")}</span></div>
@@ -171,7 +146,7 @@ const MARK: Record<string, React.ReactNode> = {
   wheat: <><path d="M12 21V8" /><path d="M12 8c-2-1-3-3-3-5 2 1 3 3 3 5zM12 8c2-1 3-3 3-5-2 1-3 3-3 5zM12 13c-2-1-3.5-3-3.5-5 2 1 3.5 3 3.5 5zM12 13c2-1 3.5-3 3.5-5-2 1-3.5 3-3.5 5zM12 18c-2-1-3.5-3-3.5-5 2 1 3.5 3 3.5 5zM12 18c2-1 3.5-3 3.5-5-2 1-3.5 3-3.5 5z" /></>,
   robot: <><rect x="5" y="8" width="14" height="11" rx="3" /><path d="M12 4v4M9 13h.01M15 13h.01M9.5 16.5h5" /><circle cx="12" cy="3.5" r="1" /></>,
 };
-export type MqItem = { n: string; k?: string; st?: string };
+export type MqItem = { n: string; k?: string; st?: string; img?: string; w?: number; h?: number };
 export function Marquee({ items, label }: { items: MqItem[]; label: string }) {
   const row = [...items, ...items];
   return (
@@ -179,9 +154,10 @@ export function Marquee({ items, label }: { items: MqItem[]; label: string }) {
       <div className="w"><p className="mq-l">{label}</p></div>
       <div className="mq" aria-hidden="true">
         <div className="mq-t">{row.map((it, i) => (
-          <span key={i} className={`mq-lg ${it.st || ""}`}>
+          <span key={i} className={`mq-lg ${it.st || ""}${it.img ? " mq-im" : ""}`}>
+            {it.img ? <img src={it.img} alt="" width={it.w} height={it.h} loading="lazy" /> : null}
             {it.k && <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">{MARK[it.k]}</svg>}
-            <em>{it.n}</em>
+            {!it.img && <em>{it.n}</em>}
           </span>
         ))}</div>
       </div>

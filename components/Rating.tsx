@@ -7,7 +7,6 @@ import { dl, usd, type Franchise } from "@/lib/data";
 import { type Lang } from "@/lib/i18n";
 import { tx, unit } from "@/lib/tx";
 import { BrandCard, Grade, Ring } from "./ui";
-import { CompareButton } from "./Compare";
 import "@/app/fix9.css";
 
 type F = { q: string; s: string; inv: string; g: string; sort: string; v: string };
@@ -153,7 +152,7 @@ export function Catalog({ lang }: { lang: Lang }) {
             <thead>
               <tr>
                 <th>#</th><th>{tx(lang, "Brend")}</th><th>{tx(lang, "Ball")}</th><th>{tx(lang, "Daraja")}</th>
-                <th>{tx(lang, "Investitsiya")}</th><th>{tx(lang, "Qoplanish")}</th><th>{tx(lang, "Nuqtalar")}</th><th><span className="sr">{tx(lang, "Solishtirish")}</span></th>
+                <th>{tx(lang, "Investitsiya")}</th><th>{tx(lang, "Qoplanish")}</th><th>{tx(lang, "Nuqtalar")}</th>
               </tr>
             </thead>
             <tbody>
@@ -171,7 +170,6 @@ export function Catalog({ lang }: { lang: Lang }) {
                   <td><b>{usd(x.inv, lang)}</b></td>
                   <td><b>{x.pay} {unit(lang, "mo")}</b></td>
                   <td><b>{x.loc}</b></td>
-                  <td><CompareButton id={x.id} label={tx(lang, "Solishtirish")} /></td>
                 </tr>
               ))}
             </tbody>

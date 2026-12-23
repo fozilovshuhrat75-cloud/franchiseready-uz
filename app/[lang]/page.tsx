@@ -14,7 +14,7 @@ import "../fix15.css";
 import { media } from "@/lib/media";
 import "../fix4.css";
 import { Icon, JsonLd, Note, PostCard, Ring, TrnNotice } from "@/components/ui";
-import { usd, dl } from "@/lib/data";
+import { INFRAN_URL, usd, dl } from "@/lib/data";
 import { type Lang, t } from "@/lib/i18n";
 import { loc, tx } from "@/lib/tx";
 
@@ -27,7 +27,7 @@ const CHAPTERS: Chapter[] = [
 ];
 
 const FAQ: [string, string][] = [
-  ["MOS-F bahosi nima beradi?", "Franshizaning 10 ta ochiq mezon boʻyicha mustaqil bahosi: 100 ballik shkala, daraja (MOS-F1, F2, F3) va xavflar roʻyxati. Franchayzi qaror qabul qilishdan oldin franshizani boshqalar bilan solishtira oladi."],
+  ["MOS-F bahosi nima beradi?", "Franshizaning 10 ta ochiq mezon boʻyicha mustaqil bahosi: 100 ballik shkala, daraja (MOS-F1, F2, F3) va xavflar roʻyxati. Franchayzi qaror qabul qilishdan oldin franshizaning kuchli va zaif tomonlarini koʻradi."],
   ["Baholashni kim oʻtkazadi?", "FSA ekspertlari: hujjatlar tahlili, nuqtalarga tashrif va franchayzilar bilan anonim suhbat asosida. Saytdagi bepul test esa faqat tavsiya beradi."],
   ["Baholash uchun kim toʻlaydi?", "Baholash va sertifikatlash uchun franchayzor toʻlaydi. Reyting va onlayn test franchayzilar uchun bepul. Muayyan franshizani chuqur tekshirish — franchayzi uchun alohida xizmat."],
   ["Natija toʻlovga bogʻliqmi?", "Yoʻq. Ball faqat mezonlar boʻyicha qoʻyiladi, metodika ochiq. Past ball olgan brendga tuzatishlar rejasi beriladi."],
@@ -145,7 +145,7 @@ export default async function Home({ params }: { params: Promise<{ lang: Lang }>
       </section>
 
       <Manifest
-        text={tx(lang, "Franshiza — bu tayyor biznes emas, tayyor tizim. Tizimni esa oʻlchash mumkin.")}
+        text={tx(lang, "Franshiza — bu shunchaki biznes emas, tayyor tizim. Tizimni esa oʻlchash mumkin.")}
         accent={2}
         by={tx(lang, "Jurabek Kulnazarov, FSA asoschisi")}
         video={media("manifest-globe.mp4")}
@@ -190,18 +190,21 @@ export default async function Home({ params }: { params: Promise<{ lang: Lang }>
           </div>
           <div>
             <div className="kick">{tx(lang, "Rahbariyat")}</div>
-            <blockquote>{tx(lang, "«Franshiza — bu tayyor biznes emas, tayyor tizim. Tizimni esa oʻlchash mumkin.»")}</blockquote>
+            <blockquote>{tx(lang, "«Franshiza — bu shunchaki biznes emas, tayyor tizim. Tizimni esa oʻlchash mumkin.»")}</blockquote>
             <h3 style={{ marginBottom: 4 }}>{tx(lang, "Jurabek Kulnazarov")}</h3>
             <p className="mut">{tx(lang, "FSA asoschisi · inFran asoschisi")}</p>
-            <div className="badges"><span className="bd"><i />{tx(lang, "IFA aʼzosi")}</span><span className="bd"><i />{tx(lang, "inFran asoschisi")}</span></div>
+            <div className="badges lg-badges">
+              <a className="bd bd-lg" href={INFRAN_URL} target="_blank" rel="noopener noreferrer"><img src="/img/infran-logo-dark.webp" alt="inFran" width={1338} height={443} loading="lazy" /><span>{tx(lang, "inFran asoschisi")}</span></a>
+              <span className="bd bd-lg"><span className="lgw"><img src="/img/ifa-logo.webp" alt="IFA" width={272} height={82} loading="lazy" /></span><span>{tx(lang, "IFA supplier aʼzosi")}</span></span>
+            </div>
             <Link className="btn b2 arrow" href={`/${lang}/about`}>{t(lang, "about")}</Link>
           </div>
         </div>
       </section>
 
       <Marquee label={tx(lang, "Hamkorlar va reytingdagi brendlar")} items={[
-        { n: "inFran", st: "s-wm" }, { n: "Choyxona Plus", k: "cup", st: "s-b" }, { n: "Gul Beauty", k: "flower", st: "s-l" },
-        { n: "Bilim Lab", k: "flask", st: "s-m" }, { n: "IFA", st: "s-wm s-up" }, { n: "FitZone", k: "bolt", st: "s-i s-up" },
+        { n: "inFran", img: "/img/infran-logo.webp", w: 1338, h: 444 }, { n: "Choyxona Plus", k: "cup", st: "s-b" }, { n: "Gul Beauty", k: "flower", st: "s-l" },
+        { n: "Bilim Lab", k: "flask", st: "s-m" }, { n: "IFA", img: "/img/ifa-logo.webp", w: 272, h: 82 }, { n: "FitZone", k: "bolt", st: "s-i s-up" },
         { n: "Somsa House", k: "house", st: "s-b" }, { n: "Kids English", k: "bubble", st: "s-r" }, { n: "Toza Servis", k: "drop", st: "s-l" },
         { n: "Lavash Express", k: "wrap", st: "s-i" }, { n: "Non Market", k: "wheat", st: "s-m s-up" }, { n: "Smart Robotics", k: "robot", st: "s-mono" },
       ]} />

@@ -27,7 +27,6 @@ export function Footer({ lang }: { lang: Lang }) {
           <div>
             <h4>{t(lang, "moreP")}</h4>
             <ul>
-              <li><Link href={`/${lang}/compare`}>{t(lang, "compare")}</Link></li>
               <li><Link href={`/${lang}/check`}>{t(lang, "check")}</Link></li>
               <li><Link href={`/${lang}/privacy`}>{t(lang, "privacy")}</Link></li>
             </ul>

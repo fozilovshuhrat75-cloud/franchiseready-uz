@@ -28,6 +28,16 @@ export async function POST(req: Request) {
 
   let tried = 0, sent = 0;
 
+  /* 0) Google Sheets through an Apps Script web app (Vercel env: SHEETS_WEBHOOK_URL). A copy of every lead;
+        it runs alongside the mail and does not count as mail delivery. Script: scripts/sheets-apps-script.js */
+  const sheetUrl = process.env.SHEETS_WEBHOOK_URL;
+  const sheetP: Promise<boolean> = sheetUrl
+    ? fetch(sheetUrl, {
+        method: "POST", headers: { "content-type": "text/plain;charset=utf-8" }, redirect: "follow", signal: AbortSignal.timeout(9000),
+        body: JSON.stringify({ ...lead, mailbox: to }),
+      }).then((r) => { if (!r.ok) console.error("sheets", r.status); return r.ok; }).catch((e) => { console.error("sheets", e instanceof Error ? e.message : e); return false; })
+    : Promise.resolve(false);
+
   /* 1) email through the FSA Zoho mailbox (Vercel env: SMTP_USER, SMTP_PASS; optional SMTP_HOST, SMTP_PORT) */
   const user = process.env.SMTP_USER, pass = process.env.SMTP_PASS;
   if (user && pass) {
@@ -62,7 +72,8 @@ export async function POST(req: Request) {
     } catch (e) { console.error("telegram", e); }
   }
 
+  const saved = await sheetP;
   if (!tried) console.log("lead (pochta va Telegram sozlanmagan)", to, JSON.stringify(lead));
-  if (tried && !sent) return NextResponse.json({ ok: false, error: "delivery" }, { status: 502 });
-  return NextResponse.json({ ok: true, delivered: sent > 0 });
+  if (tried && !sent) return NextResponse.json({ ok: false, error: "delivery", saved }, { status: 502 });
+  return NextResponse.json({ ok: true, delivered: sent > 0, saved });
 }

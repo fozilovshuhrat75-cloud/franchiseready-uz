@@ -72,7 +72,7 @@ export const levelOf = (f: Franchise, lang: Lang = "uz") => dl(lang).LEVELS["ABC
 export const getFranchise = (id: string, lang: Lang = "uz") => dl(lang).FRANCHISES.find((f) => f.id === id);
 
 export const SERVICES = [
-  { id: "cert", icon: "cert", t: "Franshiza sertifikatlash", d: "Brendni FSA standartining 10 mezoni boʻyicha baholaymiz va mos kelsa, sertifikat beramiz.", who: "Franshiza sotayotgan yoki sotmoqchi boʻlgan brendlar", res: "FSA sertifikati, ball va daraja, reytingga kiritish", time: "3–4 hafta" },
+  { id: "cert", icon: "cert", t: "Franshiza sertifikatlash", d: "Brendni FSA standartining 10 mezoni boʻyicha baholaymiz va mos kelsa, sertifikat beramiz.", who: "Franshiza berayotgan yoki bermoqchi boʻlgan brendlar", res: "FSA sertifikati, ball va daraja, reytingga kiritish", time: "3–4 hafta" },
   { id: "audit", icon: "audit", t: "Franshizani audit qilish", d: "Franshiza paketi, shartnoma va iqtisodiy modelni tekshirib, kamchiliklar roʻyxatini beramiz.", who: "Franshiza paketini tayyorlagan franchayzorlar", res: "Yozma xulosa va tuzatishlar boʻyicha reja", time: "2–3 hafta" },
   { id: "cons", icon: "talk", t: "Franchayzorlar uchun konsultatsiya", d: "Biznesni franshizaga tayyorlash: model, qoʻllanmalar, narx siyosati, shartnoma.", who: "Biznesini franshiza qilmoqchi boʻlgan kompaniyalar", res: "Franshizaga tayyorlik rejasi va hujjatlar roʻyxati", time: "1–6 hafta" },
   { id: "inv", icon: "search", t: "Franchayzilar uchun franshiza tekshiruvi", d: "Sotib olishdan oldin tanlangan franshizani mustaqil tekshiramiz.", who: "Franshiza sotib olmoqchi boʻlgan franchayzilar", res: "Xavflar roʻyxati va «olish / olmaslik» boʻyicha tavsiya", time: "5–10 ish kuni" },

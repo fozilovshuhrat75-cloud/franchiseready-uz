@@ -114,7 +114,7 @@ export function StandardsPage({ lang }: { lang: Lang }) {
 
   const why: [string, string][] = [
     [tx(lang, "Nima uchun kerak"), tx(lang, "Bozorda franshiza sifati turlicha. Standart «yaxshi franshiza» nima ekanini oʻlchanadigan qiladi.")],
-    [tx(lang, "Franchayzorga"), tx(lang, "Sifatni mustaqil tasdiqlash, ishonch va sotuvni tezlashtirish.")],
+    [tx(lang, "Franchayzorga"), tx(lang, "Sifatni mustaqil tasdiqlash va franchayzilar ishonchini oshirish.")],
     [tx(lang, "Franchayziga"), tx(lang, "Sotib olishdan oldin aniq savollar roʻyxati va xavflarni koʻrish.")],
   ];
   const steps: [string, string][] = [

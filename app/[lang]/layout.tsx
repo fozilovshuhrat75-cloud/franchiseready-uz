@@ -11,8 +11,8 @@ import "../fix16.css";
 import "../fix22.css";
 import "../fix24.css";
 import "../fix25.css";
+import "../fix27.css";
 import { ApplyProvider } from "@/components/Apply";
-import { CompareBar, CompareProvider } from "@/components/Compare";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
 import { Motion } from "@/components/Motion";
@@ -78,15 +78,12 @@ export default async function LangLayout({ children, params }: { children: React
       <body>
         <a className="skip" href="#main">{lang === "ru" ? "К содержимому" : lang === "en" ? "Skip to content" : tx(lang, "Asosiy qismga oʻtish")}</a>
         <ApplyProvider lang={lang}>
-          <CompareProvider>
-            <Motion />
-            <Notice lang={lang} />
-            <Header lang={lang} />
-            <main id="main" tabIndex={-1}>{children}</main>
-            <Footer lang={lang} />
-            <CompareBar lang={lang} label={t(lang, "compare")} />
-            <Assistant lang={lang} />
-          </CompareProvider>
+          <Motion />
+          <Notice lang={lang} />
+          <Header lang={lang} />
+          <main id="main" tabIndex={-1}>{children}</main>
+          <Footer lang={lang} />
+          <Assistant lang={lang} />
         </ApplyProvider>
       </body>
     </html>

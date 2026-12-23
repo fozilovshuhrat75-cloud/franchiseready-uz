@@ -9,7 +9,7 @@ export async function generateMetadata({ params }: { params: Promise<{ lang: Lan
 }
 
 const TIERS: [string, string, string[], boolean][] = [
-  ["Franchayzor", "Franshiza sotayotgan brendlar", ["Standart boʻyicha baholash", "Reytingda brend sahifasi", "Sertifikatlashda chegirma", "Yopiq seminarlar va tadqiqot"], false],
+  ["Franchayzor", "Franshiza berayotgan brendlar", ["Standart boʻyicha baholash", "Reytingda brend sahifasi", "Yopiq seminarlar va tadqiqot"], false],
   ["Franchayzi", "Franshiza sotib olmoqchi boʻlganlar", ["Franshizalar boʻyicha chuqur tekshiruv", "Sertifikatlangan brendlar bilan uchrashuvlar", "Tadqiqotning toʻliq maʼlumotlari", "Shartnoma boʻyicha maslahat"], true],
 ];
 

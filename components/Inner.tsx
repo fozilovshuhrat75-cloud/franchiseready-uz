@@ -161,7 +161,7 @@ export function ServicesPage({ lang }: { lang: Lang }) {
 
 /* ================= MEMBERSHIP ================= */
 const TIERS: [string, string, string[], boolean, string][] = [
-  ["Franchayzor", "Franshiza sotayotgan brendlar", ["Standart boʻyicha baholash", "Reytingda brend sahifasi", "Sertifikatlashda chegirma", "Yopiq seminarlar va tadqiqot"], false, "store"],
+  ["Franchayzor", "Franshiza berayotgan brendlar", ["Standart boʻyicha baholash", "Reytingda brend sahifasi", "Yopiq seminarlar va tadqiqot"], false, "store"],
   ["Franchayzi", "Franshiza sotib olmoqchi boʻlganlar", ["Franshizalar boʻyicha chuqur tekshiruv", "Sertifikatlangan brendlar bilan uchrashuvlar", "Tadqiqotning toʻliq maʼlumotlari", "Shartnoma boʻyicha maslahat"], true, "chart"],
 ];
 
@@ -200,14 +200,13 @@ export function MembershipPage({ lang }: { lang: Lang }) {
 
       <section className="ip-sec" id="tariflar">
         <div className="w">
-          <div className="ip-hd"><div className="kick">{tx(lang, "Aʼzolik turlari")}</div><h2>{tx(lang, "Siz uchun mos aʼzolik")}</h2><p>{tx(lang, "Narxlar ochiq koʻrsatilishi buyurtmachi bilan kelishiladi.")}</p></div>
+          <div className="ip-hd"><div className="kick">{tx(lang, "Aʼzolik turlari")}</div><h2>{tx(lang, "Siz uchun mos aʼzolik")}</h2></div>
           <div className={`ip-tiers${tOn ? " on" : ""}`} ref={tRef}>
             {loc(lang, TIERS).map(([h, p, l, pop, ic], i) => (
               <div key={h} className={`ip-tier${pop ? " pop" : ""}`} style={{ "--d": i } as V}>
                 {pop && <span className="ip-pop">{tx(lang, "Ommabop")}</span>}
                 <DIcon k={ic} className="big" />
                 <h3>{h}</h3><p>{p}</p>
-                <div className="ip-pr">{tx(lang, "Kelishiladi")}</div>
                 <ul>{l.map((x) => <li key={x}>{x}</li>)}</ul>
                 <a className={`pill ${pop ? "pw" : "pd"}`} href="#form">{t(lang, "apply")}<span aria-hidden="true">→</span></a>
               </div>

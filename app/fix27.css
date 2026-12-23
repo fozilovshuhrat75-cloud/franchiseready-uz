@@ -1,0 +1,21 @@
+/* fix27 (2026-12-23): compare removed, partner logos, membership without prices */
+
+/* Bento without the compare tile: keep the last row full */
+.bento .b-stat{grid-column:span 2}
+@media(max-width:1000px){.bento .b-cert{grid-column:span 2}}
+@media(max-width:640px){.bento .b-cert,.bento .b-stat{grid-column:auto}}
+
+/* Partner logos in the founder badges (dark band) */
+.lg-badges{align-items:center}
+.bd.bd-lg{gap:12px;padding:8px 16px 8px 10px;text-decoration:none;color:inherit}
+.bd.bd-lg>img{display:block;height:22px;width:auto}
+.bd.bd-lg .lgw{display:grid;place-items:center;height:30px;padding:3px 8px;border-radius:8px;background:#fff}
+.bd.bd-lg .lgw img{display:block;height:22px;width:auto}
+a.bd.bd-lg:hover{border-color:#0088ff}
+
+/* Logo items in the marquee */
+.mq-t .mq-lg.mq-im img{display:block;height:1.35em;width:auto}
+.mq-t .mq-lg.mq-im:hover{filter:none}
+
+/* Membership tiers: no price row any more, keep the benefit lists tight */
+:root .ip-tier ul{align-content:start;margin-top:14px}

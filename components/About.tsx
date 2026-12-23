@@ -71,7 +71,7 @@ export function AboutPage({ lang }: { lang: Lang }) {
         <div className="w">
           <div className="ab-mis">
             <div><div className="kick">{tx(lang, "Missiya")}</div><h2>{tx(lang, "Franshiza — tushunarli va xavfsiz investitsiya boʻlishi kerak")}</h2></div>
-            <p>{tx(lang, "Markaziy Osiyoda franshizani tanlash va sotish uchun yagona, ochiq standartni yaratamiz. Franchayzorlarga sifatni isbotlashga, franchayzilarga esa ongli qaror qabul qilishga yordam beramiz.")}</p>
+            <p>{tx(lang, "Markaziy Osiyoda franshizani tanlash va baholash uchun yagona, ochiq standartni yaratamiz. Franchayzorlarga sifatni isbotlashga, franchayzilarga esa ongli qaror qabul qilishga yordam beramiz.")}</p>
           </div>
           <div className="ab-vals">
             {values.map(([n, h, p]) => <div key={n} className="ab-v"><i>{n}</i><h3>{h}</h3><p>{p}</p></div>)}
@@ -87,19 +87,19 @@ export function AboutPage({ lang }: { lang: Lang }) {
           </div>
           <div className="ab-fd">
             <div className="kick">{tx(lang, "Rahbariyat")}</div>
-            <blockquote>«{tx(lang, "Franshiza — bu tayyor biznes emas, tayyor tizim. Tizimni esa oʻlchash mumkin.")}»</blockquote>
+            <blockquote>«{tx(lang, "Franshiza — bu shunchaki biznes emas, tayyor tizim. Tizimni esa oʻlchash mumkin.")}»</blockquote>
             <h3>{tx(lang, "Jurabek Kulnazarov")}</h3>
             <p className="ab-role">{tx(lang, "FSA asoschisi va raisi")}</p>
-            <p className="ab-bio">{tx(lang, "Jurabek Kulnazarov — franshiza upakovkasi va rivojlantirish bilan shugʻullanuvchi inFran kompaniyasi asoschisi, International Franchise Association (IFA) aʼzosi. U franshiza bozoriga yagona va ochiq oʻlchov kerakligini koʻrib, FSA ni taʼsis etdi.")}</p>
+            <p className="ab-bio">{tx(lang, "Jurabek Kulnazarov — franshiza upakovkasi va rivojlantirish bilan shugʻullanuvchi inFran kompaniyasi asoschisi, International Franchise Association (IFA) supplier aʼzosi. U franshiza bozoriga yagona va ochiq oʻlchov kerakligini koʻrib, FSA ni taʼsis etdi.")}</p>
             <div className="ab-aff">
               <a className="ab-af in" href={INFRAN_URL} target="_blank" rel="noopener noreferrer">
-                <span className="ab-af-l">inFran</span>
+                <span className="ab-af-l img"><img src="/img/infran-logo.webp" alt="inFran" width={1338} height={444} loading="lazy" /></span>
                 <span className="ab-af-t"><b>{tx(lang, "inFran asoschisi")}</b><small>{tx(lang, "Franshiza upakovkasi va rivojlantirish")}</small></span>
                 <i aria-hidden="true">↗</i>
               </a>
               <div className="ab-af ifa">
                 <span className="ab-af-l img"><img src="/img/ifa-logo.webp" alt="IFA — International Franchise Association" width={272} height={82} loading="lazy" /></span>
-                <span className="ab-af-t"><b>{tx(lang, "IFA aʼzosi")}</b><small>International Franchise Association</small></span>
+                <span className="ab-af-t"><b>{tx(lang, "IFA supplier aʼzosi")}</b><small>International Franchise Association</small></span>
               </div>
             </div>
           </div>
@@ -112,12 +112,12 @@ export function AboutPage({ lang }: { lang: Lang }) {
           <div>
             <div className="kick">{tx(lang, "Xalqaro aloqalar")}</div>
             <h2>{tx(lang, "IFA bilan aloqa")}</h2>
-            <p>{tx(lang, "FSA asoschisi International Franchise Association (IFA) aʼzosi. Standartimiz xalqaro amaliyotga tayanadi va mahalliy bozorga moslashtirilgan.")}</p>
+            <p>{tx(lang, "FSA asoschisi International Franchise Association (IFA) supplier aʼzosi. Standartimiz xalqaro amaliyotga tayanadi va mahalliy bozorga moslashtirilgan.")}</p>
           </div>
           <div className="ab-ifa-c">
             <div className="ab-ifa-top"><b>IFA</b><span>International Franchise Association</span></div>
             <ul>
-              <li><i>✓</i>{tx(lang, "Asoschi IFA aʼzosi")}</li>
+              <li><i>✓</i>{tx(lang, "Asoschi IFA supplier aʼzosi")}</li>
               <li><i>✓</i>{tx(lang, "Xalqaro metodikaga tayangan standart")}</li>
               <li><i>✓</i>{tx(lang, "Markaziy Osiyo uchun standart")}</li>
             </ul>

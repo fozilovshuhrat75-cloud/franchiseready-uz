@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ApplyButton } from "@/components/Apply";
-import { CompareButton } from "@/components/Compare";
 import { Radar, Roi } from "@/components/Deep";
 import { BrandCard, Crumb, Grade, JsonLd, Note, Ring, TrnNotice } from "@/components/ui";
 import { getFranchise, usd, usdOne, dl } from "@/lib/data";
@@ -95,7 +94,7 @@ export default async function BrandPage({ params }: { params: Promise<{ lang: La
       </section>
       <section className="band">
         <div className="w">
-          <div className="sh"><div><div className="kick">{tx(lang, "Brend profili")}</div><h2>{tx(lang, "Soha oʻrtachasi bilan solishtirish")}</h2></div></div>
+          <div className="sh"><div><div className="kick">{tx(lang, "Brend profili")}</div><h2>{tx(lang, "Soha oʻrtachasiga nisbatan")}</h2></div></div>
           <Radar lang={lang} name={f.n} sector={f.s} labels={C.map((c) => c.t)} brand={f.cs.map((v, i) => v / C[i].w)} avg={avg} />
         </div>
       </section>
@@ -128,10 +127,6 @@ export default async function BrandPage({ params }: { params: Promise<{ lang: La
             <div className="card pc neg">
               <h3>{tx(lang, "Eʼtibor berish kerak")}</h3>
               {cons.length ? <ul>{cons.map(([i, r]) => <li key={i}>{dl(lang).CRIT[i].t}: {Math.round(r * 100)}{tx(lang, "% — franchayzordan qoʻshimcha hujjat soʻrang.")}</li>)}</ul> : <p>{tx(lang, "Jiddiy zaif tomon aniqlanmadi.")}</p>}
-            </div>
-            <div className="btns">
-              <ApplyButton source={`${f.n} — brend sahifasi`} title={`${f.n} — franchayzer bilan bogʻlanish`}>{tx(lang, "Franchayzor bilan bogʻlanish")}</ApplyButton>
-              <CompareButton id={f.id} label={t(lang, "compare")} big />
             </div>
           </div>
         </div>

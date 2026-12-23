@@ -158,7 +158,7 @@ type Msg = { b: boolean; t: string; l?: [string, string] };
 const QA: { k: RegExp; a: string; l?: [string, string] }[] = [
   { k: /sotib|tekshir|tekshir|investor|xavf|купи|покуп|провер|риск|buy|check|risk/i, a: "Sotib olishdan oldin 3 narsani tekshiring: ishlayotgan nuqtalar soni va yoshi, raqamli P&L namunasi va shartnomadagi hudud hamda chiqish shartlari. Bepul onlayn test 2 daqiqada tavsiya beradi.", l: ["Bepul testni boshlash", "check"] },
   { k: /tayyor|biznesim|franchayzer|franchayzer|baholat|готов|бизнес|оцен|ready|my business|assess/i, a: "Biznes franshizaga tayyor boʻlishi uchun kamida 1 yil ishlagan nuqta, yozma standartlar va tushunarli moliyaviy model kerak. FSA ekspertlari 10 mezon boʻyicha baholab, sertifikat beradi.", l: ["Baholash xizmati", "services"] },
-  { k: /a.?zo|member|narx|qancha|qancha|член|цен|стоим|price|cost/i, a: "Aʼzolik franchayzorlar va franchayzilar uchun ochiq. Tariflar va imkoniyatlar Aʼzolik sahifasida.", l: ["Aʼzolik shartlari", "membership"] },
+  { k: /a.?zo|member|narx|qancha|qancha|член|цен|стоим|price|cost/i, a: "Aʼzolik franchayzorlar va franchayzilar uchun ochiq. Aʼzolik turlari va imkoniyatlar Aʼzolik sahifasida.", l: ["Aʼzolik shartlari", "membership"] },
   { k: /reyting|ball|daraja|mezon|standart|рейтинг|балл|уров|критер|стандарт|rating|score|grade|criteri/i, a: "Har bir franshiza 10 ochiq mezon boʻyicha 100 ballik shkalada baholanadi: A (85+), B (70+), C (50+). Mezonlar va ogʻirliklar toʻliq ochiq.", l: ["Mezonlarni koʻrish", "standards"] },
 ];
 const CHIPS = ["Franshiza sotib olishdan oldin nimani tekshiray?", "Biznesim franshizaga tayyormi?", "Aʼzolik qanday boʻladi?"];

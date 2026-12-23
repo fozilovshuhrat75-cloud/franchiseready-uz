@@ -2,7 +2,6 @@ import Link from "next/link";
 import { Fragment, type ReactNode } from "react";
 import { type Franchise, levelOf, usd, type NewsItem, dl } from "@/lib/data";
 import { type Lang, t, fmtDate } from "@/lib/i18n";
-import { CompareButton } from "./Compare";
 import { tx, unit } from "@/lib/tx";
 
 export const Crumb = ({ lang, trail }: { lang: Lang; trail: [string, string?][] }) => (
@@ -98,7 +97,6 @@ export const BrandCard = ({ f, lang, rank }: { f: Franchise; lang: Lang; rank?: 
     </div>
     <div className="ft2">
       <Grade f={f} lang={lang} />
-      <CompareButton id={f.id} label={t(lang, "compare")} />
     </div>
   </article>
 );

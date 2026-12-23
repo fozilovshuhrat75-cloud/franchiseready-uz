@@ -18,7 +18,6 @@ const MENU: Entry[] = [
   { k: "inv", label: "Franchayzilarga", items: [
     { href: "/rating", t: "Franshiza reytingi", d: "Ball, daraja va asosiy raqamlar" },
     { href: "/check", t: "Bepul test va kalkulyator", d: "Qoplanish muddatini oʻzingiz hisoblang" },
-    { href: "/compare", t: "Solishtirish", d: "3 tagacha franshizani yonma-yon" },
     { href: "/services", t: "Ekspert tekshiruvi", d: "Sotib olishdan oldin mustaqil xulosa" },
   ] },
   { k: "frz", label: "Franchayzorlarga", items: [
@@ -72,7 +71,7 @@ export function Header({ lang }: { lang: Lang }) {
     addEventListener("keydown", k);
     return () => removeEventListener("keydown", k);
   }, [open]);
-  const cur = (href: string) => rest === href || rest.startsWith(href + "/") || (href === "/rating" && rest === "/compare");
+  const cur = (href: string) => rest === href || rest.startsWith(href + "/");
   // Only one item may look active: a direct link wins, otherwise the first group that holds the page.
   const topHit = MENU.some((e) => !isGroup(e) && cur(e.href));
   const actGroup = topHit ? null : (MENU.find((e) => isGroup(e) && e.items.some((i) => cur(i.href))) as Group | undefined)?.k ?? null;
