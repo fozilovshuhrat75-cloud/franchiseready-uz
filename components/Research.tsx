@@ -64,7 +64,7 @@ export function ResearchPage({ lang, R }: { lang: Lang; R: R }) {
     <>
       {/* hero */}
       <section className="cx rs-hero">
-        <BgVideo src={media("market-city.mp4")} poster={media("market-city.jpg")} className="rs-vid" />
+        <BgVideo src={media("uz-map.mp4")} poster={media("uz-map.jpg")} className="rs-vid" />
         <div className="w rs-hg">
           <div className="rs-hl">
             <div className="kick">{tx(lang, "FSA tadqiqoti")} · {y}</div>
