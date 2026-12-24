@@ -4,8 +4,9 @@ import { createContext, useContext, useEffect, useRef, useState, type ReactNode 
 import { type Lang, t } from "@/lib/i18n";
 import { LeadForm } from "./LeadForm";
 import { tx } from "@/lib/tx";
+import type { SheetName } from "@/lib/sheets";
 
-type Open = { title?: string; source: string; gate?: string };
+type Open = { title?: string; source: string; gate?: string; sheet?: SheetName };
 const C = createContext<(o: Open) => void>(() => {});
 export const useApply = () => useContext(C);
 
@@ -35,6 +36,7 @@ export function ApplyProvider({ lang, children }: { lang: Lang; children: ReactN
             <LeadForm
               lang={lang}
               source={o.source}
+              sheet={o.sheet}
               variant={o.gate ? "gate" : "lead"}
               submitLabel={o.gate ? t(lang, "dlPdf") : undefined}
               onDone={o.gate ? () => { const g = o.gate!; close(); if (g.startsWith("/")) window.location.href = g; else setToast(tx(lang, "PDF fayl tez orada joylanadi")); } : undefined}
@@ -47,10 +49,10 @@ export function ApplyProvider({ lang, children }: { lang: Lang; children: ReactN
   );
 }
 
-export function ApplyButton({ children, className = "btn b1", title, source, gate, style }: { children: ReactNode; className?: string; title?: string; source: string; gate?: string; style?: React.CSSProperties }) {
+export function ApplyButton({ children, className = "btn b1", title, source, gate, sheet, style }: { children: ReactNode; className?: string; title?: string; source: string; gate?: string; sheet: SheetName; style?: React.CSSProperties }) {
   const open = useApply();
   return (
-    <button type="button" className={className} style={style} onClick={() => open({ title, source, gate })}>
+    <button type="button" className={className} style={style} onClick={() => open({ title, source, gate, sheet })}>
       {children}
     </button>
   );

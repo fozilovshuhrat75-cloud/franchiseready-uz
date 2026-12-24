@@ -11,6 +11,7 @@ import "../app/fix17.css";
 import "../app/fix26.css";
 import { fnum, RESEARCH } from "@/lib/data";
 import { useSeen } from "@/lib/seen";
+import { SHEETS } from "@/lib/sheets";
 
 type R = typeof RESEARCH;
 
@@ -75,7 +76,7 @@ export function ResearchPage({ lang, R }: { lang: Lang; R: R }) {
               <span><b>{R.asOf.split(" ")[0]}</b> {R.asOf.split(" ").slice(1).join(" ")}</span>
             </div>
             <div className="rs-btns">
-              <ApplyButton className="pill pw" source={`Tadqiqot PDF ${y}`} title={`${title} — PDF`} gate="tadqiqot">{tx(lang, "PDF yuklab olish")}<span aria-hidden="true">↓</span></ApplyButton>
+              <ApplyButton className="pill pw" source={`Tadqiqot PDF ${y}`} sheet={SHEETS.researchPdf} title={`${title} — PDF`} gate="tadqiqot">{tx(lang, "PDF yuklab olish")}<span aria-hidden="true">↓</span></ApplyButton>
               <a className="pill pg" href="#raqamlar">{tx(lang, "Raqamlarni koʻrish")}</a>
             </div>
           </div>
@@ -220,7 +221,7 @@ export function ResearchPage({ lang, R }: { lang: Lang; R: R }) {
               <span className="rs-pdf-k">PDF · {y}</span>
               <h3>{tx(lang, "Toʻliq hisobotni yuklab oling")}</h3>
               <p>{tx(lang, "Barcha grafiklar, sohalar kesimi va metodika bir faylda.")}</p>
-              <ApplyButton className="btn b1 arrow" source={`Tadqiqot PDF ${y}`} title={`${title} — PDF`} gate="tadqiqot">{tx(lang, "PDF yuklab olish")}</ApplyButton>
+              <ApplyButton className="btn b1 arrow" source={`Tadqiqot PDF ${y}`} sheet={SHEETS.researchPdf} title={`${title} — PDF`} gate="tadqiqot">{tx(lang, "PDF yuklab olish")}</ApplyButton>
             </div>
           </div>
         </div>

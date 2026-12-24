@@ -8,6 +8,7 @@ import { type Lang, t } from "@/lib/i18n";
 import { LeadForm } from "./LeadForm";
 import { ApplyButton } from "./Apply";
 import { tx } from "@/lib/tx";
+import { SHEETS } from "@/lib/sheets";
 
 export function HeroSearch({ lang }: { lang: Lang }) {
   const r = useRouter();
@@ -114,7 +115,7 @@ export function Quiz({ lang }: { lang: Lang }) {
         <div className="kick">{tx(lang, "Natija tayyor")}</div>
         <h2>{tx(lang, "Natijani olish uchun raqamingizni qoldiring")}</h2>
         <p className="mut">{tx(lang, "Ekspertimiz natija boʻyicha bepul izoh berishi mumkin.")}</p>
-        <LeadForm lang={lang} source={tx(lang, "Franshiza testi")} variant="quiz" submitLabel={tx(lang, "Natijani koʻrish")} onDone={() => setDone(true)} />
+        <LeadForm lang={lang} source={tx(lang, "Franshiza testi")} sheet={SHEETS.quiz} variant="quiz" submitLabel={tx(lang, "Natijani koʻrish")} onDone={() => setDone(true)} />
       </div>
     );
   const s = a.reduce((m, j, k) => m + dl(lang).QUIZ[k][1][j][1], 0);
@@ -129,7 +130,7 @@ export function Quiz({ lang }: { lang: Lang }) {
         <h2 style={{ fontSize: 28 }}>{L.g === "—" ? "" : L.g + " — "}{L.n}</h2>
         <p className="mut">{s >= 70 ? tx(lang, "Franshiza asosiy mezonlarga mos. Shartnomani imzolashdan oldin baribir mustaqil tekshiruv oʻtkazing.") : tx(lang, "Muhim xavflar bor. Sotib olishdan oldin franchayzordan qoʻshimcha hujjatlar soʻrang yoki FSA tekshiruviga murojaat qiling.")}</p>
         <div className="btns">
-          <ApplyButton source={tx(lang, "Test natijasi")} title={tx(lang, "Franchayzilar uchun franshiza tekshiruvi")}>{tx(lang, "Ekspert tekshiruvi")}</ApplyButton>
+          <ApplyButton source={tx(lang, "Test natijasi")} sheet={SHEETS.expert} title={tx(lang, "Franchayzilar uchun franshiza tekshiruvi")}>{tx(lang, "Ekspert tekshiruvi")}</ApplyButton>
           <button className="btn b2" type="button" onClick={reset}>{tx(lang, "Qaytadan")}</button>
         </div>
       </div>

@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { SHEETS, type SheetName } from "@/lib/sheets";
 import { useRouter } from "next/navigation";
 import { useId, useState, type FormEvent } from "react";
 import { dl } from "@/lib/data";
@@ -34,7 +35,7 @@ function utm() {
   return o;
 }
 
-export function LeadForm({ lang, source, variant = "lead", submitLabel, onDone }: { lang: Lang; source: string; variant?: Variant; submitLabel?: string; onDone?: () => void }) {
+export function LeadForm({ lang, source, sheet, variant = "lead", submitLabel, onDone }: { lang: Lang; source: string; sheet?: SheetName; variant?: Variant; submitLabel?: string; onDone?: () => void }) {
   const uid = useId();
   const router = useRouter();
   const [errs, setErrs] = useState<Record<string, string>>({});
@@ -63,7 +64,7 @@ export function LeadForm({ lang, source, variant = "lead", submitLabel, onDone }
     setBusy(true);
     setFail(false);
     try {
-      const payload = { ...data, form: source, page: window.location.pathname, lang, ...utm() };
+      const payload = { ...data, form: source, sheet: sheet || SHEETS.other, page: window.location.pathname, lang, ...utm() };
       const r = await fetch("/api/lead", {
         method: "POST",
         headers: { "content-type": "application/json" },

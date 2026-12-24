@@ -8,6 +8,7 @@ import { type Lang, t } from "@/lib/i18n";
 import { useSeen } from "@/lib/seen";
 import { loc, tx } from "@/lib/tx";
 import "../app/fix23.css";
+import { SHEETS } from "@/lib/sheets";
 
 type V = React.CSSProperties & Record<`--${string}`, string | number>;
 
@@ -98,7 +99,7 @@ export function ServicesPage({ lang }: { lang: Lang }) {
             <p className="ip-lead">{tx(lang, "Sertifikatlash, audit, konsultatsiya, franchayzilar uchun tekshiruv va taʼlim — hammasi FSA standarti asosida.")}</p>
             <div className="ip-btns">
               <a className="pill pw" href="#xizmatlar">{tx(lang, "Xizmatni tanlash")}<span aria-hidden="true">↓</span></a>
-              <ApplyButton className="pill pg" source={tx(lang, "Xizmatlar — maslahat")} title={tx(lang, "Maslahat olish")}>{tx(lang, "Maslahat olish")}</ApplyButton>
+              <ApplyButton className="pill pg" source={tx(lang, "Xizmatlar — maslahat")} sheet={SHEETS.servicesConsult} title={tx(lang, "Maslahat olish")}>{tx(lang, "Maslahat olish")}</ApplyButton>
             </div>
           </div>
           <div className="ip-art"><Orbit on={hOn} keys={S.map((s) => s.icon)} /></div>
@@ -138,7 +139,7 @@ export function ServicesPage({ lang }: { lang: Lang }) {
                 </div>
                 <div className="ip-sa">
                   <span className="ip-time"><DIcon k="clock" />{s.time}</span>
-                  <ApplyButton className="pill pd" source={`Xizmat: ${s.t}`} title={s.t}>{t(lang, "apply")}<span aria-hidden="true">→</span></ApplyButton>
+                  <ApplyButton className="pill pd" source={`Xizmat: ${s.t}`} sheet={SHEETS.servicesOrder} title={s.t}>{t(lang, "apply")}<span aria-hidden="true">→</span></ApplyButton>
                 </div>
               </article>
             ))}
@@ -150,7 +151,7 @@ export function ServicesPage({ lang }: { lang: Lang }) {
         <div className="w ip-cg">
           <div><h2>{tx(lang, "Qaysi xizmat kerakligini bilmaysizmi?")}</h2><p>{tx(lang, "Qisqa suhbatda sizga mos yoʻnalishni birga aniqlaymiz.")}</p></div>
           <div className="ip-cb">
-            <ApplyButton className="pill pd" source={tx(lang, "Xizmatlar — maslahat")} title={tx(lang, "Maslahat olish")}>{tx(lang, "Maslahat olish")}<span aria-hidden="true">→</span></ApplyButton>
+            <ApplyButton className="pill pd" source={tx(lang, "Xizmatlar — maslahat")} sheet={SHEETS.servicesConsult} title={tx(lang, "Maslahat olish")}>{tx(lang, "Maslahat olish")}<span aria-hidden="true">→</span></ApplyButton>
             <Link className="pill pw" href={`/${lang}/standards`}>{tx(lang, "Standartni oʻqish")}</Link>
           </div>
         </div>
@@ -238,7 +239,7 @@ export function MembershipPage({ lang }: { lang: Lang }) {
             <p className="ip-p">{tx(lang, "Ariza aʼzolik boʻlimi pochtasiga darhol yetadi:")} <a className="ip-mail" href={`mailto:${dl(lang).CONTACT.members}`}>{dl(lang).CONTACT.members}</a></p>
             <ul className="ip-ok"><li>{tx(lang, "Menejer 1 ish kunida bogʻlanadi va hujjatlarni soʻraydi.")}</li><li>{tx(lang, "Kengash arizani 5 ish kunida koʻrib chiqadi.")}</li></ul>
           </div>
-          <div className="ip-fbox"><LeadForm lang={lang} source={tx(lang, "Aʼzolik")} variant="membership" /></div>
+          <div className="ip-fbox"><LeadForm lang={lang} source={tx(lang, "Aʼzolik")} sheet={SHEETS.membership} variant="membership" /></div>
         </div>
       </section>
     </>
@@ -316,7 +317,7 @@ export function ContactPage({ lang }: { lang: Lang }) {
             <p className="ip-p">{tx(lang, "1 ish kunida javob beramiz.")}</p>
             <ul className="ip-ok"><li>{tx(lang, "Ariza pochtamizga darhol yetadi:")} <a className="ip-mail" href={`mailto:${C.email}`}>{C.email}</a></li></ul>
           </div>
-          <div className="ip-fbox"><LeadForm lang={lang} source={tx(lang, "Aloqa")} /></div>
+          <div className="ip-fbox"><LeadForm lang={lang} source={tx(lang, "Aloqa")} sheet={SHEETS.contact} /></div>
         </div>
       </section>
     </>

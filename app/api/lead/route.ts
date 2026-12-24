@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import nodemailer from "nodemailer";
 import { mailboxFor } from "@/lib/mailbox";
+import { sheetOrOther } from "@/lib/sheets";
 
 export const runtime = "nodejs";
 
@@ -12,7 +13,7 @@ export async function POST(req: Request) {
   let body: Record<string, unknown>;
   try { body = await req.json(); } catch { return NextResponse.json({ ok: false }, { status: 400 }); }
   const lead = {
-    form: line(clean(body.form, 120)), name: line(clean(body.name, 120)), phone: line(clean(body.phone, 40)), who: line(clean(body.who, 60)),
+    form: line(clean(body.form, 120)), sheet: sheetOrOther(body.sheet), name: line(clean(body.name, 120)), phone: line(clean(body.phone, 40)), who: line(clean(body.who, 60)),
     company: line(clean(body.company, 160)), email: line(clean(body.email, 160)), sector: line(clean(body.sector, 80)), branches: line(clean(body.branches, 40)),
     comment: clean(body.comment, 2000), page: line(clean(body.page, 200)), lang: line(clean(body.lang, 4)),
     utm: ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term"].map((k) => body[k] ? `${k}=${line(clean(body[k], 100))}` : "").filter(Boolean).join(" "),
@@ -21,7 +22,7 @@ export async function POST(req: Request) {
 
   const to = mailboxFor(lead.form, lead.page);
   const rows = ([
-    ["Forma", lead.form], ["Ism", lead.name], ["Telefon", lead.phone], ["Kim", lead.who], ["Kompaniya", lead.company],
+    ["Forma", lead.form], ["Ariza joyi", lead.sheet], ["Ism", lead.name], ["Telefon", lead.phone], ["Kim", lead.who], ["Kompaniya", lead.company],
     ["Email", lead.email], ["Soha", lead.sector], ["Filiallar", lead.branches], ["Izoh", lead.comment],
     ["Sahifa", `${lead.page} (${lead.lang})`], ["UTM", lead.utm],
   ] as [string, string][]).filter(([, v]) => v);

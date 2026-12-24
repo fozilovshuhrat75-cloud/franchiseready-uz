@@ -6,6 +6,7 @@ import { tx, unit } from "@/lib/tx";
 import { ApplyButton } from "./Apply";
 import "@/app/fix7.css";
 import { useSeen } from "@/lib/seen";
+import { SHEETS } from "@/lib/sheets";
 
 /* ---------- shared: reveal once in view ---------- */
 
@@ -105,7 +106,7 @@ export function Roi({ lang, preset }: { lang: Lang; preset?: RoiPreset }) {
             )}
           </div>
         </div>
-        <ApplyButton className="btn b1" source={`Kalkulyator${p.name ? `: ${p.name}` : ""}`} title={tx(lang, "Raqamlarni ekspert bilan tekshirish")}>{tx(lang, "Raqamlarni ekspert bilan tekshirish")}</ApplyButton>
+        <ApplyButton className="btn b1" source={`Kalkulyator${p.name ? `: ${p.name}` : ""}`} sheet={SHEETS.calculator} title={tx(lang, "Raqamlarni ekspert bilan tekshirish")}>{tx(lang, "Raqamlarni ekspert bilan tekshirish")}</ApplyButton>
       </div>
     </div>
   );

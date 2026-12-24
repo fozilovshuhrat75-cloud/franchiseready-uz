@@ -5,6 +5,7 @@ import { PageHead } from "@/components/ui";
 import { dl } from "@/lib/data";
 import { type Lang, t } from "@/lib/i18n";
 import { tx } from "@/lib/tx";
+import { SHEETS } from "@/lib/sheets";
 
 export async function generateMetadata({ params }: { params: Promise<{ lang: Lang }> }): Promise<Metadata> {
   const { lang } = await params;
@@ -31,7 +32,7 @@ export default async function RatingPage({ params }: { params: Promise<{ lang: L
               <h2>{tx(lang, "Birinchi natijalar shu yerda eʼlon qilinadi")}</h2>
               <p>{tx(lang, "Reytingga faqat FSA baholashidan haqiqatan oʻtgan brendlar kiradi. Har bir natija franchayzor roziligi bilan eʼlon qilinadi: ball, daraja va asosiy raqamlar.")}</p>
               <div className="rk-e-b">
-                <ApplyButton className="btn b1 arrow" source={tx("uz", "Reyting sahifasi")} title={tx(lang, "Brendni baholash")}>{tx(lang, "Brendimni baholatish")}</ApplyButton>
+                <ApplyButton className="btn b1 arrow" source={tx("uz", "Reyting sahifasi")} sheet={SHEETS.ratingEval} title={tx(lang, "Brendni baholash")}>{tx(lang, "Brendimni baholatish")}</ApplyButton>
                 <Link className="btn b2" href={`/${lang}/check`}>{tx(lang, "Franshizani tekshirish")}</Link>
               </div>
             </div>
@@ -71,7 +72,7 @@ export default async function RatingPage({ params }: { params: Promise<{ lang: L
               <h3>{tx(lang, "Reytingga birinchilardan boʻlib kiring")}</h3>
               <p>{tx(lang, "Baholashdan oʻting — franchayzilar sizni ball va daraja orqali topadi.")}</p>
             </div>
-            <ApplyButton source={tx(lang, "Reyting sahifasi")} title={tx(lang, "Brendni baholash")}>{tx(lang, "Brendimni baholatish")} →</ApplyButton>
+            <ApplyButton source={tx(lang, "Reyting sahifasi")} sheet={SHEETS.ratingEval} title={tx(lang, "Brendni baholash")}>{tx(lang, "Brendimni baholatish")} →</ApplyButton>
           </div>
         </div>
       </section>

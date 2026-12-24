@@ -10,6 +10,7 @@ import { tx } from "@/lib/tx";
 import "../app/fix19.css";
 import { useSeen } from "@/lib/seen";
 import { INFRAN_URL } from "@/lib/data";
+import { SHEETS } from "@/lib/sheets";
 
 
 export function AboutPage({ lang }: { lang: Lang }) {
@@ -37,7 +38,7 @@ export function AboutPage({ lang }: { lang: Lang }) {
           <p className="ab-lead">{tx(lang, "FSA — franshiza bozorida ishonch va shaffoflikni oshirish uchun tuzilgan mustaqil, notijorat assotsiatsiya. Biz franshizaga xalqaro darajadagi yagona ball beramiz.")}</p>
           <div className="ab-btns">
             <Link className="pill pw" href={`/${lang}/standards`}>{tx(lang, "Standartni oʻqish")}<span aria-hidden="true">↗</span></Link>
-            <ApplyButton className="pill pg" source="Biz haqimizda" title={tx(lang, "Brendimni baholatish")}>{tx(lang, "Brendimni baholatish")}</ApplyButton>
+            <ApplyButton className="pill pg" source="Biz haqimizda" sheet={SHEETS.aboutEval} title={tx(lang, "Brendimni baholatish")}>{tx(lang, "Brendimni baholatish")}</ApplyButton>
           </div>
         </div>
       </section>

@@ -7,7 +7,7 @@ export function mailboxFor(form: string, page: string): string {
 }
 
 const LABEL: Record<string, string> = {
-  form: "Forma", name: "Ism", phone: "Telefon", who: "Kim", company: "Kompaniya", email: "Email",
+  form: "Forma", sheet: "Ariza joyi", name: "Ism", phone: "Telefon", who: "Kim", company: "Kompaniya", email: "Email",
   sector: "Soha", branches: "Filiallar", comment: "Izoh", page: "Sahifa", lang: "Til",
 };
 

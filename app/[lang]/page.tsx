@@ -16,6 +16,7 @@ import { Icon, JsonLd, Note, PostCard, TrnNotice } from "@/components/ui";
 import { INFRAN_URL, dl } from "@/lib/data";
 import { type Lang, t } from "@/lib/i18n";
 import { loc, tx } from "@/lib/tx";
+import { SHEETS } from "@/lib/sheets";
 
 const CHAPTERS: Chapter[] = [
   { t: "Hujjatlar", v: "doc", alt: "Franshiza hujjatlari tahlili", href: "/standards", p: "Franshiza paketi, shartnoma va P&L: har bir band yuridik va moliyaviy jihatdan tekshiriladi. Yashirin toʻlov va bir tomonlama shartlar shu yerda chiqadi." },
@@ -112,7 +113,7 @@ export default async function Home({ params }: { params: Promise<{ lang: Lang }>
               <li><Link href={`/${lang}/services`}><em>2</em><span><b>{tx(lang, "Baholashdan oʻting")}</b><small>{tx(lang, "Hujjatlar, moliya va joyida audit")}</small></span><i aria-hidden="true">→</i></Link></li>
               <li><Link href={`/${lang}/membership`}><em>3</em><span><b>{tx(lang, "Sertifikat va reyting")}</b><small>{tx(lang, "MOS-F1, F2 yoki F3 daraja, reytingda brend sahifasi")}</small></span><i aria-hidden="true">→</i></Link></li>
             </ol>
-            <ApplyButton className="btn b3 arrow" source={tx("uz", "Bosh sahifa — franchayzor")} title={tx(lang, "Brendimni baholatish")}>{tx(lang, "Brendimni baholatish")}</ApplyButton>
+            <ApplyButton className="btn b3 arrow" source={tx("uz", "Bosh sahifa — franchayzor")} sheet={SHEETS.homeEval} title={tx(lang, "Brendimni baholatish")}>{tx(lang, "Brendimni baholatish")}</ApplyButton>
           </article>
         </div>
       </section>
@@ -231,7 +232,7 @@ export default async function Home({ params }: { params: Promise<{ lang: Lang }>
               <div><dt>Instagram</dt><dd><a href={dl(lang).CONTACT.instagramHref} target="_blank" rel="noopener noreferrer">{dl(lang).CONTACT.instagram}</a></dd></div>
             </dl>
           </div>
-          <div className="fbox"><LeadForm lang={lang} source={tx(lang, "Bosh sahifa")} /></div>
+          <div className="fbox"><LeadForm lang={lang} source={tx(lang, "Bosh sahifa")} sheet={SHEETS.home} /></div>
         </div>
       </section>
     </>
