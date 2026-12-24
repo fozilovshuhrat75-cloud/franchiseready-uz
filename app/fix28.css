@@ -36,3 +36,6 @@
 :root .rs-hero::before{background:linear-gradient(90deg,rgba(8,9,14,.84) 0%,rgba(8,9,14,.52) 38%,rgba(8,9,14,.1) 72%,rgba(8,9,14,0) 100%),linear-gradient(180deg,rgba(8,9,14,.35) 0%,transparent 22%,transparent 72%,#0b0b0b)}
 @media(max-width:900px){:root .rs-hero::before{background:linear-gradient(180deg,rgba(8,9,14,.55),rgba(8,9,14,.78) 60%,#0b0b0b)}}
 :root .rs-toc{background:rgba(14,15,24,.66);border-color:rgba(255,255,255,.14)}
+/* Research contact card (replaced the PDF card, bek 2026-12-24) */
+:root .rs-pdf .rs-pdf-k{color:#8a90ff;letter-spacing:.02em;font-size:13px}
+:root .rs-pdf .btn{background:#ff5200;color:#171717;border-color:#ff5200}

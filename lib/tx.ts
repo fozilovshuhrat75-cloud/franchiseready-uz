@@ -1003,6 +1003,11 @@ const TX: Record<string, [string, string]> = {
   "sertifikat berilmaydi": ["сертификат не выдаётся", "no certificate"],
   "sertifikat darajasi: MOS-F1, F2, F3": ["уровня сертификата: MOS-F1, F2, F3", "certificate levels: MOS-F1, F2, F3"],
   "sertifikat": ["сертификат", "certificate"],
+  "Tadqiqot boʻyicha savollar": ["Вопросы по исследованию", "Questions about the research"],
+  "Raqamlar, metodika yoki hamkorlik boʻyicha bizga yozing.": ["Пишите нам по цифрам, методике или сотрудничеству.", "Write to us about the numbers, the method or partnership."],
+  "Bogʻlanish": ["Связаться", "Contact us"],
+  "Brendingizni standart boʻyicha baholating": ["Оцените свой бренд по стандарту", "Get your brand assessed against the standard"],
+  "10 mezon, 100 ball va MOS-F darajasi. Ariza qoldiring, biz siz bilan bogʻlanamiz.": ["10 критериев, 100 баллов и уровень MOS-F. Оставьте заявку, и мы свяжемся с вами.", "10 criteria, 100 points and a MOS-F level. Leave a request and we will contact you."],
 };
 
 const IX = { ru: 0, en: 1 } as const;

@@ -1,7 +1,6 @@
 "use client";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
-import { ApplyButton } from "@/components/Apply";
 import { BgVideo } from "@/components/Cinema";
 import { CopyBox, Share } from "@/components/Client";
 import type { Lang } from "@/lib/i18n";
@@ -9,9 +8,8 @@ import { media } from "@/lib/media";
 import { tx } from "@/lib/tx";
 import "../app/fix17.css";
 import "../app/fix26.css";
-import { fnum, RESEARCH } from "@/lib/data";
+import { CONTACT, fnum, RESEARCH } from "@/lib/data";
 import { useSeen } from "@/lib/seen";
-import { SHEETS } from "@/lib/sheets";
 
 type R = typeof RESEARCH;
 
@@ -76,8 +74,7 @@ export function ResearchPage({ lang, R }: { lang: Lang; R: R }) {
               <span><b>{R.asOf.split(" ")[0]}</b> {R.asOf.split(" ").slice(1).join(" ")}</span>
             </div>
             <div className="rs-btns">
-              <ApplyButton className="pill pw" source={`Tadqiqot PDF ${y}`} sheet={SHEETS.researchPdf} title={`${title} — PDF`} gate="tadqiqot">{tx(lang, "PDF yuklab olish")}<span aria-hidden="true">↓</span></ApplyButton>
-              <a className="pill pg" href="#raqamlar">{tx(lang, "Raqamlarni koʻrish")}</a>
+              <a className="pill pw" href="#raqamlar">{tx(lang, "Raqamlarni koʻrish")}<span aria-hidden="true">↓</span></a>
             </div>
           </div>
           <nav className="rs-toc" aria-label={tx(lang, "Mundarija")}>
@@ -218,10 +215,10 @@ export function ResearchPage({ lang, R }: { lang: Lang; R: R }) {
               <div className="rs-share"><Share title={`${title} — FSA`} path={`/${lang}/research/${y}`} /></div>
             </div>
             <div className="rs-card rs-pdf">
-              <span className="rs-pdf-k">PDF · {y}</span>
-              <h3>{tx(lang, "Toʻliq hisobotni yuklab oling")}</h3>
-              <p>{tx(lang, "Barcha grafiklar, sohalar kesimi va metodika bir faylda.")}</p>
-              <ApplyButton className="btn b1 arrow" source={`Tadqiqot PDF ${y}`} sheet={SHEETS.researchPdf} title={`${title} — PDF`} gate="tadqiqot">{tx(lang, "PDF yuklab olish")}</ApplyButton>
+              <span className="rs-pdf-k">{CONTACT.email}</span>
+              <h3>{tx(lang, "Tadqiqot boʻyicha savollar")}</h3>
+              <p>{tx(lang, "Raqamlar, metodika yoki hamkorlik boʻyicha bizga yozing.")}</p>
+              <Link className="btn b1 arrow" href={`/${lang}/contact`}>{tx(lang, "Bogʻlanish")}</Link>
             </div>
           </div>
         </div>

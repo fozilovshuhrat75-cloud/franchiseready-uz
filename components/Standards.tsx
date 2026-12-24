@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { ApplyButton } from "@/components/Apply";
 import { Logo } from "@/components/Logo";
 import { dl } from "@/lib/data";
-import { type Lang, t } from "@/lib/i18n";
+import type { Lang } from "@/lib/i18n";
 import { tx, unit } from "@/lib/tx";
 import "../app/fix21.css";
 import { useSeen } from "@/lib/seen";
@@ -138,7 +138,6 @@ export function StandardsPage({ lang }: { lang: Lang }) {
             <p className="st-lead">{tx(lang, "Franshizani baholash uchun 10 ta ochiq mezon va 100 ballik tizim. Franchayzor oʻzini tekshiradi, franchayzi esa nimaga qarash kerakligini biladi.")}</p>
             <div className="st-btns">
               <a className="pill pw" href="#mezonlar">{tx(lang, "Mezonlarni koʻrish")}<span aria-hidden="true">↓</span></a>
-              <ApplyButton className="pill pg" source={tx(lang, "Standart PDF")} sheet={SHEETS.standardsPdf} title={tx(lang, "Franshiza standarti v1.0")} gate="standart">{t(lang, "dlPdf")}</ApplyButton>
             </div>
             <div className="st-kp">
               <div><b>10</b><span>{tx(lang, "mezon")}</span></div>
@@ -298,13 +297,13 @@ export function StandardsPage({ lang }: { lang: Lang }) {
       <section className="st-sec st-cta">
         <div className="w st-cg">
           <div>
-            <h2>{tx(lang, "Standartning toʻliq matni")}</h2>
-            <p>PDF · v1.0, 2026 · {tx(lang, "Mezonlar, tekshiruv tartibi va hujjatlar roʻyxati")}</p>
+            <h2>{tx(lang, "Brendingizni standart boʻyicha baholating")}</h2>
+            <p>{tx(lang, "10 mezon, 100 ball va MOS-F darajasi. Ariza qoldiring, biz siz bilan bogʻlanamiz.")}</p>
             <p className="st-mail">{tx(lang, "Baholash va sertifikat boʻyicha:")} <a href={`mailto:${dl(lang).CONTACT.cert}`}>{dl(lang).CONTACT.cert}</a></p>
           </div>
           <div className="st-cb">
-            <ApplyButton className="pill pd" source={tx(lang, "Standart PDF")} sheet={SHEETS.standardsPdf} title={tx(lang, "Franshiza standarti v1.0")} gate="standart">{t(lang, "dlPdf")}</ApplyButton>
-            <ApplyButton className="pill pw" source="Standartlar" sheet={SHEETS.standardsEval} title={tx(lang, "Brendimni baholatish")}>{tx(lang, "Brendimni baholatish")}<span aria-hidden="true">→</span></ApplyButton>
+            <ApplyButton className="pill pd" source="Standartlar" sheet={SHEETS.standardsEval} title={tx(lang, "Brendimni baholatish")}>{tx(lang, "Brendimni baholatish")}<span aria-hidden="true">→</span></ApplyButton>
+            <a className="pill pw" href="#mezonlar">{tx(lang, "Mezonlarni koʻrish")}<span aria-hidden="true">↑</span></a>
           </div>
         </div>
       </section>

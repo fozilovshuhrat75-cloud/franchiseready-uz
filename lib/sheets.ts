@@ -6,8 +6,6 @@ export const SHEETS = {
   ratingEval: "Reyting — baholatish",
   standardsEval: "Standartlar — baholatish",
   aboutEval: "Biz haqimizda — baholatish",
-  standardsPdf: "Standartlar — PDF",
-  researchPdf: "Tadqiqot — PDF",
   servicesConsult: "Xizmatlar — maslahat",
   servicesOrder: "Xizmatlar — buyurtma",
   membership: "Aʼzolik",
