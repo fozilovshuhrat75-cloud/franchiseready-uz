@@ -727,7 +727,7 @@ const TX: Record<string, [string, string]> = {
   "Reytingni qanday oʻqish": ["Как читать рейтинг", "How to read the rating"],
   "Ball — 100 dan": ["Балл — из 100", "Score — out of 100"],
   "FSA ekspertlari hujjatlar va joyida audit asosida 10 mezon boʻyicha bergan baho. Qancha yuqori — shuncha ishonchli.": ["Оценка экспертов FSA по 10 критериям на основе документов и аудита на месте. Чем выше, тем надёжнее.", "FSA experts' score on 10 criteria, based on documents and an on-site audit. Higher means more reliable."],
-  "Daraja — ball oralıgʻı": ["Уровень — диапазон балла", "Grade — the score band"],
+  "Daraja — ball oraligʻi": ["Уровень — диапазон балла", "Grade — the score band"],
   "MOS-F1: 85+ namunaviy · MOS-F2: 70+ mos · MOS-F3: 50+ shartli mos. 50 dan past — sertifikat yoʻq.": ["MOS-F1: 85+ образцовый · MOS-F2: 70+ соответствует · MOS-F3: 50+ условно. Ниже 50 — без сертификата.", "MOS-F1: 85+ exemplary · MOS-F2: 70+ compliant · MOS-F3: 50+ conditional. Below 50: no certificate."],
   "Qoplanish — pul qaytish muddati": ["Окупаемость — срок возврата денег", "Payback — when your money comes back"],
   "Kiritgan investitsiyangiz ishlayotgan nuqtalar hisobotiga koʻra taxminan necha oyda qaytadi.": ["Примерно за сколько месяцев вернутся вложения, по отчётам действующих точек.", "Roughly how many months until your investment comes back, based on real outlet reports."],
@@ -1008,6 +1008,7 @@ const TX: Record<string, [string, string]> = {
   "Bogʻlanish": ["Связаться", "Contact us"],
   "Brendingizni standart boʻyicha baholating": ["Оцените свой бренд по стандарту", "Get your brand assessed against the standard"],
   "10 mezon, 100 ball va MOS-F darajasi. Ariza qoldiring, biz siz bilan bogʻlanamiz.": ["10 критериев, 100 баллов и уровень MOS-F. Оставьте заявку, и мы свяжемся с вами.", "10 criteria, 100 points and a MOS-F level. Leave a request and we will contact you."],
+  "FSA yangiliklari, maqolalar va tadbirlar tez orada shu yerda chiqadi. Hozircha yangiliklarni Telegram va Instagramda kuzating.": ["Новости FSA, статьи и мероприятия скоро появятся здесь. Пока следите за новостями в Telegram и Instagram.", "FSA news, articles and events will appear here soon. For now, follow our news on Telegram and Instagram."],
 };
 
 const IX = { ru: 0, en: 1 } as const;

@@ -124,6 +124,10 @@ export function fnum(lang: Lang, n: number, dec = n % 1 ? 1 : 0): string {
 }
 
 export type NewsItem = { s: string; c: "news" | "articles" | "events"; d: string; t: string; x: string; h: number; tm?: string; r?: string; img?: string; v?: number; m?: number };
+/* bek 2026-12-24: the news below are samples, so the section is hidden (menu, footer, home, sitemap; /news shows "coming soon").
+   Put real items here and set NEWS_LIVE = true to bring it back. */
+export const NEWS_LIVE = false;
+
 export const NEWS: NewsItem[] = [
   { s: "royalti-ortacha", c: "articles", d: "2026-12-14", tm: "11:05", r: "Franchayzilarga", img: "counter", v: 2310, m: 6, t: "Royalti qancha boʻlish kerak? Sohalar boʻyicha oʻrtacha koʻrsatkichlar", x: "Umumiy ovqatlanish, taʼlim va xizmatlarda royalti va marketing yigʻimlari taqqoslandi.", h: 30 },
   { s: "audit-qanday", c: "articles", d: "2026-12-13", tm: "16:40", r: "Franchayzorlarga", img: "barista", v: 1975, m: 7, t: "Joyida audit qanday oʻtadi: bir kunlik tekshiruv ichidan", x: "Ekspertlar nuqtada nimalarni tekshiradi va franchayzor qanday tayyorlanish kerak.", h: 16 },

@@ -13,7 +13,7 @@ import "../fix15.css";
 import { media } from "@/lib/media";
 import "../fix4.css";
 import { Icon, JsonLd, Note, PostCard, TrnNotice } from "@/components/ui";
-import { INFRAN_URL, dl } from "@/lib/data";
+import { INFRAN_URL, NEWS_LIVE, dl } from "@/lib/data";
 import { type Lang, t } from "@/lib/i18n";
 import { loc, tx } from "@/lib/tx";
 import { SHEETS } from "@/lib/sheets";
@@ -187,12 +187,14 @@ export default async function Home({ params }: { params: Promise<{ lang: Lang }>
       </section>
 
 
+      {NEWS_LIVE && (
       <section className="band soft">
         <div className="w">
           <div className="sh"><h2>{tx(lang, "Soʻnggi yangiliklar")}</h2><Link className="lnk" href={`/${lang}/news`}>{tx(lang, "Barcha yangiliklar →")}</Link></div>
           <div className="news">{dl(lang).NEWS.slice(0, 3).map((n, i) => <PostCard key={n.s} n={n} i={i} lang={lang} />)}</div>
         </div>
       </section>
+      )}
 
       <section className="band">
         <div className="w grid g2" style={{ gap: "clamp(28px,5vw,80px)", alignItems: "start" }}>

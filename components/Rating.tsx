@@ -207,7 +207,7 @@ export function RatingStats({ lang }: { lang: Lang }) {
           </li>
           <li>
             <span className="rk-gi rk-gl"><i className="gA">F1</i><i className="gB">F2</i><i className="gC">F3</i></span>
-            <div><b>{tx(lang, "Daraja — ball oralıgʻı")}</b><p>{tx(lang, "MOS-F1: 85+ namunaviy · MOS-F2: 70+ mos · MOS-F3: 50+ shartli mos. 50 dan past — sertifikat yoʻq.")}</p></div>
+            <div><b>{tx(lang, "Daraja — ball oraligʻi")}</b><p>{tx(lang, "MOS-F1: 85+ namunaviy · MOS-F2: 70+ mos · MOS-F3: 50+ shartli mos. 50 dan past — sertifikat yoʻq.")}</p></div>
           </li>
           <li>
             <span className="rk-gi rk-gt">{ex.pay}<small>{unit(lang, "mo")}</small></span>

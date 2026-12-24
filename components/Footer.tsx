@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { dl } from "@/lib/data";
 import { NAV, type Lang, t } from "@/lib/i18n";
+import { NEWS_LIVE } from "@/lib/data";
 import { LogoFull } from "./Logo";
 import { SocialIcon } from "./SocialIcon";
 import { tx } from "@/lib/tx";
@@ -22,7 +23,7 @@ export function Footer({ lang }: { lang: Lang }) {
           </div>
           <div>
             <h4>{t(lang, "pages")}</h4>
-            <ul>{NAV.map((n) => <li key={n.href}><Link href={`/${lang}${n.href}`}>{t(lang, n.k)}</Link></li>)}</ul>
+            <ul>{NAV.filter((n) => NEWS_LIVE || n.href !== "/news").map((n) => <li key={n.href}><Link href={`/${lang}${n.href}`}>{t(lang, n.k)}</Link></li>)}</ul>
           </div>
           <div>
             <h4>{t(lang, "moreP")}</h4>

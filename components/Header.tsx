@@ -7,6 +7,7 @@ import { LANGS, type Lang, t } from "@/lib/i18n";
 import { Logo } from "./Logo";
 import { useApply } from "./Apply";
 import { tx } from "@/lib/tx";
+import { NEWS_LIVE } from "@/lib/data";
 
 /* Top navigation grouped by who the visitor is: fewer choices, clearer paths. */
 type Item = { href: string; t: string; d: string };
@@ -26,7 +27,7 @@ const MENU: Entry[] = [
     { href: "/membership", t: "Aʼzolik", d: "Franchayzor va franchayzilar uchun" },
   ] },
   { href: "/research", t: "Tadqiqot", d: "" },
-  { href: "/news", t: "Yangiliklar", d: "" },
+  ...(NEWS_LIVE ? [{ href: "/news", t: "Yangiliklar", d: "" }] : []),
   { href: "/about", t: "Biz haqimizda", d: "" },
 ];
 

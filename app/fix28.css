@@ -39,3 +39,33 @@
 /* Research contact card (replaced the PDF card, bek 2026-12-24) */
 :root .rs-pdf .rs-pdf-k{color:#8a90ff;letter-spacing:.02em;font-size:13px}
 :root .rs-pdf .btn{background:#ff5200;color:#171717;border-color:#ff5200}
+
+/* Rating page levels + CTA (rules from fix9.css, which only loads with the old catalog) */
+.rk-how{background:var(--soft);border-top:1px solid var(--line)}
+.rk-how-h{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:32px}
+.rk-how-h h2{margin:0;max-width:22ch}
+.rk-lv{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.rk-lv li{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:24px;display:flex;flex-direction:column;gap:6px;position:relative;overflow:hidden}
+.rk-lv li::before{content:"";position:absolute;left:0;right:0;top:0;height:4px;background:var(--rc,#8a8a85)}
+.rk-lv .gA{--rc:var(--or)}.rk-lv .gB{--rc:var(--ink)}.rk-lv .gC{--rc:#8a8a85}.rk-lv .gX{--rc:#d92d20}
+.rk-lv-g{width:48px;height:48px;border-radius:12px;display:grid;place-items:center;font-size:22px;font-weight:800;background:var(--rc);color:#fff;margin-bottom:10px}
+.rk-lv .gA .rk-lv-g{color:#171717}.rk-lv .gB .rk-lv-g{color:var(--bg)}
+.rk-lv b{font-size:18px}
+.rk-lv small{font-size:14px;color:var(--mut);font-weight:700}
+.rk-lv p{margin:6px 0 14px;color:var(--mut);font-size:15px;line-height:1.5}
+.rk-lv a{margin-top:auto;font-weight:700;font-size:14px;text-decoration:none;color:var(--ink)}
+.rk-lv a:hover{color:var(--or)}
+@media(max-width:1000px){.rk-lv{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.rk-lv{grid-template-columns:minmax(0,1fr)}}
+
+.rk-cta{margin-top:20px;border-radius:20px;background:#171717;color:#f2f2f2;padding:clamp(24px,3vw,36px) clamp(24px,3vw,40px);display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap;position:relative;overflow:hidden}
+.rk-cta::after{content:"";position:absolute;right:-80px;top:-120px;width:320px;height:320px;border-radius:50%;background:radial-gradient(circle,rgba(255,82,0,.35),transparent 65%);pointer-events:none}
+.rk-cta h3{margin:0 0 6px;font-size:clamp(22px,2.2vw,28px);color:#fff}
+.rk-cta p{margin:0;color:#a9a9a4}
+.rk-cta .btn{position:relative;z-index:1}
+@media(max-width:560px){.rk-cta .btn{width:100%;justify-content:center}}
+
+.rk-band{padding-top:clamp(32px,4vw,56px)}
+/* News "coming soon" (bek 2026-12-24: sample news hidden) */
+.nw-soon{padding-bottom:clamp(64px,8vw,120px);min-height:56vh}
+.nw-soon-b{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}

@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
-import { notFound } from "next/navigation";
+import { notFound, redirect } from "next/navigation";
 import { Share } from "@/components/Client";
 import { Crumb, JsonLd, PostCard, Thumb, TrnNotice, Words } from "@/components/ui";
-import { dl } from "@/lib/data";
+import { NEWS_LIVE, dl } from "@/lib/data";
 import { LANGS, SITE, type Lang, fmtDate, t } from "@/lib/i18n";
 import { tx } from "@/lib/tx";
 import "@/app/fix12.css";
@@ -20,6 +20,7 @@ export async function generateMetadata({ params }: { params: Promise<{ lang: Lan
 
 export default async function Article({ params }: { params: Promise<{ lang: Lang; slug: string }> }) {
   const { lang, slug } = await params;
+  if (!NEWS_LIVE) redirect(`/${lang}/news`);
   const n = dl(lang).NEWS.find((x) => x.s === slug);
   if (!n) notFound();
   const rel = [...dl(lang).NEWS.filter((x) => x !== n && x.c === n.c), ...dl(lang).NEWS.filter((x) => x !== n && x.c !== n.c)].slice(0, 3);
