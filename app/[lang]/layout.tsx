@@ -71,6 +71,8 @@ export default async function LangLayout({ children, params }: { children: React
             url: SITE,
             email: dl(lang).CONTACT.email,
             telephone: dl(lang).CONTACT.phone,
+            address: { "@type": "PostalAddress", streetAddress: t(lang, "addr"), addressLocality: "Tashkent", addressCountry: "UZ" },
+            hasMap: dl(lang).CONTACT.mapHref,
             founder: { "@type": "Person", name: tx(lang, "Jurabek Kulnazarov") },
             sameAs: dl(lang).CONTACT.social.map((s) => s[2]),
           }}

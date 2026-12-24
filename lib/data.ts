@@ -175,6 +175,9 @@ export const CONTACT = {
   instagram: "@fsa_uzbekistan",
   instagramHref: "https://www.instagram.com/fsa_uzbekistan/",
   hours: "Du–Ju, 9:00–18:00",
+  /* FSA's own card on Yandex Maps (bek 2026-12-24: the address links there). Point = Shota Rustaveli 142 per Yandex. */
+  mapHref: "https://yandex.uz/maps/org/franshiza_standartlari_assotsiatsiyasi/166445775733/",
+  geo: [41.26265, 69.22785] as [number, number],
   social: ([
     ["Telegram", "TG", "https://t.me/fsa_uz"],
     ["Instagram", "IG", "https://www.instagram.com/fsa_uzbekistan/"], // bek 2026-12-23

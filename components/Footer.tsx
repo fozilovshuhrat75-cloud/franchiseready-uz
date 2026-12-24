@@ -38,7 +38,7 @@ export function Footer({ lang }: { lang: Lang }) {
               <li><a href={dl(lang).CONTACT.phoneHref}>{dl(lang).CONTACT.phone}</a></li>
               <li><a href={`mailto:${dl(lang).CONTACT.email}`}>{dl(lang).CONTACT.email}</a></li>
               {TELEGRAM_LIVE && <li><a href={dl(lang).CONTACT.telegramHref}>Telegram: {dl(lang).CONTACT.telegram}</a></li>}
-              <li>{t(lang, "addr")}</li>
+              <li><a href={dl(lang).CONTACT.mapHref} target="_blank" rel="noopener noreferrer">{t(lang, "addr")}</a></li>
             </ul>
           </div>
         </div>

@@ -258,9 +258,9 @@ export function ContactPage({ lang }: { lang: Lang }) {
     ["phone", tx(lang, "Telefon"), C.phone, C.phoneHref],
     ["send", "Telegram", C.telegram, C.telegramHref],
     ["mail", "Email", C.email, `mailto:${C.email}`],
-    ["pin", tx(lang, "Manzil"), addr, null],
+    ["pin", tx(lang, "Manzil"), addr, C.mapHref],
   ].filter((x) => TELEGRAM_LIVE || x[0] !== "send") as [string, string, string, string | null][];
-  const q = encodeURIComponent("Tashkent, Shota Rustaveli street 142");
+  const [lat, lon] = C.geo;
   return (
     <>
       <section className="cx ip-hero ip-hs">
@@ -294,15 +294,15 @@ export function ContactPage({ lang }: { lang: Lang }) {
           <div className="ip-mapw">
             <div className="ip-map">
               <div className="ip-mfb" aria-hidden="true"><svg viewBox="0 0 600 360" preserveAspectRatio="xMidYMid slice"><path d="M-20 250C120 230 180 120 330 140S520 60 640 90M60 -20 140 380M300 -20 260 380M470 -20 520 380M-20 60H640M-20 320C200 300 420 330 640 300" /></svg><span className="ip-mpin" /><b>{addr}</b></div>
-              <iframe title={tx(lang, "Xarita")} src={`https://www.google.com/maps?q=${q}&z=15&output=embed`} loading="lazy" referrerPolicy="no-referrer-when-downgrade" />
+              <iframe title={tx(lang, "Xarita")} src={`https://yandex.uz/map-widget/v1/?ll=${lon}%2C${lat}&z=17&pt=${lon}%2C${lat}%2Cpm2rdm`} loading="lazy" referrerPolicy="no-referrer-when-downgrade" />
             </div>
             <div className="ip-mi">
               <DIcon k="clock" className="big on" />
               <small>{tx(lang, "Ish vaqti")}</small><b>{C.hours}</b>
               <p>{tx(lang, "1 ish kunida javob beramiz.")}</p>
               <div className="ip-mb">
-                <a className="pill pd" href={`https://yandex.uz/maps/?text=${q}`} target="_blank" rel="noopener noreferrer">{tx(lang, "Yandex Kartalar")}</a>
-                <a className="pill pl" href={`https://maps.google.com/?q=${q}`} target="_blank" rel="noopener noreferrer">Google Maps</a>
+                <a className="pill pd" href={C.mapHref} target="_blank" rel="noopener noreferrer">{tx(lang, "Yandex Kartalar")}</a>
+                <a className="pill pl" href={`https://maps.google.com/?q=${lat},${lon}`} target="_blank" rel="noopener noreferrer">Google Maps</a>
               </div>
             </div>
           </div>
