@@ -38,7 +38,7 @@ const D = {
   req: ["Majburiy maydon", "Обязательное поле", "Required field"],
   badPhone: ["Raqamni toʻliq kiriting", "Введите номер полностью", "Enter the full number"],
   badMail: ["Email notoʻgʻri", "Неверный email", "Invalid email"],
-  sendErr: ["Yuborib boʻlmadi. Telegram orqali yozing.", "Не удалось отправить. Напишите в Telegram.", "Could not send. Please message us on Telegram."],
+  sendErr: ["Yuborib boʻlmadi. Iltimos, qoʻngʻiroq qiling yoki info@fsa.uz manziliga yozing.", "Не удалось отправить. Позвоните нам или напишите на info@fsa.uz.", "Could not send. Please call us or email info@fsa.uz."],
   consent: ["Yuborish orqali maxfiylik siyosatiga rozilik bildirasiz.", "Отправляя, вы соглашаетесь с политикой конфиденциальности.", "By sending you agree to the privacy policy."],
   formT: ["Ariza qoldiring — 1 ish kunida bogʻlanamiz", "Оставьте заявку — свяжемся в течение 1 рабочего дня", "Leave a request — we reply within 1 business day"],
   more: ["Batafsil", "Подробнее", "Learn more"],

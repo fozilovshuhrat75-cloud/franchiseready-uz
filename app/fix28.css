@@ -69,3 +69,9 @@
 /* News "coming soon" (bek 2026-12-24: sample news hidden) */
 .nw-soon{padding-bottom:clamp(64px,8vw,120px);min-height:56vh}
 .nw-soon-b{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+
+/* bek 2026-12-24: Telegram hidden, so the contact page has 3 tiles (phone, email, address) */
+:root .ip-tiles.ip-t3{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(max-width:1000px){:root .ip-tiles.ip-t3{grid-template-columns:repeat(2,minmax(0,1fr))}:root .ip-tiles.ip-t3 .ip-tile:last-child{grid-column:1/-1}}
+@media(max-width:600px){:root .ip-tiles.ip-t3{grid-template-columns:minmax(0,1fr)}}
+:root .nowrap{white-space:nowrap}

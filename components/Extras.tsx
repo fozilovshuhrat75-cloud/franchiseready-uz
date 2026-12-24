@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState, type FormEvent } from "react";
-import { dl } from "@/lib/data";
+import { TELEGRAM_LIVE, dl } from "@/lib/data";
 import type { Lang } from "@/lib/i18n";
 import { tx } from "@/lib/tx";
 import "../app/fix20.css";
@@ -206,7 +206,7 @@ export function Assistant({ lang }: { lang: Lang }) {
     const hit = QA.find((x) => x.k.test(s));
     setMsgs((m) => [...m, { b: false, t: s }]);
     setQ("");
-    setTimeout(() => setMsgs((m) => [...m, hit ? { b: true, t: tx(lang, hit.a), l: hit.l && [tx(lang, hit.l[0]), hit.l[1]] } : { b: true, t: `${tx(lang, "Bu savolga mutaxassisimiz javob beradi. Telegramga yozing:")} ${dl(lang).CONTACT.telegram}`, l: [tx(lang, "Aloqa"), "contact"] }]), 450);
+    setTimeout(() => setMsgs((m) => [...m, hit ? { b: true, t: tx(lang, hit.a), l: hit.l && [tx(lang, hit.l[0]), hit.l[1]] } : { b: true, t: (TELEGRAM_LIVE ? `${tx(lang, "Bu savolga mutaxassisimiz javob beradi. Telegramga yozing:")} ${dl(lang).CONTACT.telegram}` : `${tx(lang, "Bu savolga mutaxassisimiz javob beradi. Qoʻngʻiroq qiling:")} ${dl(lang).CONTACT.phone}`), l: [tx(lang, "Aloqa"), "contact"] }]), 450);
   };
   return (
     <>

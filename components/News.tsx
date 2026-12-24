@@ -2,7 +2,7 @@
 import "@/app/fix12.css";
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
-import { dl, fnum, type NewsItem } from "@/lib/data";
+import { TELEGRAM_LIVE, dl, fnum, type NewsItem } from "@/lib/data";
 import { type Lang, fmtDate, t } from "@/lib/i18n";
 import { tx } from "@/lib/tx";
 import { Thumb } from "./ui";
@@ -201,11 +201,11 @@ export function NewsHub({ lang, built }: { lang: Lang; built: string }) {
             </div>
           )}
 
-          <a className="nw-box nw-tg" href={dl(lang).CONTACT.telegramHref} target="_blank" rel="noopener noreferrer">
+          {TELEGRAM_LIVE && <a className="nw-box nw-tg" href={dl(lang).CONTACT.telegramHref} target="_blank" rel="noopener noreferrer">
             <b>{tx(lang, "Yangiliklarni Telegramda oling")}</b>
             <span>{tx(lang, "Reyting yangilanishlari va yangi maqolalar — birinchi boʻlib.")}</span>
             <em>{dl(lang).CONTACT.telegram} →</em>
-          </a>
+          </a>}
         </aside>
       </div>
     </>

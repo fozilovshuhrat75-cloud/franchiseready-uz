@@ -13,7 +13,7 @@ import "../fix15.css";
 import { media } from "@/lib/media";
 import "../fix4.css";
 import { Icon, JsonLd, Note, PostCard, TrnNotice } from "@/components/ui";
-import { INFRAN_URL, NEWS_LIVE, dl } from "@/lib/data";
+import { INFRAN_URL, NEWS_LIVE, TELEGRAM_LIVE, dl } from "@/lib/data";
 import { type Lang, t } from "@/lib/i18n";
 import { loc, tx } from "@/lib/tx";
 import { SHEETS } from "@/lib/sheets";
@@ -198,7 +198,7 @@ export default async function Home({ params }: { params: Promise<{ lang: Lang }>
 
       <section className="band">
         <div className="w grid g2" style={{ gap: "clamp(28px,5vw,80px)", alignItems: "start" }}>
-          <div><div className="kick">{tx(lang, "Savol-javob")}</div><h2>{tx(lang, "Koʻp beriladigan savollar")}</h2><p className="lead">{tx(lang, "Javob topmadingizmi? Telegramga yozing:")} {dl(lang).CONTACT.telegram}</p></div>
+          <div><div className="kick">{tx(lang, "Savol-javob")}</div><h2>{tx(lang, "Koʻp beriladigan savollar")}</h2><p className="lead">{TELEGRAM_LIVE ? <>{tx(lang, "Javob topmadingizmi? Telegramga yozing:")} {dl(lang).CONTACT.telegram}</> : <>{tx(lang, "Javob topmadingizmi? Qoʻngʻiroq qiling:")} <a className="nowrap" href={dl(lang).CONTACT.phoneHref}>{dl(lang).CONTACT.phone}</a></>}</p></div>
           <div className="acc">
             {loc(lang, FAQ).map(([q, a], i) => (
               <details key={q} open={i === 0}>
@@ -230,7 +230,7 @@ export default async function Home({ params }: { params: Promise<{ lang: Lang }>
             <p className="lead">{tx(lang, "Baholash, sertifikatlash, aʼzolik yoki konsultatsiya boʻyicha savolingizni qoldiring.")}</p>
             <dl className="cl-list">
               <div><dt>{tx(lang, "Telefon")}</dt><dd><a href={dl(lang).CONTACT.phoneHref}>{dl(lang).CONTACT.phone}</a></dd></div>
-              <div><dt>Telegram</dt><dd><a href={dl(lang).CONTACT.telegramHref}>{dl(lang).CONTACT.telegram}</a></dd></div>
+              {TELEGRAM_LIVE && <div><dt>Telegram</dt><dd><a href={dl(lang).CONTACT.telegramHref}>{dl(lang).CONTACT.telegram}</a></dd></div>}
               <div><dt>Instagram</dt><dd><a href={dl(lang).CONTACT.instagramHref} target="_blank" rel="noopener noreferrer">{dl(lang).CONTACT.instagram}</a></dd></div>
             </dl>
           </div>

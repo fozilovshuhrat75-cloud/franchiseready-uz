@@ -1009,6 +1009,11 @@ const TX: Record<string, [string, string]> = {
   "Brendingizni standart boʻyicha baholating": ["Оцените свой бренд по стандарту", "Get your brand assessed against the standard"],
   "10 mezon, 100 ball va MOS-F darajasi. Ariza qoldiring, biz siz bilan bogʻlanamiz.": ["10 критериев, 100 баллов и уровень MOS-F. Оставьте заявку, и мы свяжемся с вами.", "10 criteria, 100 points and a MOS-F level. Leave a request and we will contact you."],
   "FSA yangiliklari, maqolalar va tadbirlar tez orada shu yerda chiqadi. Hozircha yangiliklarni Telegram va Instagramda kuzating.": ["Новости FSA, статьи и мероприятия скоро появятся здесь. Пока следите за новостями в Telegram и Instagram.", "FSA news, articles and events will appear here soon. For now, follow our news on Telegram and Instagram."],
+  "Javob topmadingizmi? Qoʻngʻiroq qiling:": ["Не нашли ответ? Позвоните:", "Didn't find an answer? Call us:"],
+  "Menejerimiz 1 ish kunida bogʻlanadi. Shoshilinch boʻlsa, qoʻngʻiroq qiling:": ["Менеджер свяжется в течение 1 рабочего дня. Если срочно — позвоните:", "A manager will contact you within 1 business day. If it's urgent, call us:"],
+  "FSA yangiliklari, maqolalar va tadbirlar tez orada shu yerda chiqadi. Hozircha yangiliklarni Instagramda kuzating.": ["Новости FSA, статьи и мероприятия скоро появятся здесь. Пока следите за новостями в Instagram.", "FSA news, articles and events will appear here soon. For now, follow our news on Instagram."],
+  "Bu savolga mutaxassisimiz javob beradi. Qoʻngʻiroq qiling:": ["На этот вопрос ответит наш специалист. Позвоните:", "Our specialist will answer this. Call us:"],
+  "Savolingiz boʻlsa — qoʻngʻiroq qiling, email yozing yoki formani toʻldiring.": ["Есть вопрос — позвоните, напишите на email или заполните форму.", "Have a question? Call, email us or fill in the form."],
 };
 
 const IX = { ru: 0, en: 1 } as const;

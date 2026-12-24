@@ -160,9 +160,13 @@ export const QUIZ: [string, [string, number][]][] = [
 /** inFran website: bek asked the About-page inFran mention to link there (2026-12-18). Confirm the exact address with bek. */
 export const INFRAN_URL = "https://in-fran.com";
 
+/* bek 2026-12-24: the Telegram channel is not ready yet, so every FSA Telegram link is hidden
+   (contact, footer, home, thanks, chat helper, news). Set TELEGRAM_LIVE = true to bring them back. */
+export const TELEGRAM_LIVE = false;
+
 export const CONTACT = {
-  phone: "+998 71 555-00-00",
-  phoneHref: "tel:+998715550000",
+  phone: "+998 88 317-07-07", // bek 2026-12-24
+  phoneHref: "tel:+998883170707",
   email: "info@fsa.uz",
   members: "members@fsa.uz",
   cert: "certification@fsa.uz",
@@ -171,13 +175,13 @@ export const CONTACT = {
   instagram: "@fsa_uzbekistan",
   instagramHref: "https://www.instagram.com/fsa_uzbekistan/",
   hours: "Du–Ju, 9:00–18:00",
-  social: [
+  social: ([
     ["Telegram", "TG", "https://t.me/fsa_uz"],
     ["Instagram", "IG", "https://www.instagram.com/fsa_uzbekistan/"], // bek 2026-12-23
     // Add FSA's other real accounts here when bek sends them (only real profile links, never bare homepages):
     // ["YouTube", "YT", "https://youtube.com/@<handle>"],
     // ["LinkedIn", "in", "https://linkedin.com/company/<handle>"], ["Facebook", "FB", "https://facebook.com/<handle>"],
-  ] as [string, string, string][],
+  ] as [string, string, string][]).filter((s) => TELEGRAM_LIVE || s[0] !== "Telegram"),
 };
 
 /* All sample data in one language (Uzbek text is translated through lib/tx). Cached per language. */

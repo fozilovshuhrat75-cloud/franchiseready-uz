@@ -3,7 +3,7 @@ import Link from "next/link";
 import { useState } from "react";
 import { ApplyButton } from "@/components/Apply";
 import { LeadForm } from "@/components/LeadForm";
-import { dl } from "@/lib/data";
+import { TELEGRAM_LIVE, dl } from "@/lib/data";
 import { type Lang, t } from "@/lib/i18n";
 import { useSeen } from "@/lib/seen";
 import { loc, tx } from "@/lib/tx";
@@ -259,7 +259,7 @@ export function ContactPage({ lang }: { lang: Lang }) {
     ["send", "Telegram", C.telegram, C.telegramHref],
     ["mail", "Email", C.email, `mailto:${C.email}`],
     ["pin", tx(lang, "Manzil"), addr, null],
-  ];
+  ].filter((x) => TELEGRAM_LIVE || x[0] !== "send") as [string, string, string, string | null][];
   const q = encodeURIComponent("Tashkent, Shota Rustaveli street 142");
   return (
     <>
@@ -268,10 +268,10 @@ export function ContactPage({ lang }: { lang: Lang }) {
           <div className="ip-hin">
             <div className="kick">{t(lang, "contact")}</div>
             <h1>{tx(lang, "Savolingiz bormi?")} <em>{tx(lang, "Yozing.")}</em></h1>
-            <p className="ip-lead">{tx(lang, "Savolingiz boʻlsa — qoʻngʻiroq qiling, Telegramga yozing yoki formani toʻldiring.")}</p>
+            <p className="ip-lead">{tx(lang, TELEGRAM_LIVE ? "Savolingiz boʻlsa — qoʻngʻiroq qiling, Telegramga yozing yoki formani toʻldiring." : "Savolingiz boʻlsa — qoʻngʻiroq qiling, email yozing yoki formani toʻldiring.")}</p>
             <div className="ip-btns">
-              <a className="pill pw" href={C.telegramHref} target="_blank" rel="noopener noreferrer">{tx(lang, "Telegramga yozish")}<span aria-hidden="true">↗</span></a>
-              <a className="pill pg" href={C.instagramHref} target="_blank" rel="noopener noreferrer">Instagram<span aria-hidden="true">↗</span></a>
+              {TELEGRAM_LIVE && <a className="pill pw" href={C.telegramHref} target="_blank" rel="noopener noreferrer">{tx(lang, "Telegramga yozish")}<span aria-hidden="true">↗</span></a>}
+              <a className={TELEGRAM_LIVE ? "pill pg" : "pill pw"} href={C.instagramHref} target="_blank" rel="noopener noreferrer">Instagram<span aria-hidden="true">↗</span></a>
               <a className="pill pg" href="#form">{tx(lang, "Murojaat yuborish")}</a>
             </div>
           </div>
@@ -281,7 +281,7 @@ export function ContactPage({ lang }: { lang: Lang }) {
 
       <section className="ip-sec">
         <div className="w">
-          <div className={`ip-tiles${cOn ? " on" : ""}`} ref={cRef}>
+          <div className={`ip-tiles ip-t${tiles.length}${cOn ? " on" : ""}`} ref={cRef}>
             {tiles.map(([ic, h, v, href], i) => (
               <div key={ic} className="ip-tile" style={{ "--d": i } as V}>
                 <DIcon k={ic} className="big" />

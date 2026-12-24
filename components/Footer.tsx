@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { dl } from "@/lib/data";
 import { NAV, type Lang, t } from "@/lib/i18n";
-import { NEWS_LIVE } from "@/lib/data";
+import { NEWS_LIVE, TELEGRAM_LIVE } from "@/lib/data";
 import { LogoFull } from "./Logo";
 import { SocialIcon } from "./SocialIcon";
 import { tx } from "@/lib/tx";
@@ -37,7 +37,7 @@ export function Footer({ lang }: { lang: Lang }) {
             <ul>
               <li><a href={dl(lang).CONTACT.phoneHref}>{dl(lang).CONTACT.phone}</a></li>
               <li><a href={`mailto:${dl(lang).CONTACT.email}`}>{dl(lang).CONTACT.email}</a></li>
-              <li><a href={dl(lang).CONTACT.telegramHref}>Telegram: {dl(lang).CONTACT.telegram}</a></li>
+              {TELEGRAM_LIVE && <li><a href={dl(lang).CONTACT.telegramHref}>Telegram: {dl(lang).CONTACT.telegram}</a></li>}
               <li>{t(lang, "addr")}</li>
             </ul>
           </div>
