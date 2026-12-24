@@ -7,6 +7,7 @@ import { BrandCard, Crumb, Grade, JsonLd, Note, Ring, TrnNotice } from "@/compon
 import { getFranchise, usd, usdOne, dl } from "@/lib/data";
 import { LANGS, SITE, type Lang, t } from "@/lib/i18n";
 import { tx, unit } from "@/lib/tx";
+import { alt } from "@/lib/seo";
 
 export function generateStaticParams() {
   return LANGS.flatMap((lang) => dl(lang).FRANCHISES.map((f) => ({ lang, id: f.id })));
@@ -23,7 +24,7 @@ export async function generateMetadata({ params }: { params: Promise<{ lang: Lan
       ru: `Франшиза ${f.n} (${f.s}) получила ${f.sc} баллов по стандарту FSA. Инвестиции ${usd(f.inv, lang)}, окупаемость ${f.pay} мес., точек: ${f.loc}.`,
       en: `${f.n} (${f.s}) scored ${f.sc} on the FSA standard. Investment ${usd(f.inv, lang)}, payback ${f.pay} months, ${f.loc} outlets.`,
     }[lang],
-    alternates: { canonical: `/${lang}/rating/${f.id}` },
+    alternates: alt(lang, `/rating/${f.id}`),
   };
 }
 

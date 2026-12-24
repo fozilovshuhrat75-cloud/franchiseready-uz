@@ -5,10 +5,11 @@ import { CheckHero, CheckSide } from "@/components/Inner";
 import { Note } from "@/components/ui";
 import { type Lang, t } from "@/lib/i18n";
 import { tx } from "@/lib/tx";
+import { alt } from "@/lib/seo";
 
 export async function generateMetadata({ params }: { params: Promise<{ lang: Lang }> }): Promise<Metadata> {
   const { lang } = await params;
-  return { title: t(lang, "check"), description: tx(lang, "Franshizani sotib olishdan oldin 10 ta savolga javob bering va FSA mezonlariga qanchalik mos ekanini bilib oling."), alternates: { canonical: `/${lang}/check` } };
+  return { title: t(lang, "check"), description: tx(lang, "Franshizani sotib olishdan oldin 10 ta savolga javob bering va FSA mezonlariga qanchalik mos ekanini bilib oling."), alternates: alt(lang, `/check`) };
 }
 
 export default async function Check({ params }: { params: Promise<{ lang: Lang }> }) {

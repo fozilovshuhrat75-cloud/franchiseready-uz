@@ -22,6 +22,7 @@ import { JsonLd } from "@/components/ui";
 import { dl } from "@/lib/data";
 import { LANGS, SITE, isLang, t, type Lang } from "@/lib/i18n";
 import { tx } from "@/lib/tx";
+import { OG_HOST } from "@/lib/seo";
 
 export const dynamicParams = false;
 export function generateStaticParams() {
@@ -45,8 +46,9 @@ export async function generateMetadata({ params }: { params: Promise<{ lang: str
     title: { default: tx(lang, "FSA — Franshiza Standartlari Assotsiatsiyasi | Toshkent"), template: "%s — FSA" },
     description: tx(lang, "FSA — franshizalarning mustaqil reytingi va standarti. 10 ta ochiq mezon, 100 ballik baholash, sertifikatlash va Oʻzbekiston franshiza bozori tadqiqoti."),
     alternates: { canonical: `/${lang}`, languages: { uz: "/uz", ru: "/ru", en: "/en", "x-default": "/uz" } },
-    openGraph: { type: "website", siteName: "FSA.UZ", locale: lang },
-    icons: { icon: "/icon.svg" },
+    openGraph: { type: "website", siteName: "FSA.UZ", locale: { uz: "uz_UZ", ru: "ru_RU", en: "en_US" }[lang], images: [{ url: `${OG_HOST}/og/og-${lang}.png`, width: 1200, height: 630, alt: "FSA — Franchise Standards Association of Uzbekistan" }] },
+    twitter: { card: "summary_large_image", images: [`${OG_HOST}/og/og-${lang}.png`] },
+    icons: { icon: "/icon.svg", apple: "/apple-icon.png" },
   };
 }
 

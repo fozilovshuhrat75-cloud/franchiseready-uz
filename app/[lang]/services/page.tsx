@@ -2,10 +2,11 @@ import type { Metadata } from "next";
 import { ServicesPage } from "@/components/Inner";
 import { type Lang, t } from "@/lib/i18n";
 import { tx } from "@/lib/tx";
+import { alt } from "@/lib/seo";
 
 export async function generateMetadata({ params }: { params: Promise<{ lang: Lang }> }): Promise<Metadata> {
   const { lang } = await params;
-  return { title: t(lang, "services"), description: tx(lang, "Franshiza sertifikatlash, audit, konsultatsiya, franchayzilar uchun tekshiruv va taʼlim."), alternates: { canonical: `/${lang}/services` } };
+  return { title: t(lang, "services"), description: tx(lang, "Franshiza sertifikatlash, audit, konsultatsiya, franchayzilar uchun tekshiruv va taʼlim."), alternates: alt(lang, `/services`) };
 }
 
 export default async function Services({ params }: { params: Promise<{ lang: Lang }> }) {

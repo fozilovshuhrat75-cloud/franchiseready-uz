@@ -2,10 +2,11 @@ import type { Metadata } from "next";
 import { MembershipPage } from "@/components/Inner";
 import { type Lang, t } from "@/lib/i18n";
 import { tx } from "@/lib/tx";
+import { alt } from "@/lib/seo";
 
 export async function generateMetadata({ params }: { params: Promise<{ lang: Lang }> }): Promise<Metadata> {
   const { lang } = await params;
-  return { title: t(lang, "membership"), description: tx(lang, "FSA aʼzolik turlari: franchayzor va franchayzi. Afzalliklar va qabul bosqichlari."), alternates: { canonical: `/${lang}/membership` } };
+  return { title: t(lang, "membership"), description: tx(lang, "FSA aʼzolik turlari: franchayzor va franchayzi. Afzalliklar va qabul bosqichlari."), alternates: alt(lang, `/membership`) };
 }
 
 const TIERS: [string, string, string[], boolean][] = [

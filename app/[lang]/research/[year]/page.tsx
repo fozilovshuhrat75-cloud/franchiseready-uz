@@ -4,6 +4,7 @@ import { dl } from "@/lib/data";
 import { LANGS, type Lang } from "@/lib/i18n";
 import { tx } from "@/lib/tx";
 import { ResearchView } from "../view";
+import { alt } from "@/lib/seo";
 
 export const dynamicParams = false;
 export function generateStaticParams() {
@@ -11,7 +12,7 @@ export function generateStaticParams() {
 }
 export async function generateMetadata({ params }: { params: Promise<{ lang: Lang; year: string }> }): Promise<Metadata> {
   const { lang, year } = await params;
-  return { title: `${tx(lang, "Oʻzbekiston franshiza bozori")} ${year} — ${tx(lang, "FSA tadqiqoti")}`, description: dl(lang).RESEARCH.summary, alternates: { canonical: `/${lang}/research/${year}` } };
+  return { title: { absolute: `${tx(lang, "Oʻzbekiston franshiza bozori")} ${year} — ${tx(lang, "FSA tadqiqoti")}` }, description: dl(lang).RESEARCH.summary, alternates: alt(lang, `/research/${year}`) };
 }
 export default async function ResearchYear({ params }: { params: Promise<{ lang: Lang; year: string }> }) {
   const { lang, year } = await params;

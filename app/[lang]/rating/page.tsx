@@ -6,13 +6,14 @@ import { dl } from "@/lib/data";
 import { type Lang, t } from "@/lib/i18n";
 import { tx } from "@/lib/tx";
 import { SHEETS } from "@/lib/sheets";
+import { alt } from "@/lib/seo";
 
 export async function generateMetadata({ params }: { params: Promise<{ lang: Lang }> }): Promise<Metadata> {
   const { lang } = await params;
   return {
     title: t(lang, "rating"),
     description: tx(lang, "Oʻzbekiston franshizalarining mustaqil reytingi: 10 mezon, 100 ballik baholash, investitsiya, qoplanish muddati va sertifikat."),
-    alternates: { canonical: `/${lang}/rating` },
+    alternates: alt(lang, `/rating`),
   };
 }
 

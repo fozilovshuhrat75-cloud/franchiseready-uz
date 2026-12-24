@@ -40,12 +40,17 @@ export function BgVideo({ src, poster, className }: { src: string; poster: strin
     if (!v || !src) return;
     const nav = navigator as Navigator & { connection?: { saveData?: boolean } };
     if (matchMedia("(prefers-reduced-motion: reduce)").matches || nav.connection?.saveData) return;
-    setOn(true);
+    /* attach the file only when the section is about one screen away, so phones don't download
+       every background video on page load; then play/pause while it is visible */
+    const near = new IntersectionObserver(([e]) => {
+      if (e.isIntersecting) { setOn(true); near.disconnect(); }
+    }, { rootMargin: "100% 0px" });
+    near.observe(v);
     const io = new IntersectionObserver(([e]) => {
       if (e.isIntersecting) v.play().catch(() => {}); else v.pause();
     }, { threshold: 0.05 });
     io.observe(v);
-    return () => io.disconnect();
+    return () => { near.disconnect(); io.disconnect(); };
   }, [src]);
   if (!src) return null;
   return (

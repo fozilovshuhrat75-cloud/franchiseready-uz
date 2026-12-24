@@ -3,10 +3,11 @@ import { PageHead } from "@/components/ui";
 import { dl } from "@/lib/data";
 import { type Lang, t } from "@/lib/i18n";
 import { tx } from "@/lib/tx";
+import { alt } from "@/lib/seo";
 
 export async function generateMetadata({ params }: { params: Promise<{ lang: Lang }> }): Promise<Metadata> {
   const { lang } = await params;
-  return { title: t(lang, "privacy"), alternates: { canonical: `/${lang}/privacy` } };
+  return { title: t(lang, "privacy"), alternates: alt(lang, `/privacy`) };
 }
 
 export default async function Privacy({ params }: { params: Promise<{ lang: Lang }> }) {

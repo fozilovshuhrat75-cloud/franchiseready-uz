@@ -6,6 +6,8 @@ import { NEWS_LIVE, dl } from "@/lib/data";
 import { LANGS, SITE, type Lang, fmtDate, t } from "@/lib/i18n";
 import { tx } from "@/lib/tx";
 import "@/app/fix12.css";
+import { alt } from "@/lib/seo";
+import { OG_HOST } from "@/lib/seo";
 
 export const dynamicParams = false;
 export function generateStaticParams() {
@@ -15,7 +17,7 @@ export async function generateMetadata({ params }: { params: Promise<{ lang: Lan
   const { lang, slug } = await params;
   const n = dl(lang).NEWS.find((x) => x.s === slug);
   if (!n) return {};
-  return { title: n.t, description: n.x, alternates: { canonical: `/${lang}/news/${n.s}` }, openGraph: { type: "article", title: n.t, description: n.x, publishedTime: n.d } };
+  return { title: n.t, description: n.x, alternates: alt(lang, `/news/${n.s}`), openGraph: { type: "article", title: n.t, description: n.x, publishedTime: n.d, images: [`${OG_HOST}/og/og-${lang}.png`] } };
 }
 
 export default async function Article({ params }: { params: Promise<{ lang: Lang; slug: string }> }) {

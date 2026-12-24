@@ -5,10 +5,11 @@ import { NewsHub } from "@/components/News";
 import { Note, Words } from "@/components/ui";
 import { type Lang, fmtDate, t } from "@/lib/i18n";
 import { tx } from "@/lib/tx";
+import { alt } from "@/lib/seo";
 
 export async function generateMetadata({ params }: { params: Promise<{ lang: Lang }> }): Promise<Metadata> {
   const { lang } = await params;
-  return { title: t(lang, "news"), description: tx(lang, "FSA yangiliklari, franshiza bozori boʻyicha maqolalar va tadbirlar."), alternates: { canonical: `/${lang}/news` }, ...(NEWS_LIVE ? {} : { robots: { index: false, follow: true } }) };
+  return { title: t(lang, "news"), description: tx(lang, "FSA yangiliklari, franshiza bozori boʻyicha maqolalar va tadbirlar."), alternates: alt(lang, `/news`), ...(NEWS_LIVE ? {} : { robots: { index: false, follow: true } }) };
 }
 
 export default async function News({ params }: { params: Promise<{ lang: Lang }> }) {
