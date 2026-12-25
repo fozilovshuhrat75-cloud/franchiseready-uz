@@ -91,7 +91,7 @@ export function AboutPage({ lang }: { lang: Lang }) {
             <blockquote>«{tx(lang, "Franshiza — bu shunchaki biznes emas, tayyor tizim. Tizimni esa oʻlchash mumkin.")}»</blockquote>
             <h3>{tx(lang, "Jurabek Kulnazarov")}</h3>
             <p className="ab-role">{tx(lang, "FSA asoschisi")}</p>
-            <p className="ab-bio">{tx(lang, "FSA faoliyatini ijrochi direktor boshqaradi. Kengash raisi aʼzo franchayzorlar orasidan saylanadi. Standart boʻyicha qarorlarni Standart kengashi qabul qiladi.")}</p>
+            <p className="ab-bio">{tx(lang, "FSA faoliyatini ijrochi direktor boshqaradi. Kengash raisi va aʼzolari franchayzorlar orasidan saylanadi. MOS-F standartlari boʻyicha qarorlarni standart kengashlari qabul qiladi.")}</p>
             {DIRECTOR && <p className="ab-bio"><b>{DIRECTOR}</b> — {tx(lang, "FSA ijrochi direktori")}</p>}
           </div>
         </div>
@@ -119,15 +119,15 @@ export function AboutPage({ lang }: { lang: Lang }) {
           <div className="ab-hd">
             <div className="kick">{tx(lang, "Kengash")}</div>
             <h2>{tx(lang, "Qarorni kim qabul qiladi")}</h2>
-            <p>{tx(lang, "Kengashning koʻpchiligi franchayzorlar boʻladi. Kengash aʼzolik arizalarini koʻrib chiqadi.")}</p>
+            <p>{tx(lang, "Kengash raisi va aʼzolari franchayzorlar orasidan saylanadi. MOS-F standartlari boʻyicha qarorlarni standart kengashlari qabul qiladi.")}</p>
           </div>
           {COUNCIL.length > 0 ? (
             <ul className="ab-cn">{COUNCIL.map(([n, r, c]) => <li key={n}><span>{n.split(" ").map((w) => w[0]).join("").slice(0, 2)}</span><div><b>{n}</b>{" "}<small>{tx(lang, r)} · {c}</small></div></li>)}</ul>
           ) : (
             <>
               <div className="ab-why ab-gov">
-                <div><b>{tx(lang, "Kengash")}</b>{" "}<p>{tx(lang, "Raisi aʼzo franchayzorlar orasidan saylanadi. Aʼzolik arizalarini koʻrib chiqadi.")}</p></div>
-                <div><b>{tx(lang, "Standart kengashi")}</b>{" "}<p>{tx(lang, "Standart, mezonlar va eʼtirozlar boʻyicha yakuniy qarorni qabul qiladi.")}</p></div>
+                <div><b>{tx(lang, "Kengash")}</b>{" "}<p>{tx(lang, "Raisi va aʼzolari franchayzorlar orasidan saylanadi. Aʼzolik arizalarini koʻrib chiqadi.")}</p></div>
+                <div><b>{tx(lang, "Standart kengashlari")}</b>{" "}<p>{tx(lang, "MOS-F standartlari, mezonlar va eʼtirozlar boʻyicha yakuniy qarorni qabul qiladi.")}</p></div>
                 <div><b>{tx(lang, "Ijrochi direktor")}</b>{" "}<p>{tx(lang, "FSA ning kundalik faoliyatini boshqaradi.")}</p></div>
               </div>
               <p className="ab-soon">{tx(lang, "Tarkib tasdiqlangach, kengash aʼzolarining ismi va lavozimi shu yerda eʼlon qilinadi.")}</p>

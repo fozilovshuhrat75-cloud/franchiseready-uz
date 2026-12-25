@@ -27,8 +27,8 @@ export const WALLS: [string, string, string[]][] = [
   ]],
   ["Boshqaruvni ajratamiz", "Qarorlar bir kishining qoʻlida emas.", [
     "FSA faoliyatini ijrochi direktor boshqaradi.",
-    "Kengash raisi aʼzo franchayzorlar orasidan saylanadi.",
-    "Standart boʻyicha qarorlarni Standart kengashi qabul qiladi.",
+    "Kengash raisi va aʼzolari franchayzorlar orasidan saylanadi.",
+    "MOS-F standartlari boʻyicha qarorlarni standart kengashlari qabul qiladi.",
   ]],
 ];
 

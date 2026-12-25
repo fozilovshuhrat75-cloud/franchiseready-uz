@@ -180,7 +180,7 @@ export default async function Home({ params }: { params: Promise<{ lang: Lang }>
             <blockquote>{tx(lang, "«Franshiza — bu shunchaki biznes emas, tayyor tizim. Tizimni esa oʻlchash mumkin.»")}</blockquote>
             <h3 style={{ marginBottom: 4 }}>{tx(lang, "Jurabek Kulnazarov")}</h3>
             <p className="mut">{tx(lang, "FSA asoschisi")}</p>
-            <p className="ld-tx">{tx(lang, "FSA faoliyatini ijrochi direktor boshqaradi. Kengash raisi aʼzo franchayzorlar orasidan saylanadi. Standart boʻyicha qarorlarni Standart kengashi qabul qiladi.")}</p>
+            <p className="ld-tx">{tx(lang, "FSA faoliyatini ijrochi direktor boshqaradi. Kengash raisi va aʼzolari franchayzorlar orasidan saylanadi. MOS-F standartlari boʻyicha qarorlarni standart kengashlari qabul qiladi.")}</p>
             <Link className="btn b2 arrow" href={`/${lang}/about`}>{t(lang, "about")}</Link>
           </div>
         </div>
