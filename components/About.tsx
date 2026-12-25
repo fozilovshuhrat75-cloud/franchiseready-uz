@@ -9,7 +9,7 @@ import { media } from "@/lib/media";
 import { tx } from "@/lib/tx";
 import "../app/fix19.css";
 import { useSeen } from "@/lib/seen";
-import { INFRAN_URL } from "@/lib/data";
+import { COUNCIL, DIRECTOR } from "@/lib/data";
 import { SHEETS } from "@/lib/sheets";
 
 
@@ -21,10 +21,10 @@ export function AboutPage({ lang }: { lang: Lang }) {
     ["MOS-F", tx(lang, "Franshiza"), "91", 0.91, "/ 100"],
   ];
   const values: [string, string, string][] = [
-    ["01", tx(lang, "Mustaqillik"), tx(lang, "Baholash natijasi aʼzolik toʻloviga bogʻliq emas.")],
+    ["01", tx(lang, "Mustaqillik"), tx(lang, "Baholash natijasi toʻlovga ham, aʼzolikka ham bogʻliq emas.")],
     ["02", tx(lang, "Ochiqlik"), tx(lang, "Mezonlar va baholash tizimi hammaga ochiq.")],
     ["03", tx(lang, "Professionallik"), tx(lang, "Xalqaro tajriba va mahalliy bozor bilimi.")],
-    ["04", tx(lang, "Hamjamiyat"), tx(lang, "Franchayzor, franchayzi va ekspertlar bir maydonda.")],
+    ["04", tx(lang, "Hamjamiyat"), tx(lang, "Franchayzor, franchayzi va mustaqil baholovchilar bir maydonda.")],
   ];
 
   return (
@@ -72,7 +72,7 @@ export function AboutPage({ lang }: { lang: Lang }) {
         <div className="w">
           <div className="ab-mis">
             <div><div className="kick">{tx(lang, "Missiya")}</div><h2>{tx(lang, "Franshiza — tushunarli va xavfsiz investitsiya boʻlishi kerak")}</h2></div>
-            <p>{tx(lang, "Markaziy Osiyoda franshizani tanlash va baholash uchun yagona, ochiq standartni yaratamiz. Franchayzorlarga sifatni isbotlashga, franchayzilarga esa ongli qaror qabul qilishga yordam beramiz.")}</p>
+            <p>{tx(lang, "Oʻzbekistonda franshizani tanlash va baholash uchun yagona, ochiq standartni yaratamiz. Franchayzorga sifatini isbotlash, franchayziga esa ongli tanlash uchun asos beramiz.")}</p>
           </div>
           <div className="ab-vals">
             {values.map(([n, h, p]) => <div key={n} className="ab-v"><i>{n}</i><h3>{h}</h3><p>{p}</p></div>)}
@@ -90,42 +90,51 @@ export function AboutPage({ lang }: { lang: Lang }) {
             <div className="kick">{tx(lang, "Rahbariyat")}</div>
             <blockquote>«{tx(lang, "Franshiza — bu shunchaki biznes emas, tayyor tizim. Tizimni esa oʻlchash mumkin.")}»</blockquote>
             <h3>{tx(lang, "Jurabek Kulnazarov")}</h3>
-            <p className="ab-role">{tx(lang, "FSA asoschisi va raisi")}</p>
-            <p className="ab-bio">{tx(lang, "Jurabek Kulnazarov — franshiza upakovkasi va rivojlantirish bilan shugʻullanuvchi inFran kompaniyasi asoschisi, International Franchise Association (IFA) supplier aʼzosi. U franshiza bozoriga yagona va ochiq oʻlchov kerakligini koʻrib, FSA ni taʼsis etdi.")}</p>
-            <div className="ab-aff">
-              <a className="ab-af in" href={INFRAN_URL} target="_blank" rel="noopener noreferrer">
-                <span className="ab-af-l img"><img src="/img/infran-logo.webp" alt="inFran" width={1338} height={444} loading="lazy" /></span>
-                <span className="ab-af-t"><b>{tx(lang, "inFran asoschisi")}</b><small>{tx(lang, "Franshiza upakovkasi va rivojlantirish")}</small></span>
-                <i aria-hidden="true">↗</i>
-              </a>
-              <div className="ab-af ifa">
-                <span className="ab-af-l img"><img src="/img/ifa-logo.webp" alt="IFA — International Franchise Association" width={272} height={82} loading="lazy" /></span>
-                <span className="ab-af-t"><b>{tx(lang, "IFA supplier aʼzosi")}</b><small>International Franchise Association</small></span>
-              </div>
-            </div>
+            <p className="ab-role">{tx(lang, "FSA asoschisi")}</p>
+            <p className="ab-bio">{tx(lang, "FSA faoliyatini ijrochi direktor boshqaradi. Kengash raisi aʼzo franchayzorlar orasidan saylanadi. Standart boʻyicha qarorlarni Standart kengashi qabul qiladi.")}</p>
+            {DIRECTOR && <p className="ab-bio"><b>{DIRECTOR}</b> — {tx(lang, "FSA ijrochi direktori")}</p>}
           </div>
         </div>
       </section>
 
-      {/* IFA */}
-      <section className="ab-sec ab-dark">
+      {/* independence */}
+      <section className="ab-sec ab-dark" id="mustaqillik">
         <div className="w ab-ifa">
           <div>
-            <div className="kick">{tx(lang, "Xalqaro aloqalar")}</div>
-            <h2>{tx(lang, "IFA bilan aloqa")}</h2>
-            <p>{tx(lang, "FSA asoschisi International Franchise Association (IFA) supplier aʼzosi. Standartimiz xalqaro amaliyotga tayanadi va mahalliy bozorga moslashtirilgan.")}</p>
+            <div className="kick">{tx(lang, "Mustaqillik")}</div>
+            <h2>{tx(lang, "Baholaymiz, lekin sotmaymiz")}</h2>
+            <p>{tx(lang, "FSA — notijorat assotsiatsiya. Biz baholaymiz, lekin maslahat bermaymiz va franshiza sotmaymiz. Baholashni FSA reyestridagi mustaqil baholovchilar oʻtkazadi. Toʻlov natijaga taʼsir qilmaydi.")}</p>
           </div>
-          <div className="ab-ifa-c">
-            <div className="ab-ifa-top"><b>IFA</b><span>International Franchise Association</span></div>
-            <ul>
-              <li><i>✓</i>{tx(lang, "Asoschi IFA supplier aʼzosi")}</li>
-              <li><i>✓</i>{tx(lang, "Xalqaro metodikaga tayangan standart")}</li>
-              <li><i>✓</i>{tx(lang, "Markaziy Osiyo uchun standart")}</li>
-            </ul>
+          <div className="ab-ifa-c ab-ind">
+            <Link href={`/${lang}/independence`}><b>{tx(lang, "Devor qoidalari")}</b><span>{tx(lang, "Baholash va sotuvni ajratadigan ochiq qoidalar")}</span><i aria-hidden="true">→</i></Link>
+            <Link href={`/${lang}/ethics`}><b>{tx(lang, "Etika kodeksi")}</b><span>{tx(lang, "Aʼzolar, baholovchilar va xodimlar uchun tamoyillar")}</span><i aria-hidden="true">→</i></Link>
+            <Link href={`/${lang}/verify`}><b>{tx(lang, "Sertifikatlar reyestri")}</b><span>{tx(lang, "Har bir sertifikatning darajasi, sanasi va holati")}</span><i aria-hidden="true">→</i></Link>
           </div>
         </div>
       </section>
 
+      {/* council */}
+      <section className="ab-sec" id="kengash">
+        <div className="w">
+          <div className="ab-hd">
+            <div className="kick">{tx(lang, "Kengash")}</div>
+            <h2>{tx(lang, "Qarorni kim qabul qiladi")}</h2>
+            <p>{tx(lang, "Kengashning koʻpchiligi franchayzorlar boʻladi. Kengash aʼzolik arizalarini koʻrib chiqadi.")}</p>
+          </div>
+          {COUNCIL.length > 0 ? (
+            <ul className="ab-cn">{COUNCIL.map(([n, r, c]) => <li key={n}><span>{n.split(" ").map((w) => w[0]).join("").slice(0, 2)}</span><div><b>{n}</b><small>{tx(lang, r)} · {c}</small></div></li>)}</ul>
+          ) : (
+            <>
+              <div className="ab-why ab-gov">
+                <div><b>{tx(lang, "Kengash")}</b><p>{tx(lang, "Raisi aʼzo franchayzorlar orasidan saylanadi. Aʼzolik arizalarini koʻrib chiqadi.")}</p></div>
+                <div><b>{tx(lang, "Standart kengashi")}</b><p>{tx(lang, "Standart, mezonlar va eʼtirozlar boʻyicha yakuniy qarorni qabul qiladi.")}</p></div>
+                <div><b>{tx(lang, "Ijrochi direktor")}</b><p>{tx(lang, "FSA ning kundalik faoliyatini boshqaradi.")}</p></div>
+              </div>
+              <p className="ab-soon">{tx(lang, "Tarkib tasdiqlangach, kengash aʼzolarining ismi va lavozimi shu yerda eʼlon qilinadi.")}</p>
+            </>
+          )}
+        </div>
+      </section>
     </>
   );
 }

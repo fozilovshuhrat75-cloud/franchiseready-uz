@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState, type FormEvent } from "react";
-import { TELEGRAM_LIVE, dl } from "@/lib/data";
+import { TELEGRAM_LIVE, certified, dl } from "@/lib/data";
 import type { Lang } from "@/lib/i18n";
 import { tx } from "@/lib/tx";
 import "../app/fix20.css";
@@ -49,8 +49,8 @@ export function Gauge({ lang }: { lang: Lang }) {
           {dl(lang).LEVELS.map((l, k) => (
             <button key={l.g} type="button" role="tab" aria-selected={k === i} className={k === i ? "on" : ""} onClick={() => pick(k)} onMouseEnter={() => pick(k)} onFocus={() => pick(k)}>
               <i style={{ background: GAUGE[k].c }} />
-              <b>{l.g}</b>
-              <span className="ln">{l.n}</span>
+              <b>{l.g}</b>{" "}
+              <span className="ln">{l.n}</span>{" "}
               <span className="lr">{l.r}</span>
             </button>
           ))}
@@ -71,7 +71,7 @@ export function Gauge({ lang }: { lang: Lang }) {
         </svg>
         <figcaption>
           <b className="g-num">{n}</b>
-          <span className="g-code" style={{ color: GAUGE[i].c }}>{L.g === "—" ? tx(lang, "Mos emas") : `${L.g} · ${L.n}`}</span>
+          <span className="g-code" style={{ color: GAUGE[i].c }}>{certified(L) ? `${L.g} · ${L.n}` : `${L.n} · ${L.g}`}</span>
           <small>{L.d}</small>
         </figcaption>
       </figure>
@@ -79,21 +79,16 @@ export function Gauge({ lang }: { lang: Lang }) {
   );
 }
 
-/* ---------- Sertifikatni tekshirish: live registry lookup ---------- */
+/* ---------- Home: certificate search. It always opens the registry page (/verify), never the free test ---------- */
 export function CertCheck({ lang }: { lang: Lang }) {
   const r = useRouter();
   const [q, setQ] = useState("");
-  const all = dl(lang).FRANCHISES;
-  const ex = all.find((f) => f.gk === "A") ?? all[0]; // undefined while the registry is empty
-  const k = q.trim().toLowerCase();
-  const hit = k ? all.find((f) => f.no.toLowerCase() === k || f.n.toLowerCase().includes(k) || f.no.toLowerCase().includes(k)) : undefined;
-  const f = k ? hit : ex;
   const go = (e: FormEvent) => {
     e.preventDefault();
-    if (hit) r.push(`/${lang}/rating/${hit.id}`);
+    const k = q.trim();
+    r.push(`/${lang}/verify${k ? `?q=${encodeURIComponent(k)}` : ""}`);
   };
-  const tries = [all[0]?.n, all.find((x) => x.gk === "X")?.n, ex?.no].filter(Boolean) as string[];
-  const ok = f && f.gk !== "X";
+  const live = dl(lang).REGISTRY.length > 0;
   return (
     <div className="hc-in">
       <div className="hc-l">
@@ -103,51 +98,18 @@ export function CertCheck({ lang }: { lang: Lang }) {
         <form className="hc-form" role="search" onSubmit={go}>
           <label className="sr" htmlFor="cq">{tx(lang, "Brend nomi yoki sertifikat raqami")}</label>
           <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.6-3.6" /></svg>
-          <input id="cq" value={q} onChange={(e) => setQ(e.target.value)} placeholder={ex ? `${tx(lang, "Brend yoki")} ${ex.no}` : tx(lang, "Brend nomi yoki sertifikat raqami")} autoComplete="off" spellCheck={false} />
+          <input id="cq" value={q} onChange={(e) => setQ(e.target.value)} placeholder={tx(lang, "Brend nomi yoki sertifikat raqami")} autoComplete="off" spellCheck={false} />
           <button className="btn b1 arrow" type="submit">{tx(lang, "Tekshirish")}</button>
         </form>
-        {tries.length > 0 && (
-          <div className="hc-try">
-            <span>{tx(lang, "Sinab koʻring:")}</span>
-            {tries.map((t) => <button key={t} type="button" onClick={() => setQ(t)}>{t}</button>)}
-          </div>
-        )}
         <p className="hc-mail">{tx(lang, "Sertifikat boʻyicha savollar:")} <a href={`mailto:${dl(lang).CONTACT.cert}`}>{dl(lang).CONTACT.cert}</a></p>
       </div>
-      <div className="hc-r" aria-live="polite">
-        {f ? (
-          <Link href={`/${lang}/rating/${f.id}`} className={`hc-card${ok ? "" : " bad"}`}>
-            <div className="hc-top">
-              <span className="hc-lbl">{k ? tx(lang, "FSA reyestri") : tx(lang, "Namuna natija")}</span>
-              <span className={`hc-st${ok ? "" : " no"}`}>{ok ? tx(lang, "✓ Sertifikat amal qiladi") : tx(lang, "Sertifikat berilmagan")}</span>
-            </div>
-            <div className="hc-id">
-              <span className="hc-logo">{f.ini}</span>
-              <div><b>{f.n}</b><small>{f.s} · {f.c}</small></div>
-              <span className={`hc-g g${f.gk}`}>{f.gk === "X" ? "—" : f.g.replace("MOS-", "")}</span>
-            </div>
-            <dl className="hc-dl">
-              <div><dt>{tx(lang, "Ball")}</dt><dd>{f.sc}<small>/100</small></dd></div>
-              <div><dt>{tx(lang, "Sertifikat")}</dt><dd>{ok ? f.no : "—"}</dd></div>
-              <div><dt>{tx(lang, "Amal qiladi")}</dt><dd>{ok ? f.v : "—"}</dd></div>
-            </dl>
-            <span className="hc-more">{tx(lang, "Brend sahifasini ochish →")}</span>
-          </Link>
-        ) : !k ? (
-          <div className="hc-card none">
-            <div className="hc-top"><span className="hc-lbl">{tx(lang, "FSA reyestri")}</span><span className="hc-st">{tx(lang, "Ochiq reyestr")}</span></div>
-            <b className="hc-nf">{tx(lang, "Sertifikat olgan brendlar shu yerda eʼlon qilinadi")}</b>
-            <p>{tx(lang, "Brend reyestrda topilmasa, demak u FSA mustaqil baholashidan oʻtmagan. Pul tikishdan oldin 2 daqiqalik bepul testdan oʻting.")}</p>
-            <Link className="btn b1 arrow" href={`/${lang}/check`}>{tx(lang, "Bepul testni boshlash")}</Link>
-          </div>
-        ) : (
-          <div className="hc-card none">
-            <div className="hc-top"><span className="hc-lbl">{tx(lang, "FSA reyestri")}</span><span className="hc-st no">{tx(lang, "Topilmadi")}</span></div>
-            <b className="hc-nf">{tx(lang, "Bu brend FSA reyestrida yoʻq")}</b>
-            <p>{tx(lang, "Demak, u mustaqil baholashdan oʻtmagan. Pul tikishdan oldin 2 daqiqalik bepul testdan oʻting.")}</p>
-            <Link className="btn b1 arrow" href={`/${lang}/check`}>{tx(lang, "Bepul testni boshlash")}</Link>
-          </div>
-        )}
+      <div className="hc-r">
+        <div className="hc-card none">
+          <div className="hc-top"><span className="hc-lbl">{tx(lang, "FSA reyestri")}</span>{" "}<span className="hc-st">{tx(lang, "Ochiq reyestr")}</span></div>
+          <b className="hc-nf">{live ? tx(lang, "Sertifikat olgan har bir brend shu yerda") : tx(lang, "Birinchi sertifikatlar tez orada")}</b>
+          <p>{tx(lang, "Sertifikat olgan brend reyestrda majburiy koʻrsatiladi. Bekor qilingan sertifikat ham oʻchirilmaydi.")}</p>
+          <Link className="btn b1 arrow" href={`/${lang}/verify`}>{tx(lang, "Reyestrni ochish")}</Link>
+        </div>
       </div>
     </div>
   );
@@ -165,12 +127,13 @@ export function Notice({ lang }: { lang: Lang }) {
 /* ---------- "Savol berish" yordamchisi ---------- */
 type Msg = { b: boolean; t: string; l?: [string, string] };
 const QA: { k: RegExp; a: string; l?: [string, string] }[] = [
-  { k: /sotib|tekshir|tekshir|investor|xavf|купи|покуп|провер|риск|buy|check|risk/i, a: "Sotib olishdan oldin 3 narsani tekshiring: ishlayotgan nuqtalar soni va yoshi, raqamli P&L namunasi va shartnomadagi hudud hamda chiqish shartlari. Bepul onlayn test 2 daqiqada tavsiya beradi.", l: ["Bepul testni boshlash", "check"] },
-  { k: /tayyor|biznesim|franchayzer|franchayzer|baholat|готов|бизнес|оцен|ready|my business|assess/i, a: "Biznes franshizaga tayyor boʻlishi uchun kamida 1 yil ishlagan nuqta, yozma standartlar va tushunarli moliyaviy model kerak. FSA ekspertlari 10 mezon boʻyicha baholab, sertifikat beradi.", l: ["Baholash xizmati", "services"] },
+  { k: /sertifikat|reyestr|reestr|сертификат|реестр|certificate|registry|registr/i, a: "Brend nomi yoki sertifikat raqamini reyestrga kiriting: daraja, ball, sana va holat koʻrinadi. Bu bepul.", l: ["Reyestrni ochish", "verify"] },
+  { k: /sotib|tekshir|tekshir|investor|xavf|купи|покуп|провер|риск|buy|check|risk/i, a: "Sotib olishdan oldin 3 narsani tekshiring: ishlayotgan nuqtalar soni va yoshi, raqamli P&L namunasi va shartnomadagi hudud hamda chiqish shartlari. Toʻliq roʻyxat bepul PDF chek-listda.", l: ["Tekshiruv chek-listi", "services#list"] },
+  { k: /tayyor|biznesim|franchayzer|franchayzer|baholat|готов|бизнес|оцен|ready|my business|assess/i, a: "Biznes franshizaga tayyor boʻlishi uchun kamida 1 yil ishlagan nuqta, yozma standartlar va tushunarli moliyaviy model kerak. Talablar standartda ochiq yozilgan. Baholashni mustaqil baholovchilar oʻtkazadi.", l: ["Standartni oʻqish", "standards"] },
   { k: /a.?zo|member|narx|qancha|qancha|член|цен|стоим|price|cost/i, a: "Aʼzolik franchayzorlar va franchayzilar uchun ochiq. Aʼzolik turlari va imkoniyatlar Aʼzolik sahifasida.", l: ["Aʼzolik shartlari", "membership"] },
-  { k: /reyting|ball|daraja|mezon|standart|рейтинг|балл|уров|критер|стандарт|rating|score|grade|criteri/i, a: "Har bir franshiza 10 ochiq mezon boʻyicha 100 ballik shkalada baholanadi: A (85+), B (70+), C (50+). Mezonlar va ogʻirliklar toʻliq ochiq.", l: ["Mezonlarni koʻrish", "standards"] },
+  { k: /reyting|ball|daraja|mezon|standart|рейтинг|балл|уров|критер|стандарт|rating|score|grade|criteri/i, a: "Har bir franshiza 10 ochiq mezon boʻyicha 100 ballik shkalada baholanadi: MOS-F1 (85+), MOS-F2 (70+), MOS-F3 (50+). Mezonlar va ballar taqsimoti toʻliq ochiq.", l: ["Mezonlarni koʻrish", "standards"] },
 ];
-const CHIPS = ["Franshiza sotib olishdan oldin nimani tekshiray?", "Biznesim franshizaga tayyormi?", "Aʼzolik qanday boʻladi?"];
+const CHIPS = ["Franshiza sotib olishdan oldin nimani tekshiray?", "Sertifikat raqamini qayerda tekshiraman?", "Aʼzolik qanday boʻladi?"];
 
 /* Quloqchinli operator belgisi (yordamchi avatari) */
 function HelpMark() {
@@ -206,7 +169,7 @@ export function Assistant({ lang }: { lang: Lang }) {
     const hit = QA.find((x) => x.k.test(s));
     setMsgs((m) => [...m, { b: false, t: s }]);
     setQ("");
-    setTimeout(() => setMsgs((m) => [...m, hit ? { b: true, t: tx(lang, hit.a), l: hit.l && [tx(lang, hit.l[0]), hit.l[1]] } : { b: true, t: (TELEGRAM_LIVE ? `${tx(lang, "Bu savolga mutaxassisimiz javob beradi. Telegramga yozing:")} ${dl(lang).CONTACT.telegram}` : `${tx(lang, "Bu savolga mutaxassisimiz javob beradi. Qoʻngʻiroq qiling:")} ${dl(lang).CONTACT.phone}`), l: [tx(lang, "Aloqa"), "contact"] }]), 450);
+    setTimeout(() => setMsgs((m) => [...m, hit ? { b: true, t: tx(lang, hit.a), l: hit.l && [tx(lang, hit.l[0]), hit.l[1]] } : { b: true, t: (TELEGRAM_LIVE ? `${tx(lang, "Bu savolga xodimimiz javob beradi. Telegramga yozing:")} ${dl(lang).CONTACT.telegram}` : `${tx(lang, "Bu savolga xodimimiz javob beradi. Qoʻngʻiroq qiling:")} ${dl(lang).CONTACT.phone}`), l: [tx(lang, "Aloqa"), "contact"] }]), 450);
   };
   return (
     <>
@@ -214,7 +177,7 @@ export function Assistant({ lang }: { lang: Lang }) {
         <i className="sup" aria-hidden="true"><HelpMark /></i><span>{open ? tx(lang, "Yopish") : tx(lang, "Savol berish")}</span>
       </button>
       <div className={`panel${open ? " on" : ""}`} id="fsa-ai" role="dialog" aria-label={tx(lang, "FSA yordamchisi")} aria-hidden={!open}>
-        <div className="ph2"><b><span className="tri2 sup"><HelpMark /></span>{tx(lang, "FSA yordamchisi")}</b><button type="button" onClick={() => setOpen(false)} aria-label={tx(lang, "Yopish")}>×</button></div>
+        <div className="ph2"><b><span className="tri2 sup"><HelpMark /></span>{" "}{tx(lang, "FSA yordamchisi")}</b><button type="button" onClick={() => setOpen(false)} aria-label={tx(lang, "Yopish")}>×</button></div>
         <div className="msgs" ref={box} aria-live="polite">
           {msgs.map((m, k) => (
             <div key={k} className={`msg${m.b ? " bot" : ""}`}>
@@ -229,6 +192,7 @@ export function Assistant({ lang }: { lang: Lang }) {
           <input id="aiq" value={q} onChange={(e) => setQ(e.target.value)} placeholder={tx(lang, "Savolingiz…")} autoComplete="off" tabIndex={open ? 0 : -1} />
           <button type="submit" aria-label={tx(lang, "Yuborish")} tabIndex={open ? 0 : -1}>→</button>
         </form>
+        <p className="ai-law">{tx(lang, "Umumiy maʼlumot, investitsiya maslahati emas.")}</p>
       </div>
     </>
   );

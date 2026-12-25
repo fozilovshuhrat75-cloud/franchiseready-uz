@@ -3,18 +3,11 @@
 import { useEffect, useId, useMemo, useRef, useState } from "react";
 import type { Lang } from "@/lib/i18n";
 import { tx, unit } from "@/lib/tx";
-import { ApplyButton } from "./Apply";
 import "@/app/fix7.css";
 import { useSeen } from "@/lib/seen";
-import { SHEETS } from "@/lib/sheets";
+import { PDF, som } from "@/lib/data";
 
 /* ---------- shared: reveal once in view ---------- */
-
-const money = (k: number) => {
-  const a = Math.abs(k);
-  const s = a >= 100 ? Math.round(a).toString() : a.toFixed(1).replace(/\.0$/, "");
-  return `${k < 0 ? "−" : ""}$${s}`;
-};
 
 type FieldP = { id: string; k: string; label: string; v: number; set: (n: number) => void; min: number; max: number; step: number; fmt: (n: number) => string };
 function Field({ id, k, label, v, set, min, max, step, fmt }: FieldP) {
@@ -26,24 +19,24 @@ function Field({ id, k, label, v, set, min, max, step, fmt }: FieldP) {
   );
 }
 
-/* ---------- Investor calculator ---------- */
+/* ---------- Franchisee calculator: every amount is in million soʻm ---------- */
 export type RoiPreset = { name?: string; inv: number; payClaim?: number; royPct?: number; royFixed?: number };
 
 export function Roi({ lang, preset }: { lang: Lang; preset?: RoiPreset }) {
   const id = useId();
-  const p = preset ?? { inv: 50, payClaim: undefined, royPct: 0.05 };
+  const p = preset ?? { inv: 600, payClaim: undefined, royPct: 0.05 };
   // Start from the franchisor's own claim: revenue that would give the claimed payback at a 22% margin.
   const m0 = 0.22;
   const roy0 = p.royFixed ? 0 : p.royPct ?? 0.05;
-  const rev0 = p.payClaim ? Math.round(((p.inv / p.payClaim + (p.royFixed ?? 0)) / (m0 - roy0)) * 2) / 2 : 15;
+  const rev0 = p.payClaim ? Math.round((p.inv / p.payClaim + (p.royFixed ?? 0)) / (m0 - roy0) / 5) * 5 : 180;
   const [inv, setInv] = useState(p.inv);
-  const [rev, setRev] = useState(Math.min(120, Math.max(2, rev0)));
+  const [rev, setRev] = useState(Math.min(1500, Math.max(20, rev0)));
   const [mar, setMar] = useState(22);
   const [roy, setRoy] = useState(Math.round(roy0 * 100));
   const [ref, seen] = useSeen<HTMLDivElement>();
 
   const fixed = p.royFixed ?? 0;
-  const profit = rev * (mar / 100) - rev * (roy / 100) - fixed; // $k per month
+  const profit = rev * (mar / 100) - rev * (roy / 100) - fixed; // mln soʻm per month
   const pay = profit > 0 ? inv / profit : Infinity;
   const net36 = profit * 36 - inv;
   const roi36 = (net36 / inv) * 100;
@@ -61,26 +54,26 @@ export function Roi({ lang, preset }: { lang: Lang; preset?: RoiPreset }) {
   const be = pay <= 36 ? { x: X(pay), y: Y(0) } : null;
 
   const verdict = {
-    ok: tx(lang, "Yaxshi: 2 yil ichida qoplanadi."),
-    mid: tx(lang, "Oʻrtacha: qoplanish 2–3 yil. Raqamlarni filiallar bilan tekshiring."),
-    bad: tx(lang, "Xavfli: 3 yilda qoplanmaydi. Narx, marja yoki royaltini qayta koʻrib chiqing."),
+    ok: tx(lang, "Shu raqamlarda investitsiya 2 yil ichida qoplanadi."),
+    mid: tx(lang, "Shu raqamlarda qoplanish 2–3 yil."),
+    bad: tx(lang, "Shu raqamlarda investitsiya 3 yilda qoplanmaydi."),
   }[tone];
   const gap = p.payClaim && isFinite(pay) ? Math.round(pay - p.payClaim) : null;
 
   return (
     <div ref={ref} className={`roi${seen ? " in" : ""}`}>
       <div className="roi-in">
-        <Field id={id} k="inv" label={tx(lang, "Investitsiya")} v={inv} set={setInv} min={5} max={200} step={1} fmt={(n) => money(n) + unit(lang, "k")} />
-        <Field id={id} k="rev" label={tx(lang, "Oylik tushum")} v={rev} set={setRev} min={2} max={120} step={0.5} fmt={(n) => money(n) + unit(lang, "k")} />
+        <Field id={id} k="inv" label={tx(lang, "Investitsiya")} v={inv} set={setInv} min={50} max={2500} step={10} fmt={(n) => som(n, lang)} />
+        <Field id={id} k="rev" label={tx(lang, "Oylik tushum")} v={rev} set={setRev} min={20} max={1500} step={5} fmt={(n) => som(n, lang)} />
         <Field id={id} k="mar" label={tx(lang, "Sof marja (royaltigacha)")} v={mar} set={setMar} min={5} max={45} step={1} fmt={(n) => `${n}%`} />
-        <Field id={id} k="roy" label={fixed ? `${tx(lang, "Royalti")} (+${money(fixed)}${unit(lang, "k")} / ${unit(lang, "mo")})` : tx(lang, "Royalti")} v={roy} set={setRoy} min={0} max={12} step={0.5} fmt={(n) => `${n}%`} />
-        <p className="roi-note">{tx(lang, "Boshlangʻich qiymatlar franchayzor vaʼdasidan olingan. Oʻz raqamlaringizni kiriting.")}</p>
+        <Field id={id} k="roy" label={fixed ? `${tx(lang, "Royalti")} (+${som(fixed, lang)} / ${unit(lang, "mo")})` : tx(lang, "Royalti")} v={roy} set={setRoy} min={0} max={12} step={0.5} fmt={(n) => `${n}%`} />
+        <p className="roi-note">{preset ? tx(lang, "Boshlangʻich qiymatlar franchayzor vaʼdasidan olingan. Oʻz raqamlaringizni kiriting.") : tx(lang, "Boshlangʻich qiymatlar misol uchun berilgan. Oʻz raqamlaringizni kiriting.")}</p>
       </div>
       <div className="roi-out">
         <div className="roi-kpis">
-          <div><span>{tx(lang, "Oylik sof foyda")}</span><b className={profit <= 0 ? "neg" : undefined}>{money(profit)}{unit(lang, "k")}</b></div>
+          <div><span>{tx(lang, "Oylik sof foyda")}</span><b className={profit <= 0 ? "neg" : undefined}>{som(profit, lang)}</b></div>
           <div><span>{tx(lang, "Qoplanish")}</span><b>{isFinite(pay) ? `${Math.ceil(pay)} ${unit(lang, "mo")}` : "∞"}</b></div>
-          <div><span>{tx(lang, "3 yildan keyin")}</span><b className={net36 < 0 ? "neg" : "pos"}>{money(net36)}{unit(lang, "k")}</b><small>ROI {isFinite(roi36) ? `${Math.round(roi36)}%` : "—"}</small></div>
+          <div><span>{tx(lang, "3 yildan keyin")}</span><b className={net36 < 0 ? "neg" : "pos"}>{som(net36, lang)}</b><small>ROI {isFinite(roi36) ? `${Math.round(roi36)}%` : "—"}</small></div>
         </div>
         <figure className="roi-ch" aria-label={tx(lang, "36 oylik pul oqimi")}>
           <svg viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="none" aria-hidden="true">
@@ -106,7 +99,8 @@ export function Roi({ lang, preset }: { lang: Lang; preset?: RoiPreset }) {
             )}
           </div>
         </div>
-        <ApplyButton className="btn b1" source={`Kalkulyator${p.name ? `: ${p.name}` : ""}`} sheet={SHEETS.calculator} title={tx(lang, "Raqamlarni ekspert bilan tekshirish")}>{tx(lang, "Raqamlarni ekspert bilan tekshirish")}</ApplyButton>
+        <a className="btn b1" href={PDF.list(lang)} download>{tx(lang, "Tekshiruv chek-listi (PDF)")}</a>
+        <p className="roi-law">{tx(lang, "Hisob faqat siz kiritgan raqamlarga asoslanadi. Bu umumiy maʼlumot, investitsiya maslahati emas.")}</p>
       </div>
     </div>
   );

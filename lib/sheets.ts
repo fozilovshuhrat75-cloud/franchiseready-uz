@@ -6,6 +6,7 @@ export const SHEETS = {
   ratingEval: "Reyting — baholatish",
   standardsEval: "Standartlar — baholatish",
   aboutEval: "Biz haqimizda — baholatish",
+  /* tab names stay as they are in the sheet and the deployed Apps Script; the site shows other words */
   servicesConsult: "Xizmatlar — maslahat",
   servicesOrder: "Xizmatlar — buyurtma",
   membership: "Aʼzolik",

@@ -18,12 +18,13 @@ const MENU: Entry[] = [
   { href: "/rating", t: "Reyting", d: "" },
   { k: "inv", label: "Franchayzilarga", items: [
     { href: "/rating", t: "Franshiza reytingi", d: "Ball, daraja va asosiy raqamlar" },
+    { href: "/verify", t: "Sertifikatni tekshirish", d: "Brend nomi yoki raqami boʻyicha ochiq reyestr" },
     { href: "/check", t: "Bepul test va kalkulyator", d: "Qoplanish muddatini oʻzingiz hisoblang" },
-    { href: "/services", t: "Ekspert tekshiruvi", d: "Sotib olishdan oldin mustaqil xulosa" },
+    { href: "/services#list", t: "Tekshiruv chek-listi", d: "Franchayzi uchun bepul PDF" },
   ] },
   { k: "frz", label: "Franchayzorlarga", items: [
     { href: "/standards", t: "Standart va mezonlar", d: "10 mezon, 100 ball, darajalar" },
-    { href: "/services", t: "Baholash va sertifikat", d: "Audit, konsultatsiya, taʼlim" },
+    { href: "/services", t: "Baholash va sertifikat", d: "10 boʻlim boʻyicha mustaqil baholash" },
     { href: "/membership", t: "Aʼzolik", d: "Franchayzor va franchayzilar uchun" },
   ] },
   { href: "/research", t: "Tadqiqot", d: "" },

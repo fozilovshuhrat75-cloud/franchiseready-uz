@@ -9,11 +9,6 @@ export async function generateMetadata({ params }: { params: Promise<{ lang: Lan
   return { title: t(lang, "membership"), description: tx(lang, "FSA aʼzolik turlari: franchayzor va franchayzi. Afzalliklar va qabul bosqichlari."), alternates: alt(lang, `/membership`) };
 }
 
-const TIERS: [string, string, string[], boolean][] = [
-  ["Franchayzor", "Franshiza berayotgan brendlar", ["Standart boʻyicha baholash", "Reytingda brend sahifasi", "Yopiq seminarlar va tadqiqot"], false],
-  ["Franchayzi", "Franshiza sotib olmoqchi boʻlganlar", ["Franshizalar boʻyicha chuqur tekshiruv", "Sertifikatlangan brendlar bilan uchrashuvlar", "Tadqiqotning toʻliq maʼlumotlari", "Shartnoma boʻyicha maslahat"], true],
-];
-
 export default async function Membership({ params }: { params: Promise<{ lang: Lang }> }) {
   const { lang } = await params;
   return <MembershipPage lang={lang} />;

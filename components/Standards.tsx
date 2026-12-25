@@ -3,8 +3,8 @@ import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { ApplyButton } from "@/components/Apply";
 import { Logo } from "@/components/Logo";
-import { dl } from "@/lib/data";
-import type { Lang } from "@/lib/i18n";
+import { PDF, certified, dl } from "@/lib/data";
+import { type Lang, t } from "@/lib/i18n";
 import { tx, unit } from "@/lib/tx";
 import "../app/fix21.css";
 import { useSeen } from "@/lib/seen";
@@ -100,7 +100,7 @@ export function StandardsPage({ lang }: { lang: Lang }) {
   const CRIT = D.CRIT;
   const LV = D.LEVELS;
   /* illustrative score report form (no real or sample brand behind it) */
-  const sample = { n: tx(lang, "Brend nomi"), no: "FSA-0000-000", v: "—", cs: [10, 14, 13, 9, 9, 9, 9, 9, 4, 5], sc: 91, g: "MOS-F1" };
+  const sample = { n: tx(lang, "Brend nomi"), no: "FSA-2026-0000", v: tx(lang, "2 yil"), cs: [10, 14, 13, 9, 9, 9, 9, 9, 4, 5], sc: 91, g: "MOS-F1" };
   const [hRef, hOn] = useSeen<HTMLDivElement>(0.1);
   const [wRef, wOn] = useSeen<HTMLDivElement>();
   const [pRef, pOn] = useSeen<HTMLDivElement>();
@@ -121,9 +121,21 @@ export function StandardsPage({ lang }: { lang: Lang }) {
   ];
   const steps: [string, string][] = [
     [tx(lang, "Ariza"), tx(lang, "Brend onlayn ariza va dastlabki anketani toʻldiradi.")],
-    [tx(lang, "Hujjatlar tahlili"), tx(lang, "Ekspertlar shartnoma, P&L va qoʻllanmalarni tekshiradi.")],
+    [tx(lang, "Hujjatlar tahlili"), tx(lang, "Mustaqil baholovchilar shartnoma, P&L va qoʻllanmalarni tekshiradi.")],
     [tx(lang, "Joyida audit"), tx(lang, "Ishlayotgan nuqtalar joyida va yashirin xaridor orqali tekshiriladi.")],
     [tx(lang, "Ball va sertifikat"), tx(lang, "10 mezon boʻyicha ball, daraja va reyestr raqami beriladi.")],
+  ];
+  const revoke = [
+    tx(lang, "Brend notoʻgʻri yoki soxta maʼlumot bergani aniqlansa"),
+    tx(lang, "Qayta tekshiruvda umumiy ball 50 dan pastga tushsa"),
+    tx(lang, "MOS-F3 darajasida kamchiliklar 6 oy ichida tuzatilmasa"),
+    tx(lang, "Brend qayta tekshiruvdan bosh tortsa"),
+    tx(lang, "Sertifikat yoki FSA belgisi notoʻgʻri ishlatilsa"),
+  ];
+  const appeal: [string, string][] = [
+    [tx(lang, "Yozma murojaat."), tx(lang, "Brend nomi, reyestr raqami va qaysi mezon balliga rozi emasligingizni yozing, dalillarni ilova qiling.")],
+    [tx(lang, "Qayta koʻrib chiqish."), tx(lang, "Murojaatni dastlabki baholashda qatnashmagan boshqa mustaqil baholovchi koʻradi.")],
+    [tx(lang, "Yakuniy qaror."), tx(lang, "Qarorni Standart kengashi qabul qiladi. Brend sabablari yozilgan yozma javob oladi.")],
   ];
   const gk = ["a", "b", "c", "x"];
 
@@ -135,9 +147,10 @@ export function StandardsPage({ lang }: { lang: Lang }) {
           <div className="st-hin">
             <div className="kick">{tx(lang, "Standart")} v1.0 · 2026</div>
             <h1>{tx(lang, "Franshizani oʻlchashning")} <em>{tx(lang, "yagona standarti.")}</em></h1>
-            <p className="st-lead">{tx(lang, "Franshizani baholash uchun 10 ta ochiq mezon va 100 ballik tizim. Franchayzor oʻzini tekshiradi, franchayzi esa nimaga qarash kerakligini biladi.")}</p>
+            <p className="st-lead">{tx(lang, "Franshizani baholash uchun 10 ta ochiq mezon va 100 ballik tizim. Franchayzor oʻz tizimini standart bilan solishtiradi, franchayzi esa nimaga qarash kerakligini biladi.")}</p>
             <div className="st-btns">
               <a className="pill pw" href="#mezonlar">{tx(lang, "Mezonlarni koʻrish")}<span aria-hidden="true">↓</span></a>
+              <a className="pill pg" href={PDF.standard(lang)} download>{t(lang, "dlPdf")}</a>
             </div>
             <div className="st-kp">
               <div><b>10</b><span>{tx(lang, "mezon")}</span></div>
@@ -225,6 +238,10 @@ export function StandardsPage({ lang }: { lang: Lang }) {
               </div>
             </div>
           </div>
+          <div className="st-full">
+            <div><b>{tx(lang, "Har bir mezon — standartning alohida boʻlimi")}</b><p>{tx(lang, "Saytda 10 ta boʻlim va ularning ballari berilgan. Boʻlim ichidagi batafsil talablar toʻliq standart PDF faylida.")}</p></div>
+            <a className="pill pd" href={PDF.standard(lang)} download>{tx(lang, "Toʻliq standart (PDF)")}<span aria-hidden="true">↓</span></a>
+          </div>
         </div>
       </section>
 
@@ -281,14 +298,33 @@ export function StandardsPage({ lang }: { lang: Lang }) {
             <div className="st-lc">
               {LV.map((l, i) => (
                 <div key={l.g + i} className={`st-l ${gk[i]}`} style={{ "--d": i } as V}>
-                  <div className="st-lg2">{l.g === "—" ? "×" : l.g}</div>
+                  <div className="st-lg2">{certified(l) ? l.g : "✕"}</div>
                   <h3>{l.n}</h3>
                   <span className="rg">{l.r}</span>
                   <p>{l.d}</p>
-                  <span className="tm">{i < 3 ? `${tx(lang, "Sertifikat")}: ${l.term}` : tx(lang, "Sertifikat berilmaydi")}</span>
+                  <span className="tm">{certified(l) ? `${tx(lang, "Sertifikat")}: ${l.term}` : l.g}</span>
                 </div>
               ))}
             </div>
+          </div>
+        </div>
+      </section>
+
+      {/* BEKOR QILISH + EʼTIROZ */}
+      <section className="st-sec st-soft" id="bekor-qilish">
+        <div className="w">
+          <div className="st-hd"><div className="kick">{tx(lang, "Nazorat")}</div><h2>{tx(lang, "Sertifikatni bekor qilish va eʼtiroz")}</h2><p>{tx(lang, "Sertifikat bir marta beriladigan qogʻoz emas: shart buzilsa, u toʻxtatiladi yoki bekor qilinadi.")}</p></div>
+          <div className="st-two">
+            <article className="st-rule">
+              <h3>{tx(lang, "Sertifikat qachon bekor qilinadi")}</h3>
+              <ul>{revoke.map((x) => <li key={x}>{x}</li>)}</ul>
+              <p className="st-rn">{tx(lang, "Holat reyestrda koʻrinadi: avval «toʻxtatilgan», keyin «bekor qilingan». Bekor qilingan sertifikat reyestrdan oʻchirilmaydi.")} <Link href={`/${lang}/verify`}>{tx(lang, "Reyestrni ochish")} →</Link></p>
+            </article>
+            <article className="st-rule bl" id="etiroz">
+              <h3>{tx(lang, "Natijaga qanday eʼtiroz bildiriladi")}</h3>
+              <ol>{appeal.map(([h, p]) => <li key={h}><b>{h}</b> {p}</li>)}</ol>
+              <p className="st-rn">{tx(lang, "Eʼtiroz uchun pochta:")} <a href={`mailto:${D.CONTACT.cert}`}>{D.CONTACT.cert}</a></p>
+            </article>
           </div>
         </div>
       </section>

@@ -17,7 +17,7 @@ export default async function Check({ params }: { params: Promise<{ lang: Lang }
   return (
     <>
       <CheckHero lang={lang} />
-      <section className="band" id="test"><div className="w ip-qz"><div><div className="quiz ip-qbox"><Quiz lang={lang} /></div><Note>{tx(lang, "Natija tavsiya xarakterida, rasmiy FSA bahosi emas.")}</Note></div><CheckSide lang={lang} /></div></section>
+      <section className="band" id="test"><div className="w ip-qz"><div><div className="quiz ip-qbox"><Quiz lang={lang} /></div><Note>{tx(lang, "Natija umumiy maʼlumot uchun: rasmiy MOS-F bahosi ham, investitsiya tavsiyasi ham emas.")}</Note></div><CheckSide lang={lang} /></div></section>
       <section className="band soft" id="roi"><div className="w">
         <div className="sh"><div><div className="kick">{tx(lang, "Franchayzi kalkulyatori")}</div><h2>{tx(lang, "Investitsiyangiz qancha vaqtda qaytadi?")}</h2></div></div>
         <Roi lang={lang} />

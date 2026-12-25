@@ -61,7 +61,7 @@ export function BgVideo({ src, poster, className }: { src: string; poster: strin
 }
 
 /* Manifest: words light up one by one while scrolling */
-export function Manifest({ text, accent, by, video, poster }: { text: string; accent: number; by: string; video?: string; poster?: string }) {
+export function Manifest({ kick, text, accent, by, video, poster }: { kick: string; text: string; accent: number; by: string; video?: string; poster?: string }) {
   const ref = useRef<HTMLElement>(null);
   const p = useProgress(ref);
   const words = text.split(" ");
@@ -88,7 +88,7 @@ export function Manifest({ text, accent, by, video, poster }: { text: string; ac
     <section ref={ref} className="cx mf" aria-label="FSA">
       {video && <BgVideo src={video} poster={poster || ""} className="mf-vid" />}
       <div className="mf-in">
-        <div className="cx-eb">Manifest</div>
+        <div className="cx-eb">{kick}</div>
         <p className="mf-t">
           {words.map((w, i) => {
             const k = Math.max(0, Math.min(1, lit - i));
@@ -282,7 +282,7 @@ export function Finale({ kick, a, b, p, href, cta, img, video, poster }: { kick:
       {video && <BgVideo src={video} poster={poster || ""} className="fn-vid" />}
       <div className="fn-in">
         <div className="cx-eb">{kick}</div>
-        <h2 id="fn-h"><span>{a}</span><span>{b}</span></h2>
+        <h2 id="fn-h"><span>{a}</span>{" "}<span>{b}</span></h2>
         <p>{p}</p>
         <Link className="pill pw" href={href}>{cta} ↗</Link>
       </div>

@@ -86,7 +86,7 @@ export function LeadForm({ lang, source, sheet, variant = "lead", submitLabel, o
 
   const F = ({ n, label, type = "text", req = true, full = false }: { n: string; label: string; type?: string; req?: boolean; full?: boolean }) => (
     <div key={n} className={`fl${errs[n] ? " err" : ""}${full ? " full" : ""}`}>
-      <label htmlFor={id(n)}>{label}{req && <i> *</i>}</label>
+      <label htmlFor={id(n)}>{label}{req &&  <i className="must">{t(lang, "must")}</i>}</label>
       {type === "textarea" ? (
         <textarea id={id(n)} name={n} />
       ) : (
@@ -101,7 +101,7 @@ export function LeadForm({ lang, source, sheet, variant = "lead", submitLabel, o
       {member && F({ n: "company", label: tx(lang, "Kompaniya nomi"), full: true })}
       {F({ n: "name", label: t(lang, "name") })}
       <div className={`fl${errs.phone ? " err" : ""}`}>
-        <label htmlFor={id("phone")}>{t(lang, "phone")}<i> *</i></label>
+        <label htmlFor={id("phone")}>{t(lang, "phone")} <i className="must">{t(lang, "must")}</i></label>
         <input
           id={id("phone")} name="phone" type="tel" inputMode="tel" autoComplete="tel" placeholder="+998 (__) ___-__-__"
           value={phone} aria-invalid={!!errs.phone}
@@ -114,7 +114,7 @@ export function LeadForm({ lang, source, sheet, variant = "lead", submitLabel, o
       {member && F({ n: "email", label: "Email", type: "email" })}
       {member && (
         <div className={`fl${errs.sector ? " err" : ""}`}>
-          <label htmlFor={id("sector")}>{tx(lang, "Faoliyat sohasi")}<i> *</i></label>
+          <label htmlFor={id("sector")}>{tx(lang, "Faoliyat sohasi")} <i className="must">{t(lang, "must")}</i></label>
           <select id={id("sector")} name="sector" defaultValue="">
             <option value="">{tx(lang, "Tanlang")}</option>
             {dl(lang).RESEARCH.sectors.map(([s]) => <option key={s}>{s}</option>)}

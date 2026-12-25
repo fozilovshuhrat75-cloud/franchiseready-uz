@@ -3,12 +3,12 @@ import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { BgVideo } from "@/components/Cinema";
 import { CopyBox, Share } from "@/components/Client";
-import type { Lang } from "@/lib/i18n";
+import { type Lang, t } from "@/lib/i18n";
 import { media } from "@/lib/media";
 import { tx } from "@/lib/tx";
 import "../app/fix17.css";
 import "../app/fix26.css";
-import { CONTACT, fnum, RESEARCH } from "@/lib/data";
+import { CONTACT, PDF, fnum, RESEARCH } from "@/lib/data";
 import { useSeen } from "@/lib/seen";
 
 type R = typeof RESEARCH;
@@ -16,10 +16,11 @@ type R = typeof RESEARCH;
 /* counts up to n on first view; keeps locale formatting (95 718 / 44,1) */
 function Count({ n, lang, on, suf = "" }: { n: number; lang: Lang; on: boolean; suf?: string }) {
   const dec = n % 1 ? 1 : 0;
-  const [v, setV] = useState(0);
+  /* starts at the real number, so the page never shows 0 before (or without) the animation */
+  const [v, setV] = useState(n);
   useEffect(() => {
     if (!on) return;
-    if (matchMedia("(prefers-reduced-motion: reduce)").matches) { setV(n); return; }
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     let raf = 0; const t0 = performance.now();
     const step = (t: number) => {
       const k = Math.min(1, (t - t0) / 1400);
@@ -29,7 +30,7 @@ function Count({ n, lang, on, suf = "" }: { n: number; lang: Lang; on: boolean; 
     raf = requestAnimationFrame(step);
     return () => cancelAnimationFrame(raf);
   }, [on, n]);
-  return <span className="rs-num">{fnum(lang, on ? v : 0, dec)}{suf}</span>;
+  return <span className="rs-num">{fnum(lang, v, dec)}{suf}</span>;
 }
 
 const DONUT = ["#ff5200", "#333dec", "#ffc627", "#3a3a37", "#c4c4bf"];
@@ -56,7 +57,7 @@ export function ResearchPage({ lang, R }: { lang: Lang; R: R }) {
 
   const toc: [string, string][] = [
     ["raqamlar", tx(lang, "Asosiy raqamlar")], ["tuzilish", tx(lang, "Bozor tuzilishi")], ["sohalar", tx(lang, "Sohalar")],
-    ["tarmoq", tx(lang, "Tarmoqlar va kelib chiqish")], ["xulosa", tx(lang, "Franchayzilar uchun xulosa")], ["metodika", tx(lang, "Metodika")],
+    ["tarmoq", tx(lang, "Tarmoqlar va kelib chiqish")], ["xulosa", tx(lang, "Franchayzilar uchun xulosa")], ["metodika", tx(lang, "Metodologiya")],
   ];
 
   return (
@@ -75,6 +76,7 @@ export function ResearchPage({ lang, R }: { lang: Lang; R: R }) {
             </div>
             <div className="rs-btns">
               <a className="pill pw" href="#raqamlar">{tx(lang, "Raqamlarni koʻrish")}<span aria-hidden="true">↓</span></a>
+              <a className="pill pg" href={PDF.research(lang)} download>{t(lang, "dlPdf")}</a>
             </div>
           </div>
           <nav className="rs-toc" aria-label={tx(lang, "Mundarija")}>
@@ -203,7 +205,7 @@ export function ResearchPage({ lang, R }: { lang: Lang; R: R }) {
       {/* 06 methodology + cite */}
       <section className="rs-sec rs-soft" id="metodika">
         <div className="w">
-          <div className="rs-head"><i>06</i><div><h2>{tx(lang, "Metodika")}</h2><p>{tx(lang, "Raqamlar qanday hisoblangan.")}</p></div></div>
+          <div className="rs-head"><i>06</i><div><h2>{tx(lang, "Metodologiya")}</h2><p>{tx(lang, "Nechta brend, qachon va qanday hisoblangan.")}</p></div></div>
           <div className="rs-meth rs-meth3">
             {R.meth.map(([h, p], i) => <div key={h} className="rs-card"><b>{String(i + 1).padStart(2, "0")}</b><h3>{h}</h3><p>{p}</p></div>)}
           </div>
@@ -215,10 +217,10 @@ export function ResearchPage({ lang, R }: { lang: Lang; R: R }) {
               <div className="rs-share"><Share title={`${title} — FSA`} path={`/${lang}/research/${y}`} /></div>
             </div>
             <div className="rs-card rs-pdf">
-              <span className="rs-pdf-k">{CONTACT.email}</span>
-              <h3>{tx(lang, "Tadqiqot boʻyicha savollar")}</h3>
-              <p>{tx(lang, "Raqamlar, metodika yoki hamkorlik boʻyicha bizga yozing.")}</p>
-              <Link className="btn b1 arrow" href={`/${lang}/contact`}>{tx(lang, "Bogʻlanish")}</Link>
+              <span className="rs-pdf-k">PDF · {tx(lang, "bepul")}</span>
+              <h3>{tx(lang, "Tadqiqot va metodologiya PDF faylda")}</h3>
+              <p>{tx(lang, "Barcha raqamlar, jadvallar va hisoblash tartibi bitta faylda. Savollar uchun:")} <a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a></p>
+              <a className="btn b1" href={PDF.research(lang)} download>{t(lang, "dlPdf")}</a>
             </div>
           </div>
         </div>

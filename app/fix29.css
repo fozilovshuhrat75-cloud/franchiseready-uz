@@ -1,0 +1,154 @@
+/* Manrope has no U+02BB / U+02BC: these are its own quote glyphs mapped to the Uzbek oʻ gʻ ʼ letters */
+:root{--font:ManropeUz,Manrope}
+@font-face{font-family:ManropeUz;font-weight:200;font-display:block;unicode-range:U+02BB-02BC;src:url(data:font/woff2;base64,d09GMgABAAAAAAHMAA4AAAAAA4QAAAF3AAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAGyAcMAZgP1NUQVQqADQRCApweQE2AiQDDgsKAAQgBVgHIBuOAgCGB3i9xz83L4W8idgApsQwdZI4kpv1ETc4lNgyzHTHAQMLFtgWkN3GxC9ogZ2iAnIqrazQtn3XvrKLIU0BATlVVV2mc1d42Oyp45UdP2T6RGX7HsRxTX9lIUvh+ABWz/+IzqgdrQIAlAeAPh27dXIhOh2dyd73vx1k7xsNRIC4YZYNKC8WBNkFFBZQWjRr1OjpASIBFHADRMigsIyAwmLlEYsFojNpSnQ6Tf/rIIAgpKl8IAbZEaE4yiE7ckM7c+fuV+no/s0hZ8hl0d25R+6HkEvORRv3Nph1sE+F6TnLtz6SfG7doYV8ceN/OrRo/Tk50rp8zukVyCYQv88PSVzd5ywbBMSLO96fsGXyoHxNf2TPZLsJT45tWwav+uy6LElbsyerCAQeV7LckEh8vowAIJPlhhvhpSSMlkgExHILiQA+goCMyjJCnEMkL3YUUFje0UBuFfU2wigzjDfEVO0kpptqiK7GGGW06QYYAWUYS9eoDQAAAA==) format("woff2")}
+@font-face{font-family:ManropeUz;font-weight:300;font-display:block;unicode-range:U+02BB-02BC;src:url(data:font/woff2;base64,d09GMgABAAAAAAHQAA4AAAAAA4AAAAF7AAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAGyAcMAZgP1NUQVQqADQRCAp0eQE2AiQDDgsKAAQgBU4HIBuEAgCOlG7GQsTDw7qnP3dmFnISlSRUJ4lRzrsfFX7F+a+TA73JlRJt3hagBpgHgWZZAhK4DcHDT5CC9dQqUFBlVUW3Hv2GyS+DXECgoHoaSJm70hOWzZ+p6sxxC2eryucgy7pEPXnIUzq7gN3zP5I7miRbAQDVAWBor/69PUhuJ3fyD/vvBPmHJaMQkLXKcwDVZULIL1BaoLJkyZSpCwMSAZFGPZAgRWmpQGmZ6shkguROLsnt3P96ChAiVzGQgfxIUB7VkB+FkZ2FCw+vdfX84aoFo5C1b1c8eR9RSME9B8+2XPJgVee3/UoOeLztt4GD+yuRVfp1SP+Bv21/PDDp964L+YSC2bfisD4rGqXyHBDI1vV6W/vh6DHF2v2WP833Er5cO7YRvg899djSXGPF5JWA4HGW5wUBa/RyFADSPC+8iL8sje1WWy+QKSwUFgIAhECqjlRkBSSKslNQWNF6qqCKhphkikVmGme+kSaZZoqpFupnT5WUowkAAAA=) format("woff2")}
+@font-face{font-family:ManropeUz;font-weight:400;font-display:block;unicode-range:U+02BB-02BC;src:url(data:font/woff2;base64,d09GMgABAAAAAAHUAA4AAAAAA2wAAAGBAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAGyAcMAZgP1NUQVQuADQRCAp0ewE2AiQDDgsKAAQgBTgHIBt0AgAuDuxYZIRpzbDHDr2AEA/UfrS3+/+JaUYtumkimWTVaNqYTiIxpDsg/zmDmgRVlVr9DifCqrVODvSg8PlB4YAHCzTLIg0QguYR/SPF7bNSAbnqNQoDB4+cKFsK/wECcnXQScLslS/Ytn6lxpXzNq7WyGeQppPCWRlklKe3cK7/JD7TLR4FADQDwISho4Z5FZ/GZ9kT/0r2xDgVAdI+GZfRLBUE2QLKBdSLW5Ys3RggShDFcJb4DEQkKJcIKJdqRioViM/+Iz797+8QAQThP0UgBdmIqEYLspEPT83PnzTlvmuNuSHP3u87PoQ8ueevPO+95bOh63vuKZ/xrbaZM2co/f13VNGMGTPb+jadMz3mkSUoTz8Uw8nkV+idcVlAum9ovfu2zika8Cc7yfoMPx7cPAg/J9TW/83yZIog8D5lvCbgIC9bASDJeO11LLM1PHXISQGpfEG+IACAICBqlAhpjqiQfVsgX6HxFllik5XmWW+KRZZZYqmNEuD/ugkA) format("woff2")}
+@font-face{font-family:ManropeUz;font-weight:500;font-display:block;unicode-range:U+02BB-02BC;src:url(data:font/woff2;base64,d09GMgABAAAAAAHUAA4AAAAAA4AAAAGBAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAGyAcMAZgP1NUQVQqADQRCAp0fQE2AiQDDgsKAAQgBVAHIBuKAgCGB/7tHrtvZgKQPz8gO1asWAle8fSbLXNGJ8e3TA5gzQOFAA92wSzTwCBwG4K/oAXrySogr/IqCt179h8utwTSFBCQV30Nxcxe8WmrFs9Vce6UpfNV5DVIkkz4Jgc5iidncHD+R3RD02gnAKAyAAzrPaCPO9H16Ebu4d9Pknt4NBoBktY5jqGyRBDkFlBcQHnRisyspQEiAUKu8A1EiFFcLKC4RGUkEoHoRpoSXU/T770EEIQ0VQgkIDcilEY15EZ+eG7+/CNGXbz9uWLekC/a+GHNh08hzifvoY83W634Ne/QvQfydWmV+eOB7Mys4v/9Mr7wzGzWgz8ytfJ1ObCZXIKKya3CcDB+GcbmOCYg2dT7938W3ptUqP3/ueNcb+DHS8e3wr/DTt+3Mi2knpwiEHhe5XhChD15aQFAnOOJJ1F9K8Pf9jgoIJFfaA6AFgTE6oqFJI9IQXYK5FcQuU4qa6gZMpaZa4rFRpkhK2OWpQaYYbqsZeaJgfSQpgIA) format("woff2")}
+@font-face{font-family:ManropeUz;font-weight:600;font-display:block;unicode-range:U+02BB-02BC;src:url(data:font/woff2;base64,d09GMgABAAAAAAHgAA4AAAAAA4QAAAGNAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAGyAcMAZgP1NUQVQqADQRCAp0fQE2AiQDDgsKAAQgBVQHIBuOAgAeiXGsxFZoPIoH+HX/nXtnZiUlJgPVaZ1ARqJuA9v/r25Mi/P/6YFmCUZB7s0DTzSlgAMsoARvNz0QHNyGh79UwSRoVUAR1dQQunTrM0QhKeQCAopopoWEuVdu8spFc9SYM3HJPDX4HqTpyjhCRlYuPYd9cybe0ibuULCW/zK4R9+e7sWb8VahIXnHKDQkjkCAtG12GLWkgqCQgHICqonLp89YEiAKEArHESAiQTmJgHJStZBKBeKtXOLN3LzuAghCrpIgBYUQUQl1UQjFkDi3WLGhwy/ffVejSCgaN7xe/fptSIoqsv/Nbcu/Fxtz9F/Jzr0W//qSLVuwXIU/d2eXXrh8Wfb115L2JTr/v0hBQaP0bCk4nJwOa7PDAtKNPQYeS8aML9nxX6Gk4HP4dOUW+Db4xEMr8vNVU0AEgedZ9owAuzQ5B0CSPfMsdrUilrTTLVdM6BRABgGJJjGkhUUl2FmgmBJPK6yUKgaZarql5phokeGmmmm6GZYYbKq5ZupkvjmmSIAcbRgA) format("woff2")}
+@font-face{font-family:ManropeUz;font-weight:700;font-display:block;unicode-range:U+02BB-02BC;src:url(data:font/woff2;base64,d09GMgABAAAAAAHQAA4AAAAAA3QAAAF8AAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAGyAcMAZgP1NUQVQqADQRCAp4fQE2AiQDDgsKAAQgBT4HIBt4AkgeiXGsyFoCG4/iAX7d9+fembc7H3AzkpQIZzOJDWBk+hFp97WK0Zee4vzXyYFmEQUAbc0D4IgDaQss0GsSaVAnC0X4ggm3q0YFlFRbXaFHrwGDZVLIBwSU1FRzCbmrPGnFwtnqzp6weK66vAdpujvelSNXOb2IPV3voHXcLlwfPoP6DOzrWLwT72aDi86RDY7DESDtmDuG+lJBkAmoLKC2uGza9MUBogChVLwLIhJUllBYqfpIpQLxbj7xTn5RbwEEIV85kIIMEdXRCBlKA6JQuvSQYddefapbMikV179f9f5jGCtKHvrwosOy4jLT3g2t6ID14X+pTau2qP79+MrKb9lU6l9YN7qiQ95SKGidHi0PF5Ld4XjumIB0Q5+u9Gleua5/s6TwNXy7fmYz/B504Z7lxX8qKxBB4D3PPQZkr0koACS5xx7HLI8d7XNBQKq0oLQgAIAgINFYIqQlRBlbBErLniolQzfzzDbZMFPMMM10iyVAntYCAAA=) format("woff2")}
+@font-face{font-family:ManropeUz;font-weight:800;font-display:block;unicode-range:U+02BB-02BC;src:url(data:font/woff2;base64,d09GMgABAAAAAAHgAA4AAAAAA5AAAAGLAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAGyAcMAZgP1NUQVQqADQRCAp8fQE2AiQDDgsKAAQgBVYHIBuQAiiOk6VmVikeqLVH3+5dEEABkEIghQoVMbfjM5Xpz/9WTlseaBZRAJZkGaYccJB2F9hw+kAzHejG+tODKnJWPSogp9LKCu06dOsnuxQyAAE51VZXEr0rPGLe9InKThw2c7KyYAdpui8pLwtZCqfHsLtl4iUN41rm8uDp26l7Z9fixXgpe7+/h8neLw5CgLR5lgMoLxUE2QUUFlBanDNm7MwAUYCQJykPIhIUljAwqfJIpQLxUgbxYsbfjgIIQoZ8IAXZEVEclZAduQEyyJ178MDTT9+WzZnkiUtfLXj1JtQ2557Xj5vNyZNv2p8zRTtN2ZjfceuqHUr+XL6uiGzr6BunnLfP/CGboHW6NT+cSiaGW1kOCEiXdbpaji9D8rX+L3uS7Rl8PHNwJfzb9+hNc///BGqyiiDwn2e5l5B9SqEAkGS5516ca24cbp9TAlK5BbkFAQAEAYmaEiHNIcrLIgK55f1cHgWV1McoY8wy0TDTDTTKOGOMNVN7c8003TBtTDHRSAmQSUMGAAAA) format("woff2")}
+/* 2026-12-25: bek's 30-item edit list. Registry, trust pages, small notes. */
+:root .must{font-style:normal;font-weight:600;font-size:12px;color:#6b6b66;margin-left:5px}
+:root .fl.err .must{color:#c8321e}
+:root .ai-law{margin:0;padding:0 16px 12px;font-size:12px;line-height:1.35;color:#6b6b66;text-align:center}
+:root .roi-law{margin:12px 0 0;font-size:13px;line-height:1.5;color:#6b6b66}
+:root .roi-out .btn{align-self:flex-start}
+:root .sc-note{display:flex;gap:10px;align-items:flex-start;margin:18px 0 0;font-size:14px;line-height:1.5;color:#55554f;max-width:72ch}
+:root .sc-note i{flex:none;width:20px;height:20px;border-radius:50%;background:#333dec;color:#fff;font:800 12px/20px Manrope,sans-serif;text-align:center;margin-top:1px}
+:root .ld-tx{max-width:52ch;margin:14px 0 26px;font-size:17px;line-height:1.65;color:#d4d4cf}
+:root .mp-btns{display:flex;flex-wrap:wrap;align-items:center;gap:14px 24px}
+:root .mp-meth{font-weight:700;font-size:15px;color:#fff;text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1px;min-height:44px;display:inline-flex;align-items:center}
+:root .ip-sl2{font-weight:700;font-size:14px;color:inherit;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px;padding:6px 0}
+:root .ip-ind{margin:26px auto 0;max-width:920px;text-align:center;font-size:16px;line-height:1.6;color:#55554f}
+:root .ip-ind b{color:#171717}:root .ip-ind a{font-weight:700;color:#171717;text-decoration:underline;text-underline-offset:4px;white-space:nowrap}
+
+/* registry */
+:root .rg-form{margin-top:28px;max-width:600px}
+:root .rg-art{display:flex;justify-content:flex-end}
+:root .rg-card{background:#fff;color:#171717;border:1px solid #e4e4df;border-radius:24px;padding:24px;display:flex;flex-direction:column;gap:18px;min-width:0}
+:root .rg-card.shape{width:min(460px,100%);box-shadow:0 30px 70px rgba(0,0,0,.35);border:0}
+:root .rg-top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+:root .rg-no{font-weight:800;font-size:15px;font-variant-numeric:tabular-nums;letter-spacing:.01em}
+:root .rg-st{display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:14px;line-height:1;padding:9px 13px;border-radius:99px;background:#f2f2f2;color:#171717;white-space:nowrap;--c:#8a8a85}
+:root .rg-st i{width:9px;height:9px;border-radius:50%;background:var(--c)}
+:root .rg-st.valid{--c:#333dec;background:#e9eaff}
+:root .rg-st.expired{--c:#8a8a85}
+:root .rg-st.paused{--c:#e0a400;background:#fff4d1}
+:root .rg-st.revoked{--c:#c8321e;background:#fbe6e2}
+:root .rg-id{display:flex;gap:14px;align-items:center}
+:root .rg-id h3{margin:0;font-size:22px;line-height:1.2}
+:root .rg-id small{color:#6b6b66;font-size:14px}
+:root .rg-lg{flex:none;width:52px;height:52px;border-radius:15px;background:#ff5200;color:#171717;font-weight:800;font-size:20px;display:grid;place-items:center}
+:root .rg-row{display:flex;gap:20px;justify-content:space-between;align-items:center}
+:root .rg-row dl{margin:0;display:grid;grid-template-columns:1fr 1fr;gap:14px 22px;flex:1;min-width:0}
+:root .rg-row dt{font-size:13px;color:#6b6b66;margin-bottom:2px}
+:root .rg-row dd{margin:0;font-weight:800;font-size:18px;line-height:1.25}
+:root .rg-row dd small{font-weight:600;font-size:13px;color:#6b6b66}
+:root .rg-qr{flex:none;width:112px;height:112px;border-radius:12px;background:#fff}
+:root .rg-card .rg-qr{border:1px solid #e4e4df}
+:root .rg-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(420px,100%),1fr));gap:22px}
+:root .rg-none{display:flex;justify-content:space-between;align-items:flex-end;gap:30px 60px;flex-wrap:wrap;background:#f2f2f2;border-radius:28px;padding:clamp(26px,4vw,52px)}
+:root .rg-none>div:first-child{max-width:660px;min-width:0}
+:root .rg-none h2{margin:16px 0 12px;font-size:clamp(28px,3.6vw,46px);line-height:1.12;overflow-wrap:anywhere}
+:root .rg-none p{margin:0;font-size:17px;line-height:1.6;color:#55554f}
+:root .rg-none p a{color:#171717;font-weight:700;text-decoration:underline;text-underline-offset:4px}
+:root .rg-none .rg-soon{margin-top:14px;font-weight:700;color:#171717}
+:root .rg-k{display:inline-block;font-weight:700;font-size:14px;padding:8px 14px;border-radius:99px;background:#ff5200;color:#171717}
+:root .rg-k.no{background:#171717;color:#fff}
+:root .rg-links{display:flex;flex-wrap:wrap;gap:12px}
+:root .rg-sts{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+:root .rg-s{background:#fff;border-radius:22px;padding:24px;border:1px solid #e4e4df}
+:root .rg-s p{margin:16px 0 0;font-size:15.5px;line-height:1.55;color:#55554f}
+:root .rg-qrb{margin-top:22px;background:#fff;border:1px solid #e4e4df;border-radius:22px;padding:24px 28px;display:flex;gap:28px;align-items:center}
+:root .rg-qrb>div{flex:1;min-width:0}
+:root .rg-qrb h3{margin:0 0 6px;font-size:22px}
+:root .rg-qrb p{margin:0 0 10px;color:#55554f;line-height:1.55}
+:root .rg-qrb code{font:700 15px/1 Manrope,sans-serif;background:#f2f2f2;border-radius:9px;padding:9px 12px;display:inline-block}
+
+/* standard: full PDF line, revocation and appeal */
+:root .st-full{margin-top:28px;display:flex;justify-content:space-between;align-items:center;gap:20px 40px;flex-wrap:wrap;background:#f2f2f2;border-radius:22px;padding:24px 28px}
+:root .st-full div{max-width:640px}:root .st-full b{font-size:19px}:root .st-full p{margin:6px 0 0;color:#55554f;line-height:1.55}
+:root .st-two{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+:root .st-rule{background:#fff;border:1px solid #e4e4df;border-radius:24px;padding:clamp(22px,2.6vw,36px);display:flex;flex-direction:column;--or:#ff5200;scroll-margin-top:110px}
+:root .st-rule.bl{--or:#333dec}
+:root .st-rule h3{margin:0 0 18px;font-size:clamp(21px,2vw,26px);line-height:1.2}
+:root .st-rule ul,:root .st-rule ol{list-style:none;margin:0 0 22px;padding:0;display:grid;gap:14px;counter-reset:a}
+:root .st-rule li{position:relative;padding-left:40px;line-height:1.55;font-size:16.5px;color:#3a3a37}
+:root .st-rule li b{color:#171717}
+:root .st-rule ul li:before,:root .st-rule ol li:before{position:absolute;left:0;top:0;width:26px;height:26px;border-radius:50%;background:var(--or);color:#171717;font:800 13px/26px Manrope,sans-serif;text-align:center}
+:root .st-rule ul li:before{content:"!"}
+:root .st-rule ol li:before{counter-increment:a;content:counter(a);color:#fff}
+:root .st-rn{margin:auto 0 0;padding-top:18px;border-top:1px solid #e4e4df;font-size:15px;line-height:1.6;color:#55554f}
+:root .st-rn a{font-weight:700;color:#171717;text-decoration:underline;text-underline-offset:4px;white-space:nowrap}
+
+/* trust pages */
+:root .tr-hin{max-width:900px}
+:root .tr-walls{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+:root .tr-w{border:1px solid #e4e4df;border-radius:24px;padding:clamp(22px,2.6vw,36px);background:#fff;--or:#ff5200;--on:#171717}
+:root .tr-w.k1{--or:#333dec;--on:#fff}:root .tr-w.k2{--or:#ffc627}:root .tr-w.k3{--or:#171717;--on:#fff}
+:root .tr-w h3{margin:0;font-size:clamp(22px,2.2vw,28px)}
+:root .tr-w>p{margin:6px 0 20px;color:#6b6b66}
+:root .tr-w ol{list-style:none;margin:0;padding:0;display:grid}
+:root .tr-w li{display:flex;gap:16px;padding:14px 0;border-top:1px solid #ecece8;font-size:16.5px;line-height:1.5}
+:root .tr-w li b{flex:none;width:32px;height:32px;border-radius:10px;background:var(--or);color:var(--on);display:grid;place-items:center;font-size:14px}
+:root .tr-w li span{padding-top:4px}
+:root .tr-draft{margin:0 0 40px;background:#fff4d1;border-radius:16px;padding:16px 20px;font-size:16px;line-height:1.55;max-width:820px}
+:root .tr-eth{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:0 48px}
+:root .tr-eth li{display:flex;gap:20px;padding:26px 0;border-top:1px solid #dcdcd6}
+:root .tr-eth i{font-style:normal;font-weight:800;color:#c23e00;font-size:15px;padding-top:5px;flex:none}
+:root .tr-eth h3{margin:0 0 6px;font-size:21px}
+:root .tr-eth p{margin:0;color:#55554f;line-height:1.6}
+:root .tr-foot{margin-top:40px;display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;background:#f2f2f2;border-radius:22px;padding:24px 28px}
+:root .tr-foot b{font-size:19px}:root .tr-foot p{margin:4px 0 0;color:#55554f}:root .tr-foot a:not(.pill){color:#171717;font-weight:700;text-decoration:underline;text-underline-offset:4px}
+
+/* about: independence links + council */
+:root .ab-ind{padding:8px 26px}
+:root .ab-ind a{display:grid;grid-template-columns:1fr auto;gap:2px 16px;align-items:center;padding:20px 0;border-top:1px solid rgba(255,255,255,.14);color:#fff;text-decoration:none}
+:root .ab-ind a:first-child{border-top:0}
+:root .ab-ind a b{font-size:19px}:root .ab-ind a span{grid-column:1;color:#b9b9b4;font-size:15px;line-height:1.45}
+:root .ab-ind a i{grid-column:2;grid-row:1/3;font-style:normal;font-size:20px;transition:transform .25s}
+:root .ab-ind a:hover i{transform:translateX(5px)}
+:root .ab-soon{margin:26px 0 0;font-size:16px;color:#55554f}
+:root .ab-cn{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(320px,100%),1fr));gap:16px}
+:root .ab-cn li{display:flex;gap:14px;align-items:center;border:1px solid #e4e4df;border-radius:18px;padding:16px}
+:root .ab-cn li>span{width:48px;height:48px;border-radius:50%;background:#f2f2f2;display:grid;place-items:center;font-weight:800;flex:none}
+:root .ab-cn small{display:block;color:#6b6b66}
+
+@media(max-width:1000px){
+:root .rg-sts{grid-template-columns:1fr 1fr}
+:root .rg-art{justify-content:flex-start}
+:root .st-two,:root .tr-walls,:root .tr-eth{grid-template-columns:1fr}
+}
+@media(max-width:640px){
+:root .rg-sts{grid-template-columns:1fr;gap:12px}
+:root .rg-card{padding:18px;border-radius:20px}
+:root .rg-row{align-items:flex-end;gap:12px}
+:root .rg-row dl{gap:12px}
+:root .rg-row dd{font-size:16px}
+:root .rg-qr{width:88px;height:88px}
+:root .rg-qrb{flex-wrap:wrap;padding:20px}
+:root .rg-qrb>div{flex-basis:100%;order:2}:root .rg-qrb .pill{order:3}
+:root .st-rule li{font-size:16px}
+}
+/* dark and outline pills are used outside the ip- pages too */
+.pill.pd{background:#171717;color:#fff;box-shadow:none}
+.pill.pl{background:transparent;color:var(--ink);border:1px solid color-mix(in srgb,var(--ink) 20%,transparent);box-shadow:none}
+@media(min-width:901px){:root .ip-svc .ip-sa .pill{white-space:nowrap;padding:0 20px;gap:10px}:root .ip-svc{grid-template-columns:120px minmax(0,1fr) 250px}}
+/* soʻm amounts are longer than the old dollar ones: wider money cells, wrap instead of clipping */
+:root .kv{grid-template-columns:1.7fr 1.25fr .8fr .9fr .9fr .9fr}
+:root .kv b{font-size:clamp(18px,1.55vw,22px);white-space:normal;line-height:1.25}
+:root .fm{grid-template-columns:1.6fr 1fr .8fr}
+:root .fm b{white-space:normal;line-height:1.25}
+:root .roi-kpis b{font-size:clamp(17px,1.45vw,21px)}
+:root .rg-card .lnk{align-self:flex-start}
+@media(max-width:1000px){:root .kv{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:520px){:root .kv{grid-template-columns:repeat(2,minmax(0,1fr))}:root .roi-kpis b{font-size:18px}}
+/* level rows: the badge no longer touches the text, names wrap instead of being cut */
+:root .bt-lb a{grid-template-columns:22px 48px minmax(0,1.2fr) minmax(0,1fr) 44px}
+:root .bt-lb .nm b{white-space:normal;line-height:1.3}
+@media(max-width:560px){
+  :root .bt-lb a{grid-template-columns:48px minmax(0,1fr) auto;gap:14px}
+  :root .bt-lb .n{display:none}
+  :root .hx-lv a.lnk,:root .hx-lv .lnk{white-space:nowrap}
+}
+@media(max-width:560px){:root .hx-lv .hs-t svg{display:none!important}}

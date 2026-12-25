@@ -3,10 +3,9 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState, type FormEvent } from "react";
-import { dl } from "@/lib/data";
+import { PDF, dl } from "@/lib/data";
 import { type Lang, t } from "@/lib/i18n";
 import { LeadForm } from "./LeadForm";
-import { ApplyButton } from "./Apply";
 import { tx } from "@/lib/tx";
 import { SHEETS } from "@/lib/sheets";
 
@@ -114,12 +113,11 @@ export function Quiz({ lang }: { lang: Lang }) {
       <div className="fbox">
         <div className="kick">{tx(lang, "Natija tayyor")}</div>
         <h2>{tx(lang, "Natijani olish uchun raqamingizni qoldiring")}</h2>
-        <p className="mut">{tx(lang, "Ekspertimiz natija boʻyicha bepul izoh berishi mumkin.")}</p>
+        <p className="mut">{tx(lang, "Natija shu sahifada darhol koʻrinadi.")}</p>
         <LeadForm lang={lang} source={tx(lang, "Franshiza testi")} sheet={SHEETS.quiz} variant="quiz" submitLabel={tx(lang, "Natijani koʻrish")} onDone={() => setDone(true)} />
       </div>
     );
   const s = a.reduce((m, j, k) => m + dl(lang).QUIZ[k][1][j][1], 0);
-  const L = s >= 85 ? dl(lang).LEVELS[0] : s >= 70 ? dl(lang).LEVELS[1] : s >= 50 ? dl(lang).LEVELS[2] : dl(lang).LEVELS[3];
   const weak = a.map((j, k) => [k, dl(lang).QUIZ[k][1][j][1]]).filter((x) => x[1] < 7).map((x) => dl(lang).QUIZ[x[0]][0]);
   return (
     <div className="grid g2" style={{ gap: 40, alignItems: "start" }}>
@@ -127,12 +125,13 @@ export function Quiz({ lang }: { lang: Lang }) {
         <div className="kick">{tx(lang, "Sizning natijangiz")}</div>
         <div className="res-score">{s}<span style={{ fontSize: ".3em", color: "var(--mut)" }}>/100</span></div>
         <div className="prog" style={{ margin: "18px 0" }}><i style={{ width: `${s}%` }} /></div>
-        <h2 style={{ fontSize: 28 }}>{L.g === "—" ? "" : L.g + " — "}{L.n}</h2>
-        <p className="mut">{s >= 70 ? tx(lang, "Franshiza asosiy mezonlarga mos. Shartnomani imzolashdan oldin baribir mustaqil tekshiruv oʻtkazing.") : tx(lang, "Muhim xavflar bor. Sotib olishdan oldin franchayzordan qoʻshimcha hujjatlar soʻrang yoki FSA tekshiruviga murojaat qiling.")}</p>
+        <h2 style={{ fontSize: 28 }}>{s >= 70 ? tx(lang, "Asosiy savollarga javob bor") : tx(lang, "Ochiq qolgan savollar koʻp")}</h2>
+        <p className="mut">{s >= 70 ? tx(lang, "Javoblaringiz asosiy mezonlarning koʻpiga mos. Har birini hujjat bilan solishtirib chiqing: chek-list shu ishda yordam beradi.") : tx(lang, "Javoblaringizda bir nechta mezon ochiq qolgan. Yetishmagan maʼlumotni franchayzordan soʻrang va chek-listni toʻldirib chiqing.")}</p>
         <div className="btns">
-          <ApplyButton source={tx(lang, "Test natijasi")} sheet={SHEETS.expert} title={tx(lang, "Franchayzilar uchun franshiza tekshiruvi")}>{tx(lang, "Ekspert tekshiruvi")}</ApplyButton>
+          <a className="btn b1" href={PDF.list(lang)} download>{tx(lang, "Chek-listni yuklab olish (PDF)")}</a>
           <button className="btn b2" type="button" onClick={reset}>{tx(lang, "Qaytadan")}</button>
         </div>
+        <p className="note" style={{ marginTop: 18 }}>{tx(lang, "Bu oʻzingiz bergan javoblar natijasi: rasmiy MOS-F bahosi ham, investitsiya tavsiyasi ham emas.")}</p>
       </div>
       <div className="card">
         <h3>{tx(lang, "Eʼtibor berish kerak")}</h3>

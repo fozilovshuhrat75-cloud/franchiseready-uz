@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { Fragment, type ReactNode } from "react";
-import { type Franchise, levelOf, usd, type NewsItem, dl } from "@/lib/data";
+import { type Franchise, levelOf, somRange, type NewsItem, dl } from "@/lib/data";
 import { type Lang, t, fmtDate } from "@/lib/i18n";
 import { tx, unit } from "@/lib/tx";
 
@@ -75,7 +75,7 @@ export const Ring = ({ f, xl }: { f: Franchise; xl?: boolean }) => (
 );
 
 export const Grade = ({ f, lang }: { f: Franchise; lang: Lang }) => (
-  <span className={`gr g${f.gk}`}>{f.g === "—" ? tx(lang, "Mos emas") : `${f.g} · ${levelOf(f, lang).n}`}</span>
+  <span className={`gr g${f.gk}`}>{`${f.g} · ${levelOf(f, lang).n}`}</span>
 );
 
 export const BrandCard = ({ f, lang, rank }: { f: Franchise; lang: Lang; rank?: number }) => (
@@ -91,7 +91,7 @@ export const BrandCard = ({ f, lang, rank }: { f: Franchise; lang: Lang; rank?: 
       <Ring f={f} />
     </div>
     <div className="fm">
-      <div><span>{tx(lang, "Investitsiya")}</span><b>{usd(f.inv, lang)}</b></div>
+      <div><span>{tx(lang, "Investitsiya")}</span><b>{somRange(f.inv, lang)}</b></div>
       <div><span>{tx(lang, "Qoplanish")}</span><b>{f.pay} {unit(lang, "mo")}</b></div>
       <div><span>{tx(lang, "Nuqtalar")}</span><b>{f.loc}</b></div>
     </div>
@@ -122,6 +122,18 @@ export const PostCard = ({ n, i, lang }: { n: NewsItem; i: number; lang: Lang })
     <p className="mut" style={{ margin: 0 }}>{n.x}</p>
   </Link>
 );
+
+/* The score warning under every published score (bek's edit list, 2026-12-25). date = ISO day of the evaluation */
+export const ScoreNote = ({ lang, date }: { lang: Lang; date?: string }) => {
+  const d = date && fmtDate(lang, date);
+  const law = tx(lang, "Bu daromad kafolati yoki investitsiya tavsiyasi emas.");
+  return (
+    <p className="sc-note">
+      <i aria-hidden="true">i</i>
+      <span>{d ? { uz: `Baho ${d} holatiga koʻra berilgan.`, ru: `Оценка дана по состоянию на ${d}.`, en: `Score given as of ${d}.` }[lang] : tx(lang, "Har bir baho yonida baholangan sana koʻrsatiladi.")} {law}</span>
+    </p>
+  );
+};
 
 export const Note = ({ children }: { children: ReactNode }) => <p className="note">{children}</p>;
 

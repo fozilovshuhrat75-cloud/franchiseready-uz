@@ -21,26 +21,33 @@ export const CRIT: Criterion[] = [
 
 export const LEVELS = [
   { g: "MOS-F1", r: "85–100 ball", n: "Namunaviy", d: "Standartga toʻliq mos. Sertifikat 2 yilga beriladi.", term: "2 yil" },
-  { g: "MOS-F2", r: "70–84 ball", n: "Mos", d: "Standartga mos, kichik tavsiyalar bilan. Sertifikat 1 yilga.", term: "1 yil" },
+  { g: "MOS-F2", r: "70–84 ball", n: "Mos", d: "Standartga mos, kichik kamchiliklar bilan. Sertifikat 1 yilga.", term: "1 yil" },
   { g: "MOS-F3", r: "50–69 ball", n: "Shartli mos", d: "6 oy ichida kamchiliklarni tuzatish sharti bilan.", term: "6 oy (shartli)" },
-  { g: "—", r: "0–49 ball", n: "Mos emas", d: "Sertifikat berilmaydi, tuzatishlar rejasi taqdim etiladi.", term: "—" },
+  { g: "Sertifikatsiz", r: "0–49 ball", n: "Mos emas", d: "Sertifikat berilmaydi, kamchiliklar roʻyxati beriladi.", term: "—" },
 ];
 
+/** Has this level a certificate? (the 4th level, below 50 points, has none) */
+export const certified = (l: { g: string }) => l.g.startsWith("MOS");
+
+/* Money (inv, fee, fixed royalty) is in million soʻm. no = registry number like "FSA-2026-0001";
+   at = date of the evaluation, to = certificate valid until (both ISO dates).
+   hold: "paused" (toʻxtatilgan) or "revoked" (bekor qilingan). Never delete a revoked brand: set hold instead. */
 type RawFranchise = {
   id: string; n: string; s: string; c: string; y: number; inv: [number, number]; fee: number; roy: string;
-  pay: number; loc: number; lp: number; cl: number; cs: number[]; no: string; v: string;
+  pay: number; loc: number; lp: number; cl: number; cs: number[]; no: string; at: string; to: string; hold?: "paused" | "revoked";
 };
 
 export type Franchise = RawFranchise & { sc: number; g: string; gk: "A" | "B" | "C" | "X"; gr: number; ini: string };
 
-/* Rated brands. Sample brands were removed at the client's request (bek, 2026-12-23):
-   only brands that really pass the FSA evaluation (and agree to publish) go here. */
+/* Certified brands: one list feeds both the registry (/verify) and the rating. Sample brands were removed
+   at the client's request (bek, 2026-12-23): only brands that really pass the FSA evaluation go here. */
 const RAW: RawFranchise[] = [];
 
 /** FSA levels are named MOS-F1/F2/F3 (bek, 2026-12-18); gk keeps A/B/C/X as the internal key for styles and URL filters */
-export const GRADE_NAME = { A: "MOS-F1", B: "MOS-F2", C: "MOS-F3", X: "—" } as const;
+export const GRADE_NAME = { A: "MOS-F1", B: "MOS-F2", C: "MOS-F3", X: "Sertifikatsiz" } as const;
 
-export const FRANCHISES: Franchise[] = RAW.map((f) => {
+/* Every certificate ever issued, revoked ones included. A brand without a certificate is not published anywhere. */
+export const REGISTRY: Franchise[] = RAW.map((f) => {
   const sc = f.cs.reduce((a, b) => a + b, 0);
   const gk: Franchise["gk"] = sc >= 85 ? "A" : sc >= 70 ? "B" : sc >= 50 ? "C" : "X";
   const g = GRADE_NAME[gk];
@@ -52,21 +59,35 @@ export const FRANCHISES: Franchise[] = RAW.map((f) => {
     gr: Math.round(((f.loc - f.lp) / Math.max(f.lp, 1)) * 100),
     ini: f.n.split(" ").map((w) => w[0]).join("").slice(0, 2),
   };
-}).sort((a, b) => b.sc - a.sc);
+}).filter((f) => f.gk !== "X").sort((a, b) => b.sc - a.sc);
+
+/* The rating shows the registry without revoked certificates */
+export const FRANCHISES: Franchise[] = REGISTRY.filter((f) => f.hold !== "revoked");
+
+export type CertStatus = "valid" | "expired" | "paused" | "revoked";
+export const certStatus = (f: Pick<Franchise, "to" | "hold">, today = new Date().toISOString().slice(0, 10)): CertStatus =>
+  f.hold ?? (f.to < today ? "expired" : "valid");
 
 export const SECTORS = [...new Set(FRANCHISES.map((f) => f.s))];
-const THOUSAND: Record<Lang, string> = { uz: " ming", ru: " тыс.", en: "k" };
-export const usd = (a: [number, number], lang: Lang = "uz") => `$${a[0]}–${a[1]}${THOUSAND[lang]}`;
-export const usdOne = (v: number, lang: Lang = "uz") => `$${v}${THOUSAND[lang]}`;
+/* The whole site uses one currency, soʻm (bek 2026-12-25). Amounts are in million soʻm; from 1 000 mln they read as mlrd. */
+const MLN: Record<Lang, [string, string]> = { uz: [" mln soʻm", " mlrd soʻm"], ru: [" млн сум", " млрд сум"], en: ["M UZS", "B UZS"] };
+export function som(v: number, lang: Lang = "uz"): string {
+  const a = Math.abs(v), big = a >= 1000;
+  const n = big ? Math.round(a / 100) / 10 : a >= 100 ? Math.round(a) : Math.round(a * 10) / 10;
+  return (v < 0 && n ? "−" : "") + fnum(lang, n) + MLN[lang][big ? 1 : 0];
+}
+export const somRange = (a: [number, number], lang: Lang = "uz") =>
+  a[1] < 1000 || a[0] >= 1000 ? `${fnum(lang, a[0] >= 1000 ? Math.round(a[0] / 100) / 10 : a[0])}–${som(a[1], lang)}` : `${som(a[0], lang)} – ${som(a[1], lang)}`;
 export const levelOf = (f: Franchise, lang: Lang = "uz") => dl(lang).LEVELS["ABCX".indexOf(f.gk)];
 export const getFranchise = (id: string, lang: Lang = "uz") => dl(lang).FRANCHISES.find((f) => f.id === id);
 
-export const SERVICES = [
-  { id: "cert", icon: "cert", t: "Franshiza sertifikatlash", d: "Brendni FSA standartining 10 mezoni boʻyicha baholaymiz va mos kelsa, sertifikat beramiz.", who: "Franshiza berayotgan yoki bermoqchi boʻlgan brendlar", res: "FSA sertifikati, ball va daraja, reytingga kiritish", time: "3–4 hafta" },
-  { id: "audit", icon: "audit", t: "Franshizani audit qilish", d: "Franshiza paketi, shartnoma va iqtisodiy modelni tekshirib, kamchiliklar roʻyxatini beramiz.", who: "Franshiza paketini tayyorlagan franchayzorlar", res: "Yozma xulosa va tuzatishlar boʻyicha reja", time: "2–3 hafta" },
-  { id: "cons", icon: "talk", t: "Franchayzorlar uchun konsultatsiya", d: "Biznesni franshizaga tayyorlash: model, qoʻllanmalar, narx siyosati, shartnoma.", who: "Biznesini franshiza qilmoqchi boʻlgan kompaniyalar", res: "Franshizaga tayyorlik rejasi va hujjatlar roʻyxati", time: "1–6 hafta" },
-  { id: "inv", icon: "search", t: "Franchayzilar uchun franshiza tekshiruvi", d: "Sotib olishdan oldin tanlangan franshizani mustaqil tekshiramiz.", who: "Franshiza sotib olmoqchi boʻlgan franchayzilar", res: "Xavflar roʻyxati va «olish / olmaslik» boʻyicha tavsiya", time: "5–10 ish kuni" },
-  { id: "edu", icon: "learn", t: "Taʼlim va seminarlar", d: "Franchayzor va franchayzilar uchun amaliy seminarlar va yopiq dasturlar.", who: "Jamoalar, franchayzilar, boshlovchi franchayzorlar", res: "Sertifikatli kurs va amaliy materiallar", time: "1 kundan 4 haftagacha" },
+/* FSA only evaluates: no consulting, no separate audit, no buy / don't buy advice (bek's edit list, 2026-12-25).
+   act: apply = lead form, verify = registry page, list = free PDF */
+export const SERVICES: { id: string; icon: string; act: "apply" | "verify" | "list"; t: string; x: string; d: string; who: string; res: string; time: string }[] = [
+  { id: "cert", icon: "cert", act: "apply", t: "Franshiza sertifikatlash", x: "10 boʻlim boʻyicha mustaqil baholash. Natija: ball, daraja, kamchiliklar roʻyxati va reyestrda joy.", d: "10 boʻlim boʻyicha mustaqil baholash: hujjatlar tahlili, joyida audit va yashirin xaridor.", who: "Franshiza berayotgan yoki bermoqchi boʻlgan brendlar", res: "Ball, daraja, kamchiliklar roʻyxati va reyestrda joy", time: "3–4 hafta" },
+  { id: "verify", icon: "search", act: "verify", t: "Sertifikatni tekshirish", x: "Bepul, reyestr orqali.", d: "Brend nomi yoki sertifikat raqamini kiriting: reyestr daraja, ball, sana va holatni koʻrsatadi.", who: "Franshiza tanlayotgan har bir kishi", res: "Sertifikat amalda yoki yoʻqligi", time: "Bepul" },
+  { id: "list", icon: "audit", act: "list", t: "Franchayzi uchun tekshiruv chek-listi", x: "Bepul PDF.", d: "Franshiza sotib olishdan oldin franchayzordan soʻraladigan 30 ta band, standartning 10 boʻlimi boʻyicha.", who: "Franshiza sotib olmoqchi boʻlgan franchayzilar", res: "Oʻzingiz toʻldiradigan PDF chek-list", time: "Bepul" },
+  { id: "edu", icon: "learn", act: "apply", t: "Taʼlim va seminarlar", x: "Standart, oshkoralik va franchayzi huquqlari boʻyicha.", d: "Standart, oshkoralik va franchayzi huquqlari boʻyicha seminarlar.", who: "Franchayzorlar, franchayzilar va ularning jamoalari", res: "Bilim va oʻquv materiallari", time: "1 kundan 4 haftagacha" },
 ];
 
 /* FSA market study, state 2026-12-18 (bek's file "FSA_saytchi_uchun_1812"). Numbers are real; sources are not named on the site. */
@@ -106,11 +127,14 @@ export const RESEARCH = {
   take: [
     [159, "+", "Tanlov hali kichik", "Franshiza beradigan brendlar kamida 159 ta. Sotib olishdan oldin hujjatlarni soʻrang.", "Franshizani tekshirish", "/check"],
     [30, "%", "Mahalliy brendlar oʻsmoqda", "Franshiza brendlarining 30 foizi mahalliy. Ular bozorni yaxshi biladi, lekin paketi toʻliqligini tekshiring.", "Mahalliy brendlar", "/rating"],
-    [6085, "", "Kelajakdagi franshizalar", "3 va undan koʻp nuqtali 6 085 ta tarmoq bor. Ularning koʻpchiligi hali franshiza bermaydi — bu bozorning eng katta imkoniyati.", "Franshizachilar uchun", "/services"],
+    [6085, "", "Kelajakdagi franshizalar", "3 va undan koʻp nuqtali 6 085 ta tarmoq bor. Ularning koʻpchiligi hali franshiza bermaydi — bu bozorning eng katta imkoniyati.", "Franchayzorlar uchun", "/services"],
   ] as [number, string, string, string, string, string][],
   meth: [
     ["Qamrov", "Butun Oʻzbekiston boʻyicha 95 718 ta faol brend va 144 584 ta savdo va xizmat nuqtasi oʻrganildi."],
     ["Davr", "Dekabr 2026 holatiga. Maʼlumotlar muntazam yangilanadi."],
+    ["Faol brend", "Kamida bitta savdo yoki xizmat nuqtasi aniqlangan brend. Bir brendning barcha nuqtalari bitta brend deb sanaladi."],
+    ["Tarmoq", "3 va undan koʻp nuqtasi bor brend. 5 va undan koʻp nuqtali tarmoqlar alohida koʻrsatiladi."],
+    ["Franshiza brendi", "Franshiza bilan ishlashi aniqlangan brend: mahalliy, xorijiy yoki kelib chiqishi aniqlanmagan."],
     ["Eslatma", "Raqamlar “kamida” maʼnosida: yangi brendlar aniqlangani sari ular ortadi."],
   ] as [string, string][],
 };
@@ -157,8 +181,18 @@ export const QUIZ: [string, [string, number][]][] = [
   ["Mavjud franchayzilar bilan gaplasha oldingizmi?", [["Ha, 2 tadan koʻp", 10], ["Bitta bilan", 5], ["Imkon berilmadi", 0]]],
 ];
 
-/** inFran website: bek asked the About-page inFran mention to link there (2026-12-18). Confirm the exact address with bek. */
-export const INFRAN_URL = "https://in-fran.com";
+/* Free PDFs, one per language, made by scripts/pdf (bek 2026-12-25) */
+export const PDF = {
+  list: (l: Lang) => `/pdf/fsa-checklist-${l}.pdf`,
+  research: (l: Lang) => `/pdf/fsa-research-2026-${l}.pdf`,
+  standard: (l: Lang) => `/pdf/fsa-standard-v1-${l}.pdf`,
+};
+
+/* FSA council members: [name, position, company]. The About page shows them as soon as the list is filled.
+   WFC requires that most of the council are franchisors. */
+export const COUNCIL: [string, string, string][] = [];
+/* Executive director's name: shown on the About page once appointed */
+export const DIRECTOR = "";
 
 /* bek 2026-12-24: the Telegram channel is not ready yet, so every FSA Telegram link is hidden
    (contact, footer, home, thanks, chat helper, news). Set TELEGRAM_LIVE = true to bring them back. */
@@ -188,12 +222,11 @@ export const CONTACT = {
 };
 
 /* All sample data in one language (Uzbek text is translated through lib/tx). Cached per language. */
-const ALL = () => ({ CRIT, LEVELS, FRANCHISES, SECTORS, SERVICES, RESEARCH, NEWS, QUIZ, CONTACT });
+const ALL = () => ({ CRIT, LEVELS, REGISTRY, FRANCHISES, SECTORS, SERVICES, RESEARCH, NEWS, QUIZ, CONTACT });
 const CACHE: Partial<Record<Lang, ReturnType<typeof ALL>>> = {};
 export function dl(lang: Lang) {
   if (!CACHE[lang]) {
     const d = loc(lang, ALL());
-    d.FRANCHISES = d.FRANCHISES.map((f) => ({ ...f, ini: f.n.split(" ").map((w) => w[0]).join("").slice(0, 2) }));
     CACHE[lang] = d;
   }
   return CACHE[lang]!;

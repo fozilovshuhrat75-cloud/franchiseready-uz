@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { useEffect, useMemo, useState } from "react";
-import { dl, usd, type Franchise } from "@/lib/data";
+import { dl, somRange, type Franchise } from "@/lib/data";
 import { type Lang } from "@/lib/i18n";
 import { tx, unit } from "@/lib/tx";
 import { BrandCard, Grade, Ring } from "./ui";
@@ -167,7 +167,7 @@ export function Catalog({ lang }: { lang: Lang }) {
                   </td>
                   <td><Ring f={x} /></td>
                   <td><Grade f={x} lang={lang} /></td>
-                  <td><b>{usd(x.inv, lang)}</b></td>
+                  <td><b>{somRange(x.inv, lang)}</b></td>
                   <td><b>{x.pay} {unit(lang, "mo")}</b></td>
                   <td><b>{x.loc}</b></td>
                 </tr>
@@ -203,7 +203,7 @@ export function RatingStats({ lang }: { lang: Lang }) {
         <ol>
           <li>
             <span className="rk-gi"><Ring f={ex} /></span>
-            <div><b>{tx(lang, "Ball — 100 dan")}</b><p>{tx(lang, "FSA ekspertlari hujjatlar va joyida audit asosida 10 mezon boʻyicha bergan baho. Qancha yuqori — shuncha ishonchli.")}</p></div>
+            <div><b>{tx(lang, "Ball — 100 dan")}</b><p>{tx(lang, "Mustaqil baholovchilar hujjatlar va joyida audit asosida 10 mezon boʻyicha bergan baho. Qancha yuqori — shuncha ishonchli.")}</p></div>
           </li>
           <li>
             <span className="rk-gi rk-gl"><i className="gA">F1</i><i className="gB">F2</i><i className="gC">F3</i></span>

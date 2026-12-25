@@ -25,7 +25,7 @@ export function MarketPulse({ lang }: { lang: Lang }) {
   const sMax = Math.max(...R.sectors.map((s) => s[1]));
   let acc = 0;
   const donut = R.branches.map(([, p], i) => { const a = acc; acc += p; return `${DONUT[i]} ${a}% ${acc}%`; }).join(",");
-  const tabs: [View, string][] = [["sec", tx(lang, "Sohalar")], ["br", tx(lang, "Nuqtalar")]];
+  const tabs: [View, string][] = [["sec", tx(lang, "Sohalar boʻyicha")], ["br", tx(lang, "Nuqtalar soni boʻyicha")]];
   const src = tx(lang, "FSA tadqiqoti, dekabr 2026");
 
   return (
@@ -39,7 +39,7 @@ export function MarketPulse({ lang }: { lang: Lang }) {
             <div key={l} className={i === 0 ? "hl" : ""}><b className="rs-num">{fnum(lang, n)}{suf}</b><span>{l}</span></div>
           ))}
         </div>
-        <Link className="btn b3 arrow" href={`/${lang}/research`}>{tx(lang, "Tadqiqotni oʻqish")}</Link>
+        <div className="mp-btns"><Link className="btn b3 arrow" href={`/${lang}/research`}>{tx(lang, "Tadqiqotni oʻqish")}</Link><Link className="mp-meth" href={`/${lang}/research#metodika`}>{tx(lang, "Metodologiya")} →</Link></div>
       </div>
 
       <div className={`mp-card${on ? " on" : ""}`}>

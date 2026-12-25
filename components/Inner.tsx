@@ -3,7 +3,7 @@ import Link from "next/link";
 import { useState } from "react";
 import { ApplyButton } from "@/components/Apply";
 import { LeadForm } from "@/components/LeadForm";
-import { TELEGRAM_LIVE, dl } from "@/lib/data";
+import { PDF, TELEGRAM_LIVE, dl } from "@/lib/data";
 import { type Lang, t } from "@/lib/i18n";
 import { useSeen } from "@/lib/seen";
 import { loc, tx } from "@/lib/tx";
@@ -87,7 +87,7 @@ export function ServicesPage({ lang }: { lang: Lang }) {
   const [hRef, hOn] = useSeen<HTMLDivElement>();
   const [lRef, lOn] = useSeen<HTMLDivElement>();
   const [pRef, pOn] = useSeen<HTMLDivElement>();
-  const forF = ["cert", "audit", "cons", "edu"], forI = ["inv", "edu"];
+  const forF = ["cert", "edu"], forI = ["verify", "list", "edu"];
   const name = (id: string) => S.find((s) => s.id === id)?.t ?? id;
   return (
     <>
@@ -96,10 +96,10 @@ export function ServicesPage({ lang }: { lang: Lang }) {
           <div className="ip-hin">
             <div className="kick">{t(lang, "services")}</div>
             <h1>{tx(lang, "Baholashdan")} <em>{tx(lang, "sertifikatgacha.")}</em></h1>
-            <p className="ip-lead">{tx(lang, "Sertifikatlash, audit, konsultatsiya, franchayzilar uchun tekshiruv va taʼlim — hammasi FSA standarti asosida.")}</p>
+            <p className="ip-lead">{tx(lang, "FSA baholaydi, oʻlchaydi va eʼlon qiladi. Maslahat bermaydi va franshiza sotmaydi.")}</p>
             <div className="ip-btns">
               <a className="pill pw" href="#xizmatlar">{tx(lang, "Xizmatni tanlash")}<span aria-hidden="true">↓</span></a>
-              <ApplyButton className="pill pg" source={tx(lang, "Xizmatlar — maslahat")} sheet={SHEETS.servicesConsult} title={tx(lang, "Maslahat olish")}>{tx(lang, "Maslahat olish")}</ApplyButton>
+              <Link className="pill pg" href={`/${lang}/independence`}>{tx(lang, "Devor qoidalari")}</Link>
             </div>
           </div>
           <div className="ip-art"><Orbit on={hOn} keys={S.map((s) => s.icon)} /></div>
@@ -123,7 +123,7 @@ export function ServicesPage({ lang }: { lang: Lang }) {
 
       <section className="ip-sec ip-soft" id="xizmatlar">
         <div className="w">
-          <div className="ip-hd"><div className="kick">{tx(lang, "Xizmatlar")}</div><h2>{tx(lang, "5 ta xizmat — bitta standart")}</h2></div>
+          <div className="ip-hd"><div className="kick">{tx(lang, "Xizmatlar")}</div><h2>{tx(lang, "4 ta xizmat — bitta standart")}</h2></div>
           <div className={`ip-svcs${lOn ? " on" : ""}`} ref={lRef}>
             {S.map((s, i) => (
               <article key={s.id} id={s.id} className={`ip-svc${i === 0 ? " top" : ""}`} style={{ "--d": i } as V}>
@@ -139,7 +139,9 @@ export function ServicesPage({ lang }: { lang: Lang }) {
                 </div>
                 <div className="ip-sa">
                   <span className="ip-time"><DIcon k="clock" />{s.time}</span>
-                  <ApplyButton className="pill pd" source={`Xizmat: ${s.t}`} sheet={SHEETS.servicesOrder} title={s.t}>{t(lang, "apply")}<span aria-hidden="true">→</span></ApplyButton>
+                  {s.act === "apply" ? <ApplyButton className="pill pd" source={`Xizmat: ${s.t}`} sheet={SHEETS.servicesOrder} title={s.t}>{t(lang, "apply")}<span aria-hidden="true">→</span></ApplyButton>
+                    : s.act === "verify" ? <Link className="pill pd" href={`/${lang}/verify`}>{tx(lang, "Reyestrni ochish")}<span aria-hidden="true">→</span></Link>
+                    : <><a className="pill pd" href={PDF.list(lang)} download>{t(lang, "dlPdf")}<span aria-hidden="true">↓</span></a><Link className="ip-sl2" href={`/${lang}/rating`}>{tx(lang, "Reytingni koʻrish")} →</Link></>}
                 </div>
               </article>
             ))}
@@ -149,9 +151,9 @@ export function ServicesPage({ lang }: { lang: Lang }) {
 
       <section className="ip-sec ip-cta">
         <div className="w ip-cg">
-          <div><h2>{tx(lang, "Qaysi xizmat kerakligini bilmaysizmi?")}</h2><p>{tx(lang, "Qisqa suhbatda sizga mos yoʻnalishni birga aniqlaymiz.")}</p></div>
+          <div><h2>{tx(lang, "Baholash jarayoni haqida savolingiz bormi?")}</h2><p>{tx(lang, "Bosqichlar, muddat va hujjatlar boʻyicha 1 ish kunida javob beramiz.")}</p></div>
           <div className="ip-cb">
-            <ApplyButton className="pill pd" source={tx(lang, "Xizmatlar — maslahat")} sheet={SHEETS.servicesConsult} title={tx(lang, "Maslahat olish")}>{tx(lang, "Maslahat olish")}<span aria-hidden="true">→</span></ApplyButton>
+            <ApplyButton className="pill pd" source={tx(lang, "Xizmatlar — savol")} sheet={SHEETS.servicesConsult} title={tx(lang, "Savol yuborish")}>{tx(lang, "Savol yuborish")}<span aria-hidden="true">→</span></ApplyButton>
             <Link className="pill pw" href={`/${lang}/standards`}>{tx(lang, "Standartni oʻqish")}</Link>
           </div>
         </div>
@@ -162,8 +164,8 @@ export function ServicesPage({ lang }: { lang: Lang }) {
 
 /* ================= MEMBERSHIP ================= */
 const TIERS: [string, string, string[], boolean, string][] = [
-  ["Franchayzor", "Franshiza berayotgan brendlar", ["Standart boʻyicha baholash", "Reytingda brend sahifasi", "Yopiq seminarlar va tadqiqot"], false, "store"],
-  ["Franchayzi", "Franshiza sotib olmoqchi boʻlganlar", ["Franshizalar boʻyicha chuqur tekshiruv", "Sertifikatlangan brendlar bilan uchrashuvlar", "Tadqiqotning toʻliq maʼlumotlari", "Shartnoma boʻyicha maslahat"], true, "chart"],
+  ["Franchayzor", "Franshiza berayotgan brendlar", ["Standart boʻyicha seminarlar", "Standartni rivojlantirishda ishtirok", "Yopiq tadbirlar va tadqiqot"], false, "store"],
+  ["Franchayzi", "Franshiza sotib olmoqchi boʻlganlar", ["Oshkoralik hujjatini tushuntirish seminari", "Franchayzi huquqlari boʻyicha seminarlar", "Tekshiruv chek-listi bilan ishlash mashgʻuloti", "Tadqiqotning toʻliq maʼlumotlari"], true, "chart"],
 ];
 
 export function MembershipPage({ lang }: { lang: Lang }) {
@@ -174,7 +176,7 @@ export function MembershipPage({ lang }: { lang: Lang }) {
     [tx(lang, "Ariza"), tx(lang, "Saytdagi formani toʻldirasiz.")],
     [tx(lang, "Suhbat"), tx(lang, "Menejer 1 ish kunida bogʻlanadi va hujjatlarni soʻraydi.")],
     [tx(lang, "Koʻrib chiqish"), tx(lang, "Kengash arizani 5 ish kunida koʻrib chiqadi.")],
-    [tx(lang, "Aʼzolik"), tx(lang, "Shartnoma, aʼzolik guvohnomasi va reestrga kiritish.")],
+    [tx(lang, "Aʼzolik"), tx(lang, "Shartnoma, aʼzolik guvohnomasi va reyestrga kiritish.")],
   ];
   return (
     <>
@@ -213,6 +215,7 @@ export function MembershipPage({ lang }: { lang: Lang }) {
               </div>
             ))}
           </div>
+          <p className="ip-ind"><b>{tx(lang, "Aʼzolik bahoga taʼsir qilmaydi.")}</b> {tx(lang, "Baholash alohida oʻtadi va uni mustaqil baholovchilar bajaradi.")} <Link href={`/${lang}/independence`}>{tx(lang, "Devor qoidalari")} →</Link></p>
         </div>
       </section>
 

@@ -13,25 +13,26 @@ import "../fix15.css";
 import { media } from "@/lib/media";
 import "../fix4.css";
 import { Icon, JsonLd, Note, PostCard, TrnNotice } from "@/components/ui";
-import { INFRAN_URL, NEWS_LIVE, TELEGRAM_LIVE, dl } from "@/lib/data";
+import { NEWS_LIVE, TELEGRAM_LIVE, certified, dl } from "@/lib/data";
 import { type Lang, t } from "@/lib/i18n";
 import { loc, tx } from "@/lib/tx";
 import { SHEETS } from "@/lib/sheets";
 
 const CHAPTERS: Chapter[] = [
-  { t: "Hujjatlar", v: "doc", alt: "Franshiza hujjatlari tahlili", href: "/standards", p: "Franshiza paketi, shartnoma va P&L: har bir band yuridik va moliyaviy jihatdan tekshiriladi. Yashirin toʻlov va bir tomonlama shartlar shu yerda chiqadi." },
+  { t: "Hujjatlar", v: "doc", alt: "Franshiza hujjatlari tahlili", href: "/standards", p: "Franshiza paketi, shartnoma va P&L: har bir band standart talablari bilan solishtiriladi. Yashirin toʻlov va bir tomonlama shartlar shu yerda chiqadi." },
   { t: "Moliya", v: "fin", alt: "Moliyaviy model", href: "/research", p: "Investitsiya, qoplanish muddati va marja franchayzor vaʼdasi bilan emas, amaldagi filiallar raqamlari bilan qayta hisoblanadi." },
-  { t: "Audit", v: "aud", alt: "Joyida audit", href: "/services", p: "Ekspertlarimiz amaldagi filiallarga borib, standartlar qogʻozda emas, hayotda ishlashini tekshiradi." },
+  { t: "Audit", v: "aud", alt: "Joyida audit", href: "/services", p: "Mustaqil baholovchilar amaldagi filiallarga borib, standartlar qogʻozda emas, hayotda ishlashini tekshiradi." },
   { t: "Ball", v: "score", alt: "100 ballik baho", href: "/rating", p: "Natija 10 mezon boʻyicha 100 ballik ochiq shkalaga aylanadi. Har bir ball qayerdan kelgani koʻrinib turadi." },
-  { t: "Sertifikat", v: "cert", alt: "FSA sertifikati", href: "/membership", p: "MOS-F1, F2 yoki F3 darajali sertifikat beriladi va har yili qayta tekshiriladi. Franchayzi buni bir bosishda tekshira oladi." },
+  { t: "Sertifikat", v: "cert", alt: "FSA sertifikati", href: "/verify", p: "MOS-F1, F2 yoki F3 darajali sertifikat beriladi va har yili qayta tekshiriladi. Franchayzi buni bir bosishda tekshira oladi." },
 ];
 
 const FAQ: [string, string][] = [
-  ["MOS-F bahosi nima beradi?", "Franshizaning 10 ta ochiq mezon boʻyicha mustaqil bahosi: 100 ballik shkala, daraja (MOS-F1, F2, F3) va xavflar roʻyxati. Franchayzi qaror qabul qilishdan oldin franshizaning kuchli va zaif tomonlarini koʻradi."],
-  ["Baholashni kim oʻtkazadi?", "FSA ekspertlari: hujjatlar tahlili, nuqtalarga tashrif va franchayzilar bilan anonim suhbat asosida. Saytdagi bepul test esa faqat tavsiya beradi."],
-  ["Baholash uchun kim toʻlaydi?", "Baholash va sertifikatlash uchun franchayzor toʻlaydi. Reyting va onlayn test franchayzilar uchun bepul. Muayyan franshizani chuqur tekshirish — franchayzi uchun alohida xizmat."],
-  ["Natija toʻlovga bogʻliqmi?", "Yoʻq. Ball faqat mezonlar boʻyicha qoʻyiladi, metodika ochiq. Past ball olgan brendga tuzatishlar rejasi beriladi."],
-  ["Natijalar hammaga ochiqmi?", "Ha, franchayzor roziligi bilan reytingda ochiq eʼlon qilinadi: ball, daraja, mezonlar va asosiy raqamlar."],
+  ["MOS-F bahosi nima beradi?", "Franshizaning 10 ta ochiq mezon boʻyicha mustaqil bahosi: 100 ballik shkala, daraja (MOS-F1, F2, F3) va kamchiliklar roʻyxati. Franchayzi qaror qabul qilishdan oldin franshizaning kuchli va zaif tomonlarini koʻradi."],
+  ["Baholashni kim oʻtkazadi?", "FSA reyestridagi mustaqil baholovchilar. inFran xodimlari baholamaydi."],
+  ["Baholash uchun kim toʻlaydi?", "Baholash va sertifikatlash uchun franchayzor toʻlaydi. Reyting, reyestr, onlayn test va tekshiruv chek-listi hamma uchun bepul."],
+  ["Natija toʻlovga bogʻliqmi?", "Yoʻq. Toʻlov natijaga taʼsir qilmaydi: ball faqat mezonlar boʻyicha qoʻyiladi, metodika ochiq."],
+  ["Past ball olsa nima boʻladi?", "Kamchiliklar roʻyxati beriladi. Tuzatish rejasini FSA tuzmaydi."],
+  ["Natijalar ochiqmi?", "Sertifikat olgan brend reyestrda majburiy koʻrsatiladi. Sertifikat olmagan brendning natijasi ochiqlanmaydi."],
   ["Sertifikat qancha muddatga beriladi?", "MOS-F1 darajada 2 yilga, MOS-F2 darajada 1 yilga, MOS-F3 darajada 6 oyga (kamchiliklarni tuzatish sharti bilan)."],
 ];
 
@@ -57,7 +58,7 @@ export default async function Home({ params }: { params: Promise<{ lang: Lang }>
         </div>
         <div className="w hx-in">
           <div className="hx-tags">
-            <span className="hx-tag"><i />{tx(lang, "Mustaqil franshiza reytingi")}</span>
+            <span className="hx-tag"><i />{tx(lang, "Mustaqil franshiza reytingi")}</span>{" "}
             <span className="hx-tag">{tx(lang, "10 mezon · 100 ball")}</span>
           </div>
           <h1 id="hx-h">{(() => { const w = t(lang, "heroT").split(" "); return <>{w.slice(0, -2).join(" ")} <em>{w.slice(-2).join(" ")}</em></>; })()}</h1>
@@ -79,8 +80,8 @@ export default async function Home({ params }: { params: Promise<{ lang: Lang }>
         <div className="hs-row">
           {dl(lang).LEVELS.map((l, i) => (
             <Link className={`hs-it hs-l g${"ABCX"[i]}`} key={l.g} href={`/${lang}/standards`}>
-              <span className="hs-lg">{l.g === "—" ? "—" : l.g.replace("MOS-", "")}</span>
-              <span className="hs-n"><b>{l.g === "—" ? l.n : `${l.g} · ${l.n}`}</b><small>{l.r} · {l.term === "—" ? tx(lang, "sertifikat berilmaydi") : `${tx(lang, "sertifikat")} ${l.term}`}</small></span>
+              <span className="hs-lg">{certified(l) ? l.g.replace("MOS-", "") : "✕"}</span>
+              <span className="hs-n"><b>{certified(l) ? `${l.g} · ${l.n}` : l.n}</b>{" "}<small>{l.r} · {certified(l) ? `${tx(lang, "sertifikat")} ${l.term}` : tx(lang, "sertifikatsiz")}</small></span>
             </Link>
           ))}
         </div>
@@ -99,19 +100,19 @@ export default async function Home({ params }: { params: Promise<{ lang: Lang }>
             <p>{tx(lang, "Pulni tikishdan oldin franshizaning haqiqiy holatini biling.")}</p>
             <ol>
               <li><Link href={`/${lang}/rating`}><em>1</em><span><b>{tx(lang, "Reytingdan tanlang")}</b><small>{tx(lang, "Ball, daraja va asosiy raqamlar")}</small></span><i aria-hidden="true">→</i></Link></li>
-              <li><Link href={`/${lang}/check`}><em>2</em><span><b>{tx(lang, "Qoplanishni hisoblang")}</b><small>{tx(lang, "Kalkulyator va 10 savollik bepul test")}</small></span><i aria-hidden="true">→</i></Link></li>
-              <li><Link href={`/${lang}/services`}><em>3</em><span><b>{tx(lang, "Ekspertga tekshirtiring")}</b><small>{tx(lang, "Sotib olishdan oldin mustaqil xulosa")}</small></span><i aria-hidden="true">→</i></Link></li>
+              <li><Link href={`/${lang}/check`}><em>2</em><span><b>{tx(lang, "Qoplanishni hisoblang")}</b><small>{tx(lang, "Kalkulyator, bepul test va chek-list")}</small></span><i aria-hidden="true">→</i></Link></li>
+              <li><Link href={`/${lang}/verify`}><em>3</em><span><b>{tx(lang, "Sertifikatni tekshiring")}</b><small>{tx(lang, "Brend nomi yoki raqami boʻyicha ochiq reyestr")}</small></span><i aria-hidden="true">→</i></Link></li>
             </ol>
             <Link className="btn b1 arrow" href={`/${lang}/rating`}>{tx(lang, "Reytingni ochish")}</Link>
           </article>
           <article className="path frz">
             <div className="path-top"><span className="path-ic" aria-hidden="true">★</span><span className="path-tag">{tx(lang, "Franchayzorlarga")}</span></div>
-            <h3>{tx(lang, "Franshiza sotaman")}</h3>
+            <h3>{tx(lang, "Franshiza beraman")}</h3>
             <p>{tx(lang, "Brendingiz sifatini mustaqil tasdiqlang va franchayzilar ishonchini qozoning.")}</p>
             <ol>
               <li><Link href={`/${lang}/standards`}><em>1</em><span><b>{tx(lang, "Standartni oʻrganing")}</b><small>{tx(lang, "10 mezon, 100 ball, darajalar")}</small></span><i aria-hidden="true">→</i></Link></li>
-              <li><Link href={`/${lang}/services`}><em>2</em><span><b>{tx(lang, "Baholashdan oʻting")}</b><small>{tx(lang, "Hujjatlar, moliya va joyida audit")}</small></span><i aria-hidden="true">→</i></Link></li>
-              <li><Link href={`/${lang}/membership`}><em>3</em><span><b>{tx(lang, "Sertifikat va reyting")}</b><small>{tx(lang, "MOS-F1, F2 yoki F3 daraja, reytingda brend sahifasi")}</small></span><i aria-hidden="true">→</i></Link></li>
+              <li><Link href={`/${lang}/services`}><em>2</em><span><b>{tx(lang, "Baholashdan oʻting")}</b><small>{tx(lang, "Hujjatlar tahlili va joyida audit")}</small></span><i aria-hidden="true">→</i></Link></li>
+              <li><Link href={`/${lang}/verify`}><em>3</em><span><b>{tx(lang, "Sertifikat va reyestr")}</b><small>{tx(lang, "MOS-F1, F2 yoki F3 daraja va reyestrda joy")}</small></span><i aria-hidden="true">→</i></Link></li>
             </ol>
             <ApplyButton className="btn b3 arrow" source={tx("uz", "Bosh sahifa — franchayzor")} sheet={SHEETS.homeEval} title={tx(lang, "Brendimni baholatish")}>{tx(lang, "Brendimni baholatish")}</ApplyButton>
           </article>
@@ -129,6 +130,7 @@ export default async function Home({ params }: { params: Promise<{ lang: Lang }>
       </section>
 
       <Manifest
+        kick={tx(lang, "Asosiy gʻoya")}
         text={tx(lang, "Franshiza — bu shunchaki biznes emas, tayyor tizim. Tizimni esa oʻlchash mumkin.")}
         accent={2}
         by={tx(lang, "Jurabek Kulnazarov, FSA asoschisi")}
@@ -159,8 +161,8 @@ export default async function Home({ params }: { params: Promise<{ lang: Lang }>
         <div className="w">
           <div className="sh"><h2>{tx(lang, "Biz nima qilamiz")}</h2><Link className="lnk" href={`/${lang}/services`}>{t(lang, "services")} →</Link></div>
           <div className="grid g4">
-            {dl(lang).SERVICES.slice(0, 4).map((s) => (
-              <Link key={s.id} className="card" href={`/${lang}/services#${s.id}`}><Icon k={s.icon} /><h3>{s.t}</h3><p>{s.d}</p><span className="lnk">{t(lang, "more")}</span></Link>
+            {dl(lang).SERVICES.map((s) => (
+              <Link key={s.id} className="card" href={`/${lang}/services#${s.id}`}><Icon k={s.icon} /><h3>{s.t}</h3><p>{s.x}</p><span className="lnk">{t(lang, "more")}</span></Link>
             ))}
           </div>
         </div>
@@ -176,11 +178,8 @@ export default async function Home({ params }: { params: Promise<{ lang: Lang }>
             <div className="kick">{tx(lang, "Rahbariyat")}</div>
             <blockquote>{tx(lang, "«Franshiza — bu shunchaki biznes emas, tayyor tizim. Tizimni esa oʻlchash mumkin.»")}</blockquote>
             <h3 style={{ marginBottom: 4 }}>{tx(lang, "Jurabek Kulnazarov")}</h3>
-            <p className="mut">{tx(lang, "FSA asoschisi · inFran asoschisi")}</p>
-            <div className="badges lg-badges">
-              <a className="bd bd-lg" href={INFRAN_URL} target="_blank" rel="noopener noreferrer"><img src="/img/infran-logo-dark.webp" alt="inFran" width={1338} height={443} loading="lazy" /><span>{tx(lang, "inFran asoschisi")}</span></a>
-              <span className="bd bd-lg"><span className="lgw"><img src="/img/ifa-logo.webp" alt="IFA" width={272} height={82} loading="lazy" /></span><span>{tx(lang, "IFA supplier aʼzosi")}</span></span>
-            </div>
+            <p className="mut">{tx(lang, "FSA asoschisi")}</p>
+            <p className="ld-tx">{tx(lang, "FSA faoliyatini ijrochi direktor boshqaradi. Kengash raisi aʼzo franchayzorlar orasidan saylanadi. Standart boʻyicha qarorlarni Standart kengashi qabul qiladi.")}</p>
             <Link className="btn b2 arrow" href={`/${lang}/about`}>{t(lang, "about")}</Link>
           </div>
         </div>
@@ -227,7 +226,7 @@ export default async function Home({ params }: { params: Promise<{ lang: Lang }>
           <div>
             <div className="kick">{t(lang, "apply")}</div>
             <h2>{t(lang, "formT")}</h2>
-            <p className="lead">{tx(lang, "Baholash, sertifikatlash, aʼzolik yoki konsultatsiya boʻyicha savolingizni qoldiring.")}</p>
+            <p className="lead">{tx(lang, "Sertifikatlash, aʼzolik yoki seminarlar boʻyicha savolingizni qoldiring.")}</p>
             <dl className="cl-list">
               <div><dt>{tx(lang, "Telefon")}</dt><dd><a href={dl(lang).CONTACT.phoneHref}>{dl(lang).CONTACT.phone}</a></dd></div>
               {TELEGRAM_LIVE && <div><dt>Telegram</dt><dd><a href={dl(lang).CONTACT.telegramHref}>{dl(lang).CONTACT.telegram}</a></dd></div>}

@@ -120,7 +120,7 @@ export function Process({ lang, steps, cta }: { lang: Lang; steps: Step[]; cta: 
             <span className="bt-pill"><i />{tx(lang, "Qanday baholaymiz")}</span>
             <h2 id="pr-h">{tx(lang, "5 bosqich. Bitta ochiq natija.")}</h2>
           </div>
-          <p>{tx(lang, "Har bir franshiza bir xil yoʻldan oʻtadi: hujjatdan sertifikatgacha. Bosqichni tanlang yoki oʻzi almashishini kuting.")}</p>
+          <p>{tx(lang, "Har bir franshiza bir xil yoʻldan oʻtadi: hujjatdan sertifikatgacha. Batafsil koʻrish uchun bosqichni tanlang.")}</p>
         </div>
 
         <div className={`pr${run && !hold ? " run" : ""}`} onMouseEnter={() => setHold(true)} onMouseLeave={() => setHold(false)}>
@@ -128,8 +128,8 @@ export function Process({ lang, steps, cta }: { lang: Lang; steps: Step[]; cta: 
             {steps.map((x, k) => (
               <button key={x.t} type="button" role="tab" id={`pr-t${k}`} aria-selected={k === i} aria-controls="pr-panel"
                 className={k < i ? "past" : undefined} onClick={() => pick(k)}>
-                <em>{pad(k + 1)}</em>
-                <span className="pr-tt">{x.t}</span>
+                <em>{pad(k + 1)}</em>{" "}
+                <span className="pr-tt">{x.t}</span>{" "}
                 <span className="pr-tp">{x.p}</span>
                 <i className="pr-bar"><s key={`${i}-${tick}`} /></i>
               </button>

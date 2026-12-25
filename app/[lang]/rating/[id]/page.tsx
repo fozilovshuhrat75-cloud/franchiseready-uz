@@ -3,9 +3,9 @@ import Link from "next/link";
 import { redirect } from "next/navigation";
 import { ApplyButton } from "@/components/Apply";
 import { Radar, Roi } from "@/components/Deep";
-import { BrandCard, Crumb, Grade, JsonLd, Note, Ring, TrnNotice } from "@/components/ui";
-import { getFranchise, usd, usdOne, dl } from "@/lib/data";
-import { LANGS, SITE, type Lang, t } from "@/lib/i18n";
+import { BrandCard, Crumb, Grade, JsonLd, Note, Ring, ScoreNote, TrnNotice } from "@/components/ui";
+import { getFranchise, som, somRange, dl } from "@/lib/data";
+import { LANGS, SITE, type Lang, fmtDate, t } from "@/lib/i18n";
 import { tx, unit } from "@/lib/tx";
 import { alt } from "@/lib/seo";
 
@@ -20,9 +20,9 @@ export async function generateMetadata({ params }: { params: Promise<{ lang: Lan
   return {
     title: { uz: `${f.n} franshizasi: MOS-F bahosi ${f.sc}/100`, ru: `Франшиза ${f.n}: оценка MOS-F ${f.sc}/100`, en: `${f.n} franchise: MOS-F score ${f.sc}/100` }[lang],
     description: {
-      uz: `${f.n} (${f.s}) franshizasi FSA standarti boʻyicha ${f.sc} ball oldi. Investitsiya ${usd(f.inv, lang)}, qoplanish ${f.pay} oy, ${f.loc} ta nuqta.`,
-      ru: `Франшиза ${f.n} (${f.s}) получила ${f.sc} баллов по стандарту FSA. Инвестиции ${usd(f.inv, lang)}, окупаемость ${f.pay} мес., точек: ${f.loc}.`,
-      en: `${f.n} (${f.s}) scored ${f.sc} on the FSA standard. Investment ${usd(f.inv, lang)}, payback ${f.pay} months, ${f.loc} outlets.`,
+      uz: `${f.n} (${f.s}) franshizasi FSA standarti boʻyicha ${f.sc} ball oldi. Investitsiya ${somRange(f.inv, lang)}, qoplanish ${f.pay} oy, ${f.loc} ta nuqta.`,
+      ru: `Франшиза ${f.n} (${f.s}) получила ${f.sc} баллов по стандарту FSA. Инвестиции ${somRange(f.inv, lang)}, окупаемость ${f.pay} мес., точек: ${f.loc}.`,
+      en: `${f.n} (${f.s}) scored ${f.sc} on the FSA standard. Investment ${somRange(f.inv, lang)}, payback ${f.pay} months, ${f.loc} outlets.`,
     }[lang],
     alternates: alt(lang, `/rating/${f.id}`),
   };
@@ -40,7 +40,7 @@ export default async function BrandPage({ params }: { params: Promise<{ lang: La
   const pool = peers.length ? peers : dl(lang).FRANCHISES.filter((x) => x !== f);
   const avg = C.map((c, i) => pool.reduce((a, x) => a + x.cs[i] / c.w, 0) / pool.length);
   const roy = f.roy.trim();
-  const preset = { name: f.n, inv: Math.round((f.inv[0] + f.inv[1]) / 2), payClaim: f.pay, ...(roy.endsWith("%") ? { royPct: parseFloat(roy) / 100 } : { royFixed: (parseFloat(roy.replace(/[^0-9.]/g, "")) || 0) / 1000 }) };
+  const preset = { name: f.n, inv: Math.round((f.inv[0] + f.inv[1]) / 2), payClaim: f.pay, ...(roy.endsWith("%") ? { royPct: parseFloat(roy) / 100 } : { royFixed: parseFloat(roy.replace(",", ".").replace(/[^0-9.]/g, "")) || 0 }) };
   const sim = [...dl(lang).FRANCHISES.filter((x) => x !== f && x.s === f.s), ...dl(lang).FRANCHISES.filter((x) => x !== f && x.s !== f.s)].slice(0, 3);
   return (
     <>
@@ -70,7 +70,7 @@ export default async function BrandPage({ params }: { params: Promise<{ lang: La
               <p className="lead" style={{ marginBottom: 18 }}>{f.s} · {f.c} · {{ uz: `${f.y}-yildan beri`, ru: `с ${f.y} года`, en: `since ${f.y}` }[lang]}</p>
               <div className="btns" style={{ alignItems: "center" }}>
                 <Grade f={f} lang={lang} />
-                <span className="mut sm">{f.no ? { uz: `Sertifikat ${f.no} · ${f.v} gacha`, ru: `Сертификат ${f.no} · до ${f.v}`, en: `Certificate ${f.no} · valid to ${f.v}` }[lang] : tx(lang, "Sertifikat berilmagan")}</span>
+                <Link className="lnk sm" href={`/${lang}/verify/${f.no}`}>{f.no ? { uz: `Sertifikat ${f.no} · ${fmtDate(lang, f.to)} gacha`, ru: `Сертификат ${f.no} · до ${fmtDate(lang, f.to)}`, en: `Certificate ${f.no} · valid to ${fmtDate(lang, f.to)}` }[lang] : tx(lang, "Sertifikat berilmagan")}</Link>
               </div>
             </div>
             <div style={{ textAlign: "center" }}>
@@ -83,14 +83,15 @@ export default async function BrandPage({ params }: { params: Promise<{ lang: La
       <section className="band" style={{ paddingBottom: 0 }}>
         <div className="w">
           <div className="kv">
-            <div><span>{tx(lang, "Investitsiya")}</span><b>{usd(f.inv, lang)}</b></div>
-            <div><span>{tx(lang, "Paushal")}</span><b>{usdOne(f.fee, lang)}</b></div>
+            <div><span>{tx(lang, "Investitsiya")}</span><b>{somRange(f.inv, lang)}</b></div>
+            <div><span>{tx(lang, "Paushal")}</span><b>{som(f.fee, lang)}</b></div>
             <div><span>{tx(lang, "Royalti")}</span><b>{f.roy}</b></div>
             <div><span>{tx(lang, "Qoplanish")}</span><b>{f.pay} {unit(lang, "mo")}</b></div>
             <div><span>{tx(lang, "Nuqtalar")}</span><b>{f.loc}</b><em>+{f.gr}%</em></div>
             <div><span>{tx(lang, "Yopilgan (yil)")}</span><b>{f.cl}</b></div>
           </div>
-          <Note>{tx(lang, "Raqamlar franchayzor hujjatlari va FSA auditi asosida ·")} {t(lang, "sample")}</Note>
+          <Note>{tx(lang, "Raqamlar franchayzor hujjatlari va joyida audit asosida.")}</Note>
+          <ScoreNote lang={lang} date={f.at} />
         </div>
       </section>
       <section className="band">

@@ -13,6 +13,7 @@ import "../fix24.css";
 import "../fix25.css";
 import "../fix27.css";
 import "../fix28.css";
+import "../fix29.css";
 import { ApplyProvider } from "@/components/Apply";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
