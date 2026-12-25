@@ -60,9 +60,9 @@ export function AboutPage({ lang }: { lang: Lang }) {
             ))}
           </div>
           <div className="ab-why">
-            <div><b>{tx(lang, "Bitta raqam")}</b><p>{tx(lang, "10 mezon bitta 100 ballik natijaga jamlanadi.")}</p></div>
-            <div><b>{tx(lang, "Bir xil qoida")}</b><p>{tx(lang, "Har bir brend bir xil metodika bilan baholanadi.")}</p></div>
-            <div><b>{tx(lang, "Sertifikat")}</b><p>{tx(lang, "MOS-F1, F2, F3 daraja va reyestrda tekshiriladigan raqam.")}</p></div>
+            <div><b>{tx(lang, "Bitta raqam")}</b>{" "}<p>{tx(lang, "10 mezon bitta 100 ballik natijaga jamlanadi.")}</p></div>
+            <div><b>{tx(lang, "Bir xil qoida")}</b>{" "}<p>{tx(lang, "Har bir brend bir xil metodika bilan baholanadi.")}</p></div>
+            <div><b>{tx(lang, "Sertifikat")}</b>{" "}<p>{tx(lang, "MOS-F1, F2, F3 daraja va reyestrda tekshiriladigan raqam.")}</p></div>
           </div>
         </div>
       </section>
@@ -106,9 +106,9 @@ export function AboutPage({ lang }: { lang: Lang }) {
             <p>{tx(lang, "FSA — notijorat assotsiatsiya. Biz baholaymiz, lekin maslahat bermaymiz va franshiza sotmaymiz. Baholashni FSA reyestridagi mustaqil baholovchilar oʻtkazadi. Toʻlov natijaga taʼsir qilmaydi.")}</p>
           </div>
           <div className="ab-ifa-c ab-ind">
-            <Link href={`/${lang}/independence`}><b>{tx(lang, "Devor qoidalari")}</b><span>{tx(lang, "Baholash va sotuvni ajratadigan ochiq qoidalar")}</span><i aria-hidden="true">→</i></Link>
-            <Link href={`/${lang}/ethics`}><b>{tx(lang, "Etika kodeksi")}</b><span>{tx(lang, "Aʼzolar, baholovchilar va xodimlar uchun tamoyillar")}</span><i aria-hidden="true">→</i></Link>
-            <Link href={`/${lang}/verify`}><b>{tx(lang, "Sertifikatlar reyestri")}</b><span>{tx(lang, "Har bir sertifikatning darajasi, sanasi va holati")}</span><i aria-hidden="true">→</i></Link>
+            <Link href={`/${lang}/independence`}><b>{tx(lang, "Devor qoidalari")}</b>{" "}<span>{tx(lang, "Baholash va sotuvni ajratadigan ochiq qoidalar")}</span><i aria-hidden="true">→</i></Link>
+            <Link href={`/${lang}/ethics`}><b>{tx(lang, "Etika kodeksi")}</b>{" "}<span>{tx(lang, "Aʼzolar, baholovchilar va xodimlar uchun tamoyillar")}</span><i aria-hidden="true">→</i></Link>
+            <Link href={`/${lang}/verify`}><b>{tx(lang, "Sertifikatlar reyestri")}</b>{" "}<span>{tx(lang, "Har bir sertifikatning darajasi, sanasi va holati")}</span><i aria-hidden="true">→</i></Link>
           </div>
         </div>
       </section>
@@ -122,13 +122,13 @@ export function AboutPage({ lang }: { lang: Lang }) {
             <p>{tx(lang, "Kengashning koʻpchiligi franchayzorlar boʻladi. Kengash aʼzolik arizalarini koʻrib chiqadi.")}</p>
           </div>
           {COUNCIL.length > 0 ? (
-            <ul className="ab-cn">{COUNCIL.map(([n, r, c]) => <li key={n}><span>{n.split(" ").map((w) => w[0]).join("").slice(0, 2)}</span><div><b>{n}</b><small>{tx(lang, r)} · {c}</small></div></li>)}</ul>
+            <ul className="ab-cn">{COUNCIL.map(([n, r, c]) => <li key={n}><span>{n.split(" ").map((w) => w[0]).join("").slice(0, 2)}</span><div><b>{n}</b>{" "}<small>{tx(lang, r)} · {c}</small></div></li>)}</ul>
           ) : (
             <>
               <div className="ab-why ab-gov">
-                <div><b>{tx(lang, "Kengash")}</b><p>{tx(lang, "Raisi aʼzo franchayzorlar orasidan saylanadi. Aʼzolik arizalarini koʻrib chiqadi.")}</p></div>
-                <div><b>{tx(lang, "Standart kengashi")}</b><p>{tx(lang, "Standart, mezonlar va eʼtirozlar boʻyicha yakuniy qarorni qabul qiladi.")}</p></div>
-                <div><b>{tx(lang, "Ijrochi direktor")}</b><p>{tx(lang, "FSA ning kundalik faoliyatini boshqaradi.")}</p></div>
+                <div><b>{tx(lang, "Kengash")}</b>{" "}<p>{tx(lang, "Raisi aʼzo franchayzorlar orasidan saylanadi. Aʼzolik arizalarini koʻrib chiqadi.")}</p></div>
+                <div><b>{tx(lang, "Standart kengashi")}</b>{" "}<p>{tx(lang, "Standart, mezonlar va eʼtirozlar boʻyicha yakuniy qarorni qabul qiladi.")}</p></div>
+                <div><b>{tx(lang, "Ijrochi direktor")}</b>{" "}<p>{tx(lang, "FSA ning kundalik faoliyatini boshqaradi.")}</p></div>
               </div>
               <p className="ab-soon">{tx(lang, "Tarkib tasdiqlangach, kengash aʼzolarining ismi va lavozimi shu yerda eʼlon qilinadi.")}</p>
             </>

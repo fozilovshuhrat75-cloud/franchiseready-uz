@@ -12,7 +12,7 @@ import "../fix14.css";
 import "../fix15.css";
 import { media } from "@/lib/media";
 import "../fix4.css";
-import { Icon, JsonLd, Note, PostCard, TrnNotice } from "@/components/ui";
+import { Icon, JsonLd, LevelScale, Note, PostCard, TrnNotice } from "@/components/ui";
 import { NEWS_LIVE, TELEGRAM_LIVE, certified, dl } from "@/lib/data";
 import { type Lang, t } from "@/lib/i18n";
 import { loc, tx } from "@/lib/tx";
@@ -23,7 +23,7 @@ const CHAPTERS: Chapter[] = [
   { t: "Moliya", v: "fin", alt: "Moliyaviy model", href: "/research", p: "Investitsiya, qoplanish muddati va marja franchayzor vaʼdasi bilan emas, amaldagi filiallar raqamlari bilan qayta hisoblanadi." },
   { t: "Audit", v: "aud", alt: "Joyida audit", href: "/services", p: "Mustaqil baholovchilar amaldagi filiallarga borib, standartlar qogʻozda emas, hayotda ishlashini tekshiradi." },
   { t: "Ball", v: "score", alt: "100 ballik baho", href: "/rating", p: "Natija 10 mezon boʻyicha 100 ballik ochiq shkalaga aylanadi. Har bir ball qayerdan kelgani koʻrinib turadi." },
-  { t: "Sertifikat", v: "cert", alt: "FSA sertifikati", href: "/verify", p: "MOS-F1, F2 yoki F3 darajali sertifikat beriladi va har yili qayta tekshiriladi. Franchayzi buni bir bosishda tekshira oladi." },
+  { t: "Sertifikat", v: "cert", alt: "FSA sertifikati", href: "/verify", p: "MOS-F1, F2 yoki F3 darajali sertifikat beriladi, eng yuqorisi — MOS-F3. Franchayzi sertifikatni bir bosishda tekshira oladi." },
 ];
 
 const FAQ: [string, string][] = [
@@ -33,7 +33,7 @@ const FAQ: [string, string][] = [
   ["Natija toʻlovga bogʻliqmi?", "Yoʻq. Toʻlov natijaga taʼsir qilmaydi: ball faqat mezonlar boʻyicha qoʻyiladi, metodika ochiq."],
   ["Past ball olsa nima boʻladi?", "Kamchiliklar roʻyxati beriladi. Tuzatish rejasini FSA tuzmaydi."],
   ["Natijalar ochiqmi?", "Sertifikat olgan brend reyestrda majburiy koʻrsatiladi. Sertifikat olmagan brendning natijasi ochiqlanmaydi."],
-  ["Sertifikat qancha muddatga beriladi?", "MOS-F1 darajada 2 yilga, MOS-F2 darajada 1 yilga, MOS-F3 darajada 6 oyga (kamchiliklarni tuzatish sharti bilan)."],
+  ["Sertifikat qancha muddatga beriladi?", "MOS-F3 · Namunaviy — 85–100 ball, sertifikat 2 yil. Har yili yengil nazorat: hujjatlar yangilanadi, franchayzilar soʻrovi oʻtkaziladi, shikoyatlar tekshiriladi. MOS-F2 · Mos — 70–84 ball, sertifikat 1 yil. MOS-F1 · Shartli mos — 50–69 ball, sertifikat 6 oy, kamchiliklar 6 oy ichida tuzatiladi. Sertifikatsiz — 0–49 ball, kamchiliklar roʻyxati beriladi."],
 ];
 
 export default async function Home({ params }: { params: Promise<{ lang: Lang }> }) {
@@ -68,8 +68,8 @@ export default async function Home({ params }: { params: Promise<{ lang: Lang }>
             <Link className="pill pg" href={`/${lang}/services`}>{tx(lang, "Brendimni baholatish")}</Link>
           </div>
         </div>
-        <div className="hx-float f1" aria-hidden="true"><b className="fi">★</b><span>{tx(lang, "Metodika")}<strong>{tx(lang, "Ochiq va mustaqil")}</strong></span></div>
-        <div className="hx-float f2" aria-hidden="true"><b className="fi">✓</b><span>{tx(lang, "Sertifikat")}<strong>MOS-F1 · F2 · F3</strong></span></div>
+        <div className="hx-float f1" aria-hidden="true"><b className="fi">★</b>{" "}<span>{tx(lang, "Metodika")}{" "}<strong>{tx(lang, "Ochiq va mustaqil")}</strong></span></div>
+        <div className="hx-float f2" aria-hidden="true"><b className="fi">✓</b>{" "}<span>{tx(lang, "Sertifikat")}{" "}<strong>MOS-F1 · F2 · F3</strong></span></div>
       </section>
 
       <section className="w hx-sheet hx-lv" aria-label={tx(lang, "MOS-F darajalari")}>
@@ -85,6 +85,7 @@ export default async function Home({ params }: { params: Promise<{ lang: Lang }>
             </Link>
           ))}
         </div>
+        <LevelScale lang={lang} />
       </section>
 
 
@@ -95,24 +96,24 @@ export default async function Home({ params }: { params: Promise<{ lang: Lang }>
         </div>
         <div className="paths-g">
           <article className="path inv">
-            <div className="path-top"><span className="path-ic" aria-hidden="true">↗</span><span className="path-tag">{tx(lang, "Franchayzilarga")}</span></div>
+            <div className="path-top"><span className="path-ic" aria-hidden="true">↗</span>{" "}<span className="path-tag">{tx(lang, "Franchayzilarga")}</span></div>
             <h3>{tx(lang, "Franshiza sotib olmoqchiman")}</h3>
             <p>{tx(lang, "Pulni tikishdan oldin franshizaning haqiqiy holatini biling.")}</p>
             <ol>
-              <li><Link href={`/${lang}/rating`}><em>1</em><span><b>{tx(lang, "Reytingdan tanlang")}</b><small>{tx(lang, "Ball, daraja va asosiy raqamlar")}</small></span><i aria-hidden="true">→</i></Link></li>
-              <li><Link href={`/${lang}/check`}><em>2</em><span><b>{tx(lang, "Qoplanishni hisoblang")}</b><small>{tx(lang, "Kalkulyator, bepul test va chek-list")}</small></span><i aria-hidden="true">→</i></Link></li>
-              <li><Link href={`/${lang}/verify`}><em>3</em><span><b>{tx(lang, "Sertifikatni tekshiring")}</b><small>{tx(lang, "Brend nomi yoki raqami boʻyicha ochiq reyestr")}</small></span><i aria-hidden="true">→</i></Link></li>
+              <li><Link href={`/${lang}/rating`}><em>1</em>{" "}<span><b>{tx(lang, "Reytingdan tanlang")}</b>{" "}<small>{tx(lang, "Ball, daraja va asosiy raqamlar")}</small></span><i aria-hidden="true">→</i></Link></li>
+              <li><Link href={`/${lang}/check`}><em>2</em>{" "}<span><b>{tx(lang, "Qoplanishni hisoblang")}</b>{" "}<small>{tx(lang, "Kalkulyator, bepul test va chek-list")}</small></span><i aria-hidden="true">→</i></Link></li>
+              <li><Link href={`/${lang}/verify`}><em>3</em>{" "}<span><b>{tx(lang, "Sertifikatni tekshiring")}</b>{" "}<small>{tx(lang, "Brend nomi yoki raqami boʻyicha ochiq reyestr")}</small></span><i aria-hidden="true">→</i></Link></li>
             </ol>
             <Link className="btn b1 arrow" href={`/${lang}/rating`}>{tx(lang, "Reytingni ochish")}</Link>
           </article>
           <article className="path frz">
-            <div className="path-top"><span className="path-ic" aria-hidden="true">★</span><span className="path-tag">{tx(lang, "Franchayzorlarga")}</span></div>
+            <div className="path-top"><span className="path-ic" aria-hidden="true">★</span>{" "}<span className="path-tag">{tx(lang, "Franchayzorlarga")}</span></div>
             <h3>{tx(lang, "Franshiza beraman")}</h3>
             <p>{tx(lang, "Brendingiz sifatini mustaqil tasdiqlang va franchayzilar ishonchini qozoning.")}</p>
             <ol>
-              <li><Link href={`/${lang}/standards`}><em>1</em><span><b>{tx(lang, "Standartni oʻrganing")}</b><small>{tx(lang, "10 mezon, 100 ball, darajalar")}</small></span><i aria-hidden="true">→</i></Link></li>
-              <li><Link href={`/${lang}/services`}><em>2</em><span><b>{tx(lang, "Baholashdan oʻting")}</b><small>{tx(lang, "Hujjatlar tahlili va joyida audit")}</small></span><i aria-hidden="true">→</i></Link></li>
-              <li><Link href={`/${lang}/verify`}><em>3</em><span><b>{tx(lang, "Sertifikat va reyestr")}</b><small>{tx(lang, "MOS-F1, F2 yoki F3 daraja va reyestrda joy")}</small></span><i aria-hidden="true">→</i></Link></li>
+              <li><Link href={`/${lang}/standards`}><em>1</em>{" "}<span><b>{tx(lang, "Standartni oʻrganing")}</b>{" "}<small>{tx(lang, "10 mezon, 100 ball, darajalar")}</small></span><i aria-hidden="true">→</i></Link></li>
+              <li><Link href={`/${lang}/services`}><em>2</em>{" "}<span><b>{tx(lang, "Baholashdan oʻting")}</b>{" "}<small>{tx(lang, "Hujjatlar tahlili va joyida audit")}</small></span><i aria-hidden="true">→</i></Link></li>
+              <li><Link href={`/${lang}/verify`}><em>3</em>{" "}<span><b>{tx(lang, "Sertifikat va reyestr")}</b>{" "}<small>{tx(lang, "MOS-F1, F2 yoki F3 daraja va reyestrda joy")}</small></span><i aria-hidden="true">→</i></Link></li>
             </ol>
             <ApplyButton className="btn b3 arrow" source={tx("uz", "Bosh sahifa — franchayzor")} sheet={SHEETS.homeEval} title={tx(lang, "Brendimni baholatish")}>{tx(lang, "Brendimni baholatish")}</ApplyButton>
           </article>
@@ -121,10 +122,10 @@ export default async function Home({ params }: { params: Promise<{ lang: Lang }>
 
       <section className="w" aria-label={tx(lang, "FSA raqamlarda")}>
         <div className="stats">
-          <div className="stat"><b>159+</b><span>{tx(lang, "franshiza bilan ishlaydigan brend")}</span></div>
-          <div className="stat"><b>10</b><span>{tx(lang, "ochiq baholash mezoni")}</span></div>
-          <div className="stat"><b>100</b><span>{tx(lang, "ballik shkala")}</span></div>
-          <div className="stat"><b>3</b><span>{tx(lang, "sertifikat darajasi: MOS-F1, F2, F3")}</span></div>
+          <div className="stat"><b>159+</b>{" "}<span>{tx(lang, "franshiza bilan ishlaydigan brend")}</span></div>
+          <div className="stat"><b>10</b>{" "}<span>{tx(lang, "ochiq baholash mezoni")}</span></div>
+          <div className="stat"><b>100</b>{" "}<span>{tx(lang, "ballik shkala")}</span></div>
+          <div className="stat"><b>3</b>{" "}<span>{tx(lang, "sertifikat darajasi: MOS-F1, F2, F3")}</span></div>
         </div>
         <Note>{tx(lang, "FSA tadqiqoti, dekabr 2026")}</Note>
       </section>
@@ -201,7 +202,7 @@ export default async function Home({ params }: { params: Promise<{ lang: Lang }>
           <div className="acc">
             {loc(lang, FAQ).map(([q, a], i) => (
               <details key={q} open={i === 0}>
-                <summary><span className="n">{String(i + 1).padStart(2, "0")}</span><span>{q}</span><span className="wt" /><span className="pl" aria-hidden="true" /></summary>
+                <summary><span className="n">{String(i + 1).padStart(2, "0")}</span>{" "}<span>{q}</span>{" "}<span className="wt" /><span className="pl" aria-hidden="true" /></summary>
                 <div className="body" style={{ gridTemplateColumns: "minmax(0,1fr)" }}><p className="mut" style={{ margin: 0 }}>{a}</p></div>
               </details>
             ))}

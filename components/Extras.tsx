@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { TELEGRAM_LIVE, certified, dl } from "@/lib/data";
 import type { Lang } from "@/lib/i18n";
+import { LevelScale } from "@/components/ui";
 import { tx } from "@/lib/tx";
 import "../app/fix20.css";
 
@@ -55,6 +56,7 @@ export function Gauge({ lang }: { lang: Lang }) {
             </button>
           ))}
         </div>
+        <LevelScale lang={lang} />
       </div>
       <figure className="gauge" aria-label={`${tx(lang, "100 ballik shkala. Namuna:")} ${v} / 100, ${L.n}`}>
         <svg viewBox="0 0 300 180" aria-hidden="true">
@@ -131,7 +133,7 @@ const QA: { k: RegExp; a: string; l?: [string, string] }[] = [
   { k: /sotib|tekshir|tekshir|investor|xavf|купи|покуп|провер|риск|buy|check|risk/i, a: "Sotib olishdan oldin 3 narsani tekshiring: ishlayotgan nuqtalar soni va yoshi, raqamli P&L namunasi va shartnomadagi hudud hamda chiqish shartlari. Toʻliq roʻyxat bepul PDF chek-listda.", l: ["Tekshiruv chek-listi", "services#list"] },
   { k: /tayyor|biznesim|franchayzer|franchayzer|baholat|готов|бизнес|оцен|ready|my business|assess/i, a: "Biznes franshizaga tayyor boʻlishi uchun kamida 1 yil ishlagan nuqta, yozma standartlar va tushunarli moliyaviy model kerak. Talablar standartda ochiq yozilgan. Baholashni mustaqil baholovchilar oʻtkazadi.", l: ["Standartni oʻqish", "standards"] },
   { k: /a.?zo|member|narx|qancha|qancha|член|цен|стоим|price|cost/i, a: "Aʼzolik franchayzorlar va franchayzilar uchun ochiq. Aʼzolik turlari va imkoniyatlar Aʼzolik sahifasida.", l: ["Aʼzolik shartlari", "membership"] },
-  { k: /reyting|ball|daraja|mezon|standart|рейтинг|балл|уров|критер|стандарт|rating|score|grade|criteri/i, a: "Har bir franshiza 10 ochiq mezon boʻyicha 100 ballik shkalada baholanadi: MOS-F1 (85+), MOS-F2 (70+), MOS-F3 (50+). Mezonlar va ballar taqsimoti toʻliq ochiq.", l: ["Mezonlarni koʻrish", "standards"] },
+  { k: /reyting|ball|daraja|mezon|standart|рейтинг|балл|уров|критер|стандарт|rating|score|grade|criteri/i, a: "Har bir franshiza 10 ochiq mezon boʻyicha 100 ballik shkalada baholanadi. Eng yuqori daraja — MOS-F3 (85–100 ball, 2 yil), keyin MOS-F2 (70–84 ball, 1 yil) va MOS-F1 (50–69 ball, 6 oy). 50 dan past ball olgan brendga sertifikat berilmaydi.", l: ["Mezonlarni koʻrish", "standards"] },
 ];
 const CHIPS = ["Franshiza sotib olishdan oldin nimani tekshiray?", "Sertifikat raqamini qayerda tekshiraman?", "Aʼzolik qanday boʻladi?"];
 
@@ -174,7 +176,7 @@ export function Assistant({ lang }: { lang: Lang }) {
   return (
     <>
       <button type="button" className={`fab${open ? " on" : ""}`} data-hint={tx(lang, "Savolingiz bormi? Darhol javob beramiz")} aria-expanded={open} aria-controls="fsa-ai" onClick={() => setOpen((o) => !o)}>
-        <i className="sup" aria-hidden="true"><HelpMark /></i><span>{open ? tx(lang, "Yopish") : tx(lang, "Savol berish")}</span>
+        <i className="sup" aria-hidden="true"><HelpMark /></i>{" "}<span>{open ? tx(lang, "Yopish") : tx(lang, "Savol berish")}</span>
       </button>
       <div className={`panel${open ? " on" : ""}`} id="fsa-ai" role="dialog" aria-label={tx(lang, "FSA yordamchisi")} aria-hidden={!open}>
         <div className="ph2"><b><span className="tri2 sup"><HelpMark /></span>{" "}{tx(lang, "FSA yordamchisi")}</b><button type="button" onClick={() => setOpen(false)} aria-label={tx(lang, "Yopish")}>×</button></div>

@@ -152,3 +152,20 @@
   :root .hx-lv a.lnk,:root .hx-lv .lnk{white-space:nowrap}
 }
 @media(max-width:560px){:root .hx-lv .hs-t svg{display:none!important}}
+
+/* levels: MOS-F3 is the highest, the scale line says so next to every list */
+.lvs{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:18px 0 0;font-size:16px;font-weight:700;color:var(--ink)}
+.lvs b{display:inline-grid;place-items:center;min-width:40px;height:30px;padding:0 9px;border-radius:9px;font-size:15px;font-weight:800;color:#171717}
+.lvs .gA{background:#ff5200}.lvs .gB{background:#333dec;color:#fff}.lvs .gC{background:#ffc627}
+.lvs i{font-style:normal;opacity:.55}
+:root .hx-lv .lvs{margin:14px 0 0;padding:0 4px}
+:root .st-year{display:flex;align-items:center;gap:20px;margin-top:20px;padding:22px 24px;border-radius:24px;background:#fff;border:1px solid color-mix(in srgb,var(--ink) 10%,transparent)}
+:root .st-year .st-lg2{margin:0;flex:none;background:#ff5200;color:#171717}
+.st-year h3{margin:0 0 4px;font-size:20px;letter-spacing:-.02em}.st-year p{margin:0;color:var(--mut);line-height:1.55}
+:root .bt-lb.bt-lv a{grid-template-columns:48px minmax(0,1.2fr) minmax(0,1fr) 44px}
+@media(max-width:560px){:root .bt-lb.bt-lv a{grid-template-columns:48px minmax(0,1fr) auto}:root .st-year{align-items:flex-start;flex-direction:column;gap:14px;padding:20px}}
+/* registry: the drawn card is only a sample */
+:root .rg-card.shape{position:relative}
+.rg-smp{align-self:flex-start;padding:7px 14px;border-radius:999px;background:#171717;color:#fff;font-size:14px;font-weight:800;line-height:1.2}
+:root .bento .lvs{color:#fff}
+:root .ip-qa li span{white-space:normal;overflow:visible;line-height:1.3}

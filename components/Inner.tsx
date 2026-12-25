@@ -194,7 +194,7 @@ export function MembershipPage({ lang }: { lang: Lang }) {
           <div className={`ip-art ip-tri${hOn ? " on" : ""}`}>
             {loc(lang, TIERS).map(([h, , , pop, ic], i) => (
               <div key={h} className={`ip-mc${pop ? " pop" : ""}`} style={{ "--d": i } as V}>
-                <DIcon k={ic} /><b>{h}</b><span>FSA · 2026</span><i>№ 00{i + 1}</i>
+                <DIcon k={ic} /><b>{h}</b>{" "}<span>FSA · 2026</span><i>№ 00{i + 1}</i>
               </div>
             ))}
           </div>
@@ -301,7 +301,7 @@ export function ContactPage({ lang }: { lang: Lang }) {
             </div>
             <div className="ip-mi">
               <DIcon k="clock" className="big on" />
-              <small>{tx(lang, "Ish vaqti")}</small><b>{C.hours}</b>
+              <small>{tx(lang, "Ish vaqti")}</small>{" "}<b>{C.hours}</b>
               <p>{tx(lang, "1 ish kunida javob beramiz.")}</p>
               <div className="ip-mb">
                 <a className="pill pd" href={C.mapHref} target="_blank" rel="noopener noreferrer">{tx(lang, "Yandex Kartalar")}</a>
@@ -335,7 +335,7 @@ export function CheckSide({ lang }: { lang: Lang }) {
     <aside className={`ip-qa${on ? " on" : ""}`} ref={ref}>
       <div className="kick">{tx(lang, "Test nimani tekshiradi")}</div>
       <h3>{tx(lang, "FSA standartining 10 mezoni")}</h3>
-      <ol>{CRIT.map((c, i) => <li key={c.t} style={{ "--d": i, "--w": c.w / 15 } as V}><span>{c.t}</span><i><u /></i><b>{c.w}</b></li>)}</ol>
+      <ol>{CRIT.map((c, i) => <li key={c.t} style={{ "--d": i, "--w": c.w / 15 } as V}><span>{c.t}</span><i><u /></i>{" "}<b>{c.w}</b></li>)}</ol>
       <Link className="ip-ql" href={`/${lang}/standards#mezonlar`}>{tx(lang, "Mezonlarni koʻrish")} →</Link>
     </aside>
   );
@@ -351,7 +351,7 @@ export function CheckHero({ lang }: { lang: Lang }) {
           <div className="kick">{t(lang, "check")}</div>
           <h1>{tx(lang, "Sotib olishdan oldin")} <em>{tx(lang, "tekshiring.")}</em></h1>
           <p className="ip-lead">{tx(lang, "10 ta savolga javob bering va tanlagan franshizangiz FSA mezonlariga qanchalik mos ekanini bilib oling. 3 daqiqa, bepul.")}</p>
-          <div className="ip-kp"><div><b>10</b><span>{tx(lang, "savol")}</span></div><div><b>3</b><span>{tx(lang, "daqiqa")}</span></div><div><b>0</b><span>{tx(lang, "soʻm, bepul")}</span></div></div>
+          <div className="ip-kp"><div><b>10</b>{" "}<span>{tx(lang, "savol")}</span></div><div><b>3</b>{" "}<span>{tx(lang, "daqiqa")}</span></div><div><b>0</b>{" "}<span>{tx(lang, "soʻm, bepul")}</span></div></div>
           <div className="ip-btns"><a className="pill pw" href="#test">{tx(lang, "Testni boshlash")}<span aria-hidden="true">↓</span></a><a className="pill pg" href="#roi">{tx(lang, "Franchayzi kalkulyatori")}</a></div>
         </div>
         <div className="ip-art"><CheckArt on={hOn} /></div>

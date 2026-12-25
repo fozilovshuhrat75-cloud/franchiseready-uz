@@ -91,13 +91,13 @@ export function Quiz({ lang }: { lang: Lang }) {
     const [q, o] = dl(lang).QUIZ[i];
     return (
       <div ref={box}>
-        <div className="meta" style={{ justifyContent: "space-between" }}><b>{tx(lang, "Savol")} {i + 1} / {dl(lang).QUIZ.length}</b><span>{Math.round((i / dl(lang).QUIZ.length) * 100)}%</span></div>
+        <div className="meta" style={{ justifyContent: "space-between" }}><b>{tx(lang, "Savol")} {i + 1} / {dl(lang).QUIZ.length}</b>{" "}<span>{Math.round((i / dl(lang).QUIZ.length) * 100)}%</span></div>
         <div className="prog"><i style={{ width: `${(i / dl(lang).QUIZ.length) * 100}%` }} /></div>
         <h2 style={{ fontSize: "clamp(24px,3vw,34px)", marginTop: 28 }}>{q}</h2>
         <div className="opts" role="radiogroup" aria-label={q}>
           {o.map(([label], j) => (
             <button key={j} type="button" role="radio" aria-checked={a[i] === j} aria-pressed={a[i] === j} onClick={() => { const n = a.slice(); n[i] = j; setA(n); }}>
-              <i />{label}
+              <i />{label}{" "}
             </button>
           ))}
         </div>

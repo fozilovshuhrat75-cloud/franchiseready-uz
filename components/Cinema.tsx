@@ -126,14 +126,14 @@ function Vis({ v, lp, lang }: { v: Chapter["v"]; lp: number; lang: Lang }) {
       {[0, 1, 2].map((i) => (
         <div key={i} className={`sheet s${i}`}><b /><i /><i className={lp > 0.35 ? "hl" : undefined} /><i /><i className="sh" /><i className={lp > 0.5 ? "hl" : undefined} /><i className="sh" /></div>
       ))}
-      <div className={`stamp${lp > 0.55 ? " hit" : ""}`}><span>FSA</span><small>{tx(lang, "tekshirildi")}</small></div>
+      <div className={`stamp${lp > 0.55 ? " hit" : ""}`}><span>FSA</span>{" "}<small>{tx(lang, "tekshirildi")}</small></div>
       <div className={`vz-note${lp > 0.75 ? " on" : ""}`}><em>!</em>{tx(lang, "2 ta xavfli band belgilandi")}</div>
     </div>
   );
   if (v === "fin") return (
     <div className="vz vz-fin">
-      <div className="fin-k"><small>{tx(lang, "Qoplanish")}</small><b>{Math.round(18 * lp)} {unit(lang, "mo")}</b></div>
-      <div className="fin-k r"><small>{tx(lang, "Marja")}</small><b>{Math.round(24 * lp)}%</b></div>
+      <div className="fin-k"><small>{tx(lang, "Qoplanish")}</small>{" "}<b>{Math.round(18 * lp)} {unit(lang, "mo")}</b></div>
+      <div className="fin-k r"><small>{tx(lang, "Marja")}</small>{" "}<b>{Math.round(24 * lp)}%</b></div>
       <svg viewBox="0 0 400 220" preserveAspectRatio="none" aria-hidden="true">
         <defs><linearGradient id="fg" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stopColor="#FF5200" stopOpacity=".45" /><stop offset="1" stopColor="#FF5200" stopOpacity="0" /></linearGradient></defs>
         {[40, 90, 140, 190].map((y) => <line key={y} x1="0" x2="400" y1={y} y2={y} />)}
@@ -149,7 +149,7 @@ function Vis({ v, lp, lang }: { v: Chapter["v"]; lp: number; lang: Lang }) {
       <div className="vz vz-aud">
         <div className="pin"><span /></div>
         <div className="aud-card">
-          <div className="aud-hd"><span>{tx(lang, "Joyida audit")}</span><b>{done}/{AUDIT.length}</b></div>
+          <div className="aud-hd"><span>{tx(lang, "Joyida audit")}</span>{" "}<b>{done}/{AUDIT.length}</b></div>
           <div className="aud-pr"><i style={{ transform: `scaleX(${done / AUDIT.length})` }} /></div>
           <ul>
             {AUDIT.map((x0, i) => { const x = tx(lang, x0); return (
@@ -165,7 +165,7 @@ function Vis({ v, lp, lang }: { v: Chapter["v"]; lp: number; lang: Lang }) {
     <div className="vz vz-score">
       <div className="sc-ring">
         <svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="52" /><circle className="on" cx="60" cy="60" r="52" pathLength="100" style={{ strokeDashoffset: 100 - 87 * lp }} /></svg>
-        <b>{Math.round(87 * lp)}</b><small>/ 100</small>
+        <b>{Math.round(87 * lp)}</b>{" "}<small>/ 100</small>
       </div>
       <div className="sc-bars">{BARS.map((h, i) => <i key={i} style={{ "--h": h, transform: `scaleY(${Math.max(0.06, clamp01(lp * 1.7 - i * 0.07))})` } as React.CSSProperties} />)}</div>
     </div>
@@ -173,10 +173,10 @@ function Vis({ v, lp, lang }: { v: Chapter["v"]; lp: number; lang: Lang }) {
   return (
     <div className="vz vz-cert" style={{ "--lp": lp } as React.CSSProperties}>
       <div className={`cert-c${lp > 0.6 ? " on" : ""}`}>
-        <div className="cert-top"><span>FSA.UZ</span><small>{tx(lang, "Sertifikat № 0042")}</small></div>
-        <div className="cert-g">MOS-F1</div>
+        <div className="cert-top"><span>FSA.UZ</span>{" "}<small>{tx(lang, "Sertifikat № 0042")}</small></div>
+        <div className="cert-g">MOS-F3</div>
         <div className="cert-n">{tx(lang, "Franshiza standartiga muvofiq")}</div>
-        <div className="cert-f"><span>2026</span><span className="seal" /></div>
+        <div className="cert-f"><span>2026</span>{" "}<span className="seal" /></div>
       </div>
     </div>
   );
@@ -220,7 +220,7 @@ export function Chapters({ items, cta, lang }: { items: Chapter[]; cta: string; 
               <li key={c.t} className={i < idx ? "past" : i === idx ? "now" : undefined}>
                 <button type="button" onClick={() => go(i)} aria-current={i === idx ? "step" : undefined}>
                   <i><s style={{ transform: `scaleX(${i < idx ? 1 : i === idx ? local : 0})` }} /></i>
-                  <em>{pad(i + 1)}</em><span>{c.t}</span>
+                  <em>{pad(i + 1)}</em>{" "}<span>{c.t}</span>
                 </button>
               </li>
             ))}
@@ -261,7 +261,7 @@ export function Chapters({ items, cta, lang }: { items: Chapter[]; cta: string; 
               </figure>
             );
           })}
-          <div className="ch-label" aria-hidden="true"><b>{pad(idx + 1)}</b><span>{items[idx]?.t}</span></div>
+          <div className="ch-label" aria-hidden="true"><b>{pad(idx + 1)}</b>{" "}<span>{items[idx]?.t}</span></div>
           <div className="ch-bar"><i style={{ transform: `scaleX(${p})` }} /></div>
         </div>
       </div>

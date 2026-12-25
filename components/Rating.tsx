@@ -14,7 +14,7 @@ const EMPTY: F = { q: "", s: "", inv: "", g: "", sort: "sc", v: "" };
 const GK = ["A", "B", "C", "X"] as const;
 
 const PRESETS: { k: string; i: string; t: string; d: string; f: Partial<F> }[] = [
-  { k: "top", i: "F1", t: "Eng ishonchlilar", d: "Faqat MOS-F1 daraja, 85+ ball", f: { g: "A" } },
+  { k: "top", i: "F3", t: "Eng ishonchlilar", d: "Faqat MOS-F3 daraja, 85+ ball", f: { g: "A" } },
   { k: "cheap", i: "$", t: "Kam sarmoya bilan", d: "$20 minggacha investitsiya", f: { inv: "20" } },
   { k: "fast", i: "⏱", t: "Tez qoplanadigan", d: "Qoplanish muddati boʻyicha", f: { sort: "pay" } },
   { k: "big", i: "↗", t: "Koʻp nuqtali tarmoqlar", d: "Nuqtalar soni boʻyicha", f: { sort: "loc" } },
@@ -69,7 +69,7 @@ export function Catalog({ lang }: { lang: Lang }) {
             return (
               <button key={p.k} type="button" aria-pressed={on} onClick={() => upd(on ? { ...EMPTY, v: f.v } : { ...EMPTY, v: f.v, ...p.f })}>
                 <span className="rk-pi" aria-hidden="true">{p.i}</span>
-                <span><b>{tx(lang, p.t)}</b><small>{tx(lang, p.d)}</small></span>
+                <span><b>{tx(lang, p.t)}</b>{" "}<small>{tx(lang, p.d)}</small></span>
               </button>
             );
           })}
@@ -162,7 +162,7 @@ export function Catalog({ lang }: { lang: Lang }) {
                   <td>
                     <Link href={`/${lang}/rating/${x.id}`} className="rk-b">
                       <span className="blogo">{x.ini}</span>
-                      <span><b>{x.n}</b><small>{x.s} · {x.c}</small></span>
+                      <span><b>{x.n}</b>{" "}<small>{x.s} · {x.c}</small></span>
                     </Link>
                   </td>
                   <td><Ring f={x} /></td>
@@ -203,15 +203,15 @@ export function RatingStats({ lang }: { lang: Lang }) {
         <ol>
           <li>
             <span className="rk-gi"><Ring f={ex} /></span>
-            <div><b>{tx(lang, "Ball — 100 dan")}</b><p>{tx(lang, "Mustaqil baholovchilar hujjatlar va joyida audit asosida 10 mezon boʻyicha bergan baho. Qancha yuqori — shuncha ishonchli.")}</p></div>
+            <div><b>{tx(lang, "Ball — 100 dan")}</b>{" "}<p>{tx(lang, "Mustaqil baholovchilar hujjatlar va joyida audit asosida 10 mezon boʻyicha bergan baho. Qancha yuqori — shuncha ishonchli.")}</p></div>
           </li>
           <li>
-            <span className="rk-gi rk-gl"><i className="gA">F1</i><i className="gB">F2</i><i className="gC">F3</i></span>
-            <div><b>{tx(lang, "Daraja — ball oraligʻi")}</b><p>{tx(lang, "MOS-F1: 85+ namunaviy · MOS-F2: 70+ mos · MOS-F3: 50+ shartli mos. 50 dan past — sertifikat yoʻq.")}</p></div>
+            <span className="rk-gi rk-gl"><i className="gA">F3</i><i className="gB">F2</i><i className="gC">F1</i></span>
+            <div><b>{tx(lang, "Daraja — ball oraligʻi")}</b>{" "}<p>{tx(lang, "MOS-F3: 85+ namunaviy · MOS-F2: 70+ mos · MOS-F1: 50+ shartli mos. 50 dan past — sertifikat yoʻq.")}</p></div>
           </li>
           <li>
             <span className="rk-gi rk-gt">{ex.pay}<small>{unit(lang, "mo")}</small></span>
-            <div><b>{tx(lang, "Qoplanish — pul qaytish muddati")}</b><p>{tx(lang, "Kiritgan investitsiyangiz ishlayotgan nuqtalar hisobotiga koʻra taxminan necha oyda qaytadi.")}</p></div>
+            <div><b>{tx(lang, "Qoplanish — pul qaytish muddati")}</b>{" "}<p>{tx(lang, "Kiritgan investitsiyangiz ishlayotgan nuqtalar hisobotiga koʻra taxminan necha oyda qaytadi.")}</p></div>
           </li>
         </ol>
       </aside>

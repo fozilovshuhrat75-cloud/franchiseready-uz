@@ -50,7 +50,7 @@ export function WallsPage({ lang }: { lang: Lang }) {
             {WALLS.map(([h, p, l], i) => (
               <article key={h} className={`tr-w k${i}`}>
                 <h3>{tx(lang, h)}</h3><p>{tx(lang, p)}</p>
-                <ol>{l.map((x) => <li key={x}><b>{++n}</b><span>{tx(lang, x)}</span></li>)}</ol>
+                <ol>{l.map((x) => <li key={x}><b>{++n}</b>{" "}<span>{tx(lang, x)}</span></li>)}</ol>
               </article>
             ))}
           </div>
@@ -101,8 +101,8 @@ function TrustFoot({ lang, href, label }: { lang: Lang; href: string; label: str
   const m = dl(lang).CONTACT.email;
   return (
     <div className="tr-foot">
-      <div><b>{tx(lang, "Qoida buzilganini koʻrdingizmi?")}</b><p>{tx(lang, "Bizga yozing:")} <a href={`mailto:${m}`}>{m}</a></p></div>
-      <Link className="pill pd" href={`/${lang}${href}`}>{label}<span aria-hidden="true">→</span></Link>
+      <div><b>{tx(lang, "Qoida buzilganini koʻrdingizmi?")}</b>{" "}<p>{tx(lang, "Bizga yozing:")} <a href={`mailto:${m}`}>{m}</a></p></div>
+      <Link className="pill pd" href={`/${lang}${href}`}>{label}{" "}<span aria-hidden="true">→</span></Link>
     </div>
   );
 }

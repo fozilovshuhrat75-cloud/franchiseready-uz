@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ApplyButton } from "@/components/Apply";
-import { BrandCard, PageHead, ScoreNote } from "@/components/ui";
+import { BrandCard, LevelScale, PageHead, ScoreNote } from "@/components/ui";
 import { dl } from "@/lib/data";
 import { type Lang, t } from "@/lib/i18n";
 import { tx } from "@/lib/tx";
@@ -44,7 +44,7 @@ export default async function RatingPage({ params }: { params: Promise<{ lang: L
                 [tx(lang, "Baholash"), tx(lang, "Hujjatlar tahlili va joyida audit: 10 mezon, 100 ball")],
                 [tx(lang, "Eʼlon"), tx(lang, "Sertifikat olgan brend reyting va reyestrga kiritiladi")],
               ].map(([h, p], i) => (
-                <li key={h}><em>{String(i + 1).padStart(2, "0")}</em><div><b>{h}</b><small>{p}</small></div></li>
+                <li key={h}><em>{String(i + 1).padStart(2, "0")}</em><div><b>{h}</b>{" "}<small>{p}</small></div></li>
               ))}
             </ol>
           </div>
@@ -70,6 +70,7 @@ export default async function RatingPage({ params }: { params: Promise<{ lang: L
               </li>
             ))}
           </ol>
+          <LevelScale lang={lang} />
           <ScoreNote lang={lang} />
           <div className="rk-cta">
             <div>

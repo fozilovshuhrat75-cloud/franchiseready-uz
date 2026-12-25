@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useEffect, useRef, useState, type ReactNode, type PointerEvent } from "react";
 import { certified, dl, som } from "@/lib/data";
 import { type Lang } from "@/lib/i18n";
+import { LevelScale } from "@/components/ui";
 import { tx, unit } from "@/lib/tx";
 import "@/app/fix10.css";
 import { useSeen } from "@/lib/seen";
@@ -78,15 +79,15 @@ export function Bento({ lang }: { lang: Lang }) {
               {LV.map((l, k) => (
                 <li key={l.g} className={`g${"ABCX"[k]}`} style={{ ["--d" as string]: k }}>
                   <Link href={`/${lang}/standards`}>
-                    <span className="n">{k + 1}</span>
                     <span className="bl">{certified(l) ? l.g.replace("MOS-", "") : "✕"}</span>
                     <span className="nm"><b>{certified(l) ? `${l.g} · ${l.n}` : `${l.n} · ${l.g}`}</b>{" "}<small>{l.r}</small></span>
-                    <span className="lbar"><i style={{ width: `${TOP[k]}%` }} /></span>
+                    <span className="lbar"><i style={{ width: `${TOP[k]}%` }} /></span>{" "}
                     <span className={`sc g${"ABCX"[k]}`}>{certified(l) ? `${l.r.split("–")[0]}+` : "<50"}</span>
                   </Link>
                 </li>
               ))}
             </ol>
+            <LevelScale lang={lang} />
           </Tile>
 
           <Tile cls="b-rad" i={1} kick={tx(lang, "Standart")} title={tx(lang, "10 mezon, bir qarashda")} href={`/${lang}/standards`} cta={tx(lang, "10 mezonni koʻrish")}>
@@ -96,10 +97,10 @@ export function Bento({ lang }: { lang: Lang }) {
 
           <Tile cls="b-roi" i={2} kick={tx(lang, "Kalkulyator")} title={tx(lang, "Pulingiz qancha vaqtda qaytadi?")} href={`/${lang}/check`} cta={tx(lang, "Toʻliq hisob-kitob")}>
             <div className="bt-roi">
-              <div className="row"><span>{tx(lang, "Investitsiya")}</span><b>{som(inv, lang)}</b></div>
+              <div className="row"><span>{tx(lang, "Investitsiya")}</span>{" "}<b>{som(inv, lang)}</b></div>
               <input type="range" min={100} max={1500} step={50} value={inv} onChange={(e) => setInv(+e.target.value)} aria-label={tx(lang, "Investitsiya")} style={{ ["--p" as string]: `${((inv - 100) / 1400) * 100}%` }} />
               <div className={`out ${verdict}`}>
-                <b>{pay}</b><span>{unit(lang, "mo")}</span>
+                <b>{pay}</b>{" "}<span>{unit(lang, "mo")}</span>
                 <em>{verdict === "ok" ? tx(lang, "2 yilgacha") : verdict === "mid" ? tx(lang, "2–3 yil") : tx(lang, "3 yildan koʻp")}</em>
               </div>
             </div>
@@ -108,7 +109,7 @@ export function Bento({ lang }: { lang: Lang }) {
           <Tile cls="b-cert" i={3} kick={tx(lang, "Sertifikat")} title={tx(lang, "Bir bosishda tekshiriladi")} href={`/${lang}/verify`} cta={tx(lang, "Reyestrni ochish")}>
             <div className="bt-cert">
               <div className="cc">
-                <span className="cc-g">MOS-F1</span>
+                <span className="cc-g">MOS-F3</span>
                 <span className="cc-t">FSA · {tx(lang, "Sertifikat")}</span>
                 <b>{tx(lang, "Sizning brendingiz")}</b>
                 <span className="cc-no">FSA · {tx(lang, "reyestr raqami")}</span>
@@ -120,9 +121,9 @@ export function Bento({ lang }: { lang: Lang }) {
 
           <Tile cls="b-stat" i={5} kick={tx(lang, "Metodika")} title={tx(lang, "Ochiq va bir xil qoida")} href={`/${lang}/standards`} cta={tx(lang, "Standartni oʻqish")}>
             <div className="bt-st">
-              <div><b>10</b><span>{tx(lang, "mezon")}</span></div>
-              <div><b>100</b><span>{tx(lang, "ball")}</span></div>
-              <div><b>3</b><span>{tx(lang, "sertifikat darajasi")}</span></div>
+              <div><b>10</b>{" "}<span>{tx(lang, "mezon")}</span></div>
+              <div><b>100</b>{" "}<span>{tx(lang, "ball")}</span></div>
+              <div><b>3</b>{" "}<span>{tx(lang, "sertifikat darajasi")}</span></div>
             </div>
           </Tile>
         </div>

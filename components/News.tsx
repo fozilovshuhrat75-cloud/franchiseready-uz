@@ -168,7 +168,7 @@ export function NewsHub({ lang, built }: { lang: Lang; built: string }) {
 
         <aside className="nw-aside">
           <div className="nw-box nw-idx">
-            <div className="nw-bh"><b>{tx(lang, "Bozor raqamlari")}</b><small>FSA · {R.asOf}</small></div>
+            <div className="nw-bh"><b>{tx(lang, "Bozor raqamlari")}</b>{" "}<small>FSA · {R.asOf}</small></div>
             <dl>
               {R.home.map(([v, suf, l]) => (
                 <div key={l}><dt>{l}</dt><dd className="rs-num">{fnum(lang, v)}{suf}</dd></div>
@@ -192,7 +192,7 @@ export function NewsHub({ lang, built }: { lang: Lang; built: string }) {
               <ul className="nw-ev">
                 {upcoming.slice(0, 4).map((x) => (
                   <li key={x.s}>
-                    <span className="nw-dt"><b>{+x.d.slice(8, 10)}</b><small>{MON[lang][+x.d.slice(5, 7) - 1]}</small></span>
+                    <span className="nw-dt"><b>{+x.d.slice(8, 10)}</b>{" "}<small>{MON[lang][+x.d.slice(5, 7) - 1]}</small></span>
                     <Link href={href(lang, x)}>{x.t}<small>{x.tm} · {tx(lang, "Toshkent")}</small></Link>
                   </li>
                 ))}

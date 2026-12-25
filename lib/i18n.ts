@@ -61,7 +61,7 @@ const D = {
   ftAbout: [
     "Franshiza Standartlari Assotsiatsiyasi — Oʻzbekiston uchun ochiq franshiza standarti va mustaqil reyting.",
     "Ассоциация стандартов франчайзинга — открытый стандарт и независимый рейтинг франшиз Узбекистана.",
-    "Franchise Standards Association — an open standard and independent franchise rating for Uzbekistan.",
+    "Franchise Standards Association: FSA rates franchises against one open standard.",
   ],
   trn: ["", "Полный перевод страницы будет добавлен на этапе контента; ниже — текст на узбекском.", "The full translation will be added at the content stage; the text below is in Uzbek."],
   thanks: ["Rahmat! Arizangiz qabul qilindi", "Спасибо! Заявка принята", "Thank you! Your request was received"],

@@ -44,7 +44,7 @@ function Drop({ g, lang, cur, open, setOpen, active }: { g: Group; lang: Lang; c
       <div className="dd-p" id={`dd-${g.k}`} hidden={!open}>
         {g.items.map((i) => (
           <Link key={i.href + i.t} href={`/${lang}${i.href}`} onClick={() => setOpen(null)} aria-current={cur(i.href) ? "page" : undefined}>
-            <b>{tx(lang, i.t)}</b><span>{tx(lang, i.d)}</span>
+            <b>{tx(lang, i.t)}</b>{" "}<span>{tx(lang, i.d)}</span>
           </Link>
         ))}
       </div>
@@ -105,7 +105,7 @@ export function Header({ lang }: { lang: Lang }) {
             const n = i++;
             return (
               <Link key={href + label} href={`/${lang}${href}`} style={{ ["--i" as string]: n }} aria-current={(href ? cur(href) : path === `/${lang}`) ? "page" : undefined}>
-                <em aria-hidden="true">{String(n + 1).padStart(2, "0")}</em>{label}<span aria-hidden="true">→</span>
+                <em aria-hidden="true">{String(n + 1).padStart(2, "0")}</em>{" "}{label}{" "}<span aria-hidden="true">→</span>
               </Link>
             );
           };

@@ -86,14 +86,14 @@ export const BrandCard = ({ f, lang, rank }: { f: Franchise; lang: Lang; rank?: 
       <span className="blogo">{f.ini}</span>
       <div>
         <h3>{f.n}</h3>
-        <p><span className="sec">{f.s}</span><span className="city">{f.c}</span></p>
+        <p><span className="sec">{f.s}</span>{" "}<span className="city">{f.c}</span></p>
       </div>
       <Ring f={f} />
     </div>
     <div className="fm">
-      <div><span>{tx(lang, "Investitsiya")}</span><b>{somRange(f.inv, lang)}</b></div>
-      <div><span>{tx(lang, "Qoplanish")}</span><b>{f.pay} {unit(lang, "mo")}</b></div>
-      <div><span>{tx(lang, "Nuqtalar")}</span><b>{f.loc}</b></div>
+      <div><span>{tx(lang, "Investitsiya")}</span>{" "}<b>{somRange(f.inv, lang)}</b></div>
+      <div><span>{tx(lang, "Qoplanish")}</span>{" "}<b>{f.pay} {unit(lang, "mo")}</b></div>
+      <div><span>{tx(lang, "Nuqtalar")}</span>{" "}<b>{f.loc}</b></div>
     </div>
     <div className="ft2">
       <Grade f={f} lang={lang} />
@@ -124,6 +124,13 @@ export const PostCard = ({ n, i, lang }: { n: NewsItem; i: number; lang: Lang })
 );
 
 /* The score warning under every published score (bek's edit list, 2026-12-25). date = ISO day of the evaluation */
+/** Direction of the levels: people often read "1" as the best, so every list of levels carries this line. */
+export const LevelScale = ({ lang }: { lang: Lang }) => (
+  <p className="lvs">
+    <b className="gC">F1</b> <i aria-hidden="true">→</i> <b className="gB">F2</b> <i aria-hidden="true">→</i> <b className="gA">F3</b> <span>— {tx(lang, "eng yuqori")}</span>
+  </p>
+);
+
 export const ScoreNote = ({ lang, date }: { lang: Lang; date?: string }) => {
   const d = date && fmtDate(lang, date);
   const law = tx(lang, "Bu daromad kafolati yoki investitsiya tavsiyasi emas.");

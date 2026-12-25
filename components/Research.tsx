@@ -80,10 +80,10 @@ export function ResearchPage({ lang, R }: { lang: Lang; R: R }) {
             </div>
           </div>
           <nav className="rs-toc" aria-label={tx(lang, "Mundarija")}>
-            <div className="rs-toc-h"><span>{tx(lang, "Mundarija")}</span><em>{y}</em></div>
+            <div className="rs-toc-h"><span>{tx(lang, "Mundarija")}</span>{" "}<em>{y}</em></div>
             <ol>
               {toc.map(([id, l], i) => (
-                <li key={id}><a href={`#${id}`}><i>{String(i + 1).padStart(2, "0")}</i><span>{l}</span><b aria-hidden="true">→</b></a></li>
+                <li key={id}><a href={`#${id}`}><i>{String(i + 1).padStart(2, "0")}</i>{" "}<span>{l}</span>{" "}<b aria-hidden="true">→</b></a></li>
               ))}
             </ol>
           </nav>
@@ -97,7 +97,7 @@ export function ResearchPage({ lang, R }: { lang: Lang; R: R }) {
           <div className="rs-kpis" ref={kRef}>
             {R.kpis.map(([n, suf, l, h], i) => (
               <div key={l} className={`rs-k${h ? " hl" : ""}`} style={{ "--d": i } as React.CSSProperties}>
-                <b><Count n={n} suf={suf} lang={lang} on={kOn} /></b><span>{l}</span>
+                <b><Count n={n} suf={suf} lang={lang} on={kOn} /></b>{" "}<span>{l}</span>
               </div>
             ))}
           </div>
@@ -112,11 +112,11 @@ export function ResearchPage({ lang, R }: { lang: Lang; R: R }) {
           <div className="rs-grow">
             <div className="rs-gstats">
               {R.funnel.slice(0, 3).map(([nm, n, suf], i) => (
-                <div key={nm}><b className={i ? "" : "o"}>{f(n)}{suf}</b><span>{i === 0 ? tx(lang, "faol brend") : `${tx(lang, i === 1 ? "3+ nuqtali tarmoq" : "5+ nuqtali tarmoq")} · ${f((n / fMax) * 100, 1)}%`}</span></div>
+                <div key={nm}><b className={i ? "" : "o"}>{f(n)}{suf}</b>{" "}<span>{i === 0 ? tx(lang, "faol brend") : `${tx(lang, i === 1 ? "3+ nuqtali tarmoq" : "5+ nuqtali tarmoq")} · ${f((n / fMax) * 100, 1)}%`}</span></div>
               ))}
             </div>
             <div className={`rs-fun${gOn ? " on" : ""}`} ref={gRef}>
-              <div className="rs-fun-tag"><b>{f(R.funnel[3][1])}{R.funnel[3][2]}</b><span>{tx(lang, "franshiza brendi")}</span></div>
+              <div className="rs-fun-tag"><b>{f(R.funnel[3][1])}{R.funnel[3][2]}</b>{" "}<span>{tx(lang, "franshiza brendi")}</span></div>
               <div className="rs-fun-cols">
                 {R.funnel.map(([nm, n, suf, note, short], i) => (
                   <div key={nm} className={i === 3 ? "fr" : ""} title={`${nm}: ${f(n)}${suf} — ${note}`}>
@@ -148,10 +148,10 @@ export function ResearchPage({ lang, R }: { lang: Lang; R: R }) {
             <div className="rs-sd" key={sec}>
               <div className="rs-sd-top"><span>{tx(lang, "Tanlangan soha")}</span><h3>{S[0]}</h3></div>
               <div className="rs-sd-g rs-sd4">
-                <div><b className="o">{f(S[1], 1)}%</b><span>{tx(lang, "franshiza tarmoqlari ichidagi ulushi")}</span></div>
-                <div><b>{f(S[2])}</b><span>{tx(lang, "franshiza bilan ishlaydigan tarmoq")}</span></div>
-                <div><b>{f(S[3])}</b><span>{tx(lang, "sohadagi brendlar")}</span></div>
-                <div><b>{f(S[4])}</b><span>{tx(lang, "3+ nuqtali tarmoqlar")}</span></div>
+                <div><b className="o">{f(S[1], 1)}%</b>{" "}<span>{tx(lang, "franshiza tarmoqlari ichidagi ulushi")}</span></div>
+                <div><b>{f(S[2])}</b>{" "}<span>{tx(lang, "franshiza bilan ishlaydigan tarmoq")}</span></div>
+                <div><b>{f(S[3])}</b>{" "}<span>{tx(lang, "sohadagi brendlar")}</span></div>
+                <div><b>{f(S[4])}</b>{" "}<span>{tx(lang, "3+ nuqtali tarmoqlar")}</span></div>
               </div>
             </div>
           </div>
@@ -167,16 +167,16 @@ export function ResearchPage({ lang, R }: { lang: Lang; R: R }) {
             <div className="rs-card rs-donut">
               <h3>{tx(lang, "Brendlar nuqtalar soni boʻyicha")}</h3>
               <div className="rs-dw">
-                <div className="rs-d" style={{ background: `conic-gradient(${conic})` }}><span><b>{R.multi}%</b><small>{tx(lang, "2+ nuqta")}</small></span></div>
-                <ul>{R.branches.map(([n, p, c], i) => <li key={n} title={`${f(c)} ${tx(lang, "brend")}`}><i style={{ background: DONUT[i] }} /><span>{n}</span><b>{f(p, 1)}%</b></li>)}</ul>
+                <div className="rs-d" style={{ background: `conic-gradient(${conic})` }}><span><b>{R.multi}%</b>{" "}<small>{tx(lang, "2+ nuqta")}</small></span></div>
+                <ul>{R.branches.map(([n, p, c], i) => <li key={n} title={`${f(c)} ${tx(lang, "brend")}`}><i style={{ background: DONUT[i] }} /><span>{n}</span>{" "}<b>{f(p, 1)}%</b></li>)}</ul>
               </div>
             </div>
             <div className="rs-card rs-splits">
               <h3>{tx(lang, "Franshiza brendlarining kelib chiqishi")}</h3>
               <div className="rs-split">
-                <div className="rs-sl"><span>{loc[0]} <b>{loc[1]}%</b> · {loc[2]}</span><span>{frn[0]} <b className="bl">{frn[1]}%</b> · {frn[2]}</span></div>
+                <div className="rs-sl"><span>{loc[0]} <b>{loc[1]}%</b> · {loc[2]}</span>{" "}<span>{frn[0]} <b className="bl">{frn[1]}%</b> · {frn[2]}</span></div>
                 <div className="rs-sb rs-sb3"><i className="a" style={{ width: `${loc[1]}%` }} /><i className="c" style={{ width: `${unk[1]}%` }} /><i className="b" style={{ width: `${frn[1]}%` }} /></div>
-                <div className="rs-sl rs-sl2"><span>{tx(lang, "Kelib chiqishi aniqlanmagan")} <b>{unk[1]}%</b> · {unk[2]}</span><span>{tx(lang, "Jami")} <b className="bl">{total}</b></span></div>
+                <div className="rs-sl rs-sl2"><span>{tx(lang, "Kelib chiqishi aniqlanmagan")} <b>{unk[1]}%</b> · {unk[2]}</span>{" "}<span>{tx(lang, "Jami")} <b className="bl">{total}</b></span></div>
               </div>
               <p className="rs-note">{R.netNote}</p>
             </div>

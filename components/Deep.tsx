@@ -13,7 +13,7 @@ type FieldP = { id: string; k: string; label: string; v: number; set: (n: number
 function Field({ id, k, label, v, set, min, max, step, fmt }: FieldP) {
   return (
     <label className="rf" htmlFor={`${id}-${k}`}>
-      <span className="rf-h"><span>{label}</span><b>{fmt(v)}</b></span>
+      <span className="rf-h"><span>{label}</span>{" "}<b>{fmt(v)}</b></span>
       <input id={`${id}-${k}`} type="range" min={min} max={max} step={step} value={v} onChange={(e) => set(Number(e.target.value))} style={{ "--v": `${((v - min) / (max - min)) * 100}%` } as React.CSSProperties} />
     </label>
   );
@@ -71,9 +71,9 @@ export function Roi({ lang, preset }: { lang: Lang; preset?: RoiPreset }) {
       </div>
       <div className="roi-out">
         <div className="roi-kpis">
-          <div><span>{tx(lang, "Oylik sof foyda")}</span><b className={profit <= 0 ? "neg" : undefined}>{som(profit, lang)}</b></div>
-          <div><span>{tx(lang, "Qoplanish")}</span><b>{isFinite(pay) ? `${Math.ceil(pay)} ${unit(lang, "mo")}` : "∞"}</b></div>
-          <div><span>{tx(lang, "3 yildan keyin")}</span><b className={net36 < 0 ? "neg" : "pos"}>{som(net36, lang)}</b><small>ROI {isFinite(roi36) ? `${Math.round(roi36)}%` : "—"}</small></div>
+          <div><span>{tx(lang, "Oylik sof foyda")}</span>{" "}<b className={profit <= 0 ? "neg" : undefined}>{som(profit, lang)}</b></div>
+          <div><span>{tx(lang, "Qoplanish")}</span>{" "}<b>{isFinite(pay) ? `${Math.ceil(pay)} ${unit(lang, "mo")}` : "∞"}</b></div>
+          <div><span>{tx(lang, "3 yildan keyin")}</span>{" "}<b className={net36 < 0 ? "neg" : "pos"}>{som(net36, lang)}</b>{" "}<small>ROI {isFinite(roi36) ? `${Math.round(roi36)}%` : "—"}</small></div>
         </div>
         <figure className="roi-ch" aria-label={tx(lang, "36 oylik pul oqimi")}>
           <svg viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="none" aria-hidden="true">
@@ -88,7 +88,7 @@ export function Roi({ lang, preset }: { lang: Lang; preset?: RoiPreset }) {
             <path className="roi-line" d={line} pathLength={1} />
             {be && <g className="roi-be" style={{ transform: `translate(${be.x}px, ${be.y}px)` }}><circle r="7" /><circle r="14" className="pulse" /></g>}
           </svg>
-          <div className="roi-x"><span>0</span><span>12 {unit(lang, "mo")}</span><span>24 {unit(lang, "mo")}</span><span>36 {unit(lang, "mo")}</span></div>
+          <div className="roi-x"><span>0</span>{" "}<span>12 {unit(lang, "mo")}</span>{" "}<span>24 {unit(lang, "mo")}</span>{" "}<span>36 {unit(lang, "mo")}</span></div>
         </figure>
         <div className={`roi-v ${tone}`}>
           <i aria-hidden="true" />
@@ -128,7 +128,7 @@ export function Radar({ lang, labels, brand, avg, name, sector }: { lang: Lang; 
           {brand.map((v, i) => { const [x, y] = pt(i, R * Math.max(0.04, Math.min(1, v))); return <circle key={i} className={`rad-pt${hot === i ? " on" : ""}`} cx={x} cy={y} r={hot === i ? 6 : 4} style={{ "--d": `${i * 40}ms` } as React.CSSProperties} />; })}
           {labels.map((_, i) => { const [x, y] = pt(i, R + 20); return <text key={i} className={`rad-n${hot === i ? " on" : ""}`} x={x} y={y} textAnchor="middle" dominantBaseline="central">{i + 1}</text>; })}
         </svg>
-        <div className="rad-leg"><span className="b">{name}</span><span className="a">{tx(lang, "Soha oʻrtachasi")}: {sector}</span></div>
+        <div className="rad-leg"><span className="b">{name}</span>{" "}<span className="a">{tx(lang, "Soha oʻrtachasi")}: {sector}</span></div>
       </div>
       <div className="rad-side">
         <p className="rad-sum"><b>{better}/10</b> {tx(lang, "mezonda brend soha oʻrtachasidan yuqori.")}</p>
@@ -137,7 +137,7 @@ export function Radar({ lang, labels, brand, avg, name, sector }: { lang: Lang; 
             const d = Math.round((brand[i] - avg[i]) * 100);
             return (
               <li key={i} className={hot === i ? "on" : undefined} onMouseEnter={() => setHot(i)} onMouseLeave={() => setHot(null)} onFocus={() => setHot(i)} onBlur={() => setHot(null)} tabIndex={0}>
-                <em>{i + 1}</em><span>{l}</span>
+                <em>{i + 1}</em>{" "}<span>{l}</span>
                 <b className={d > 3 ? "up" : d < -3 ? "dn" : undefined}>{d > 0 ? "+" : ""}{d}%</b>
               </li>
             );

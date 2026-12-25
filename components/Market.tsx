@@ -36,7 +36,7 @@ export function MarketPulse({ lang }: { lang: Lang }) {
         <p className="lead">{R.summary}</p>
         <div className="mp-k">
           {R.home.map(([n, suf, l], i) => (
-            <div key={l} className={i === 0 ? "hl" : ""}><b className="rs-num">{fnum(lang, n)}{suf}</b><span>{l}</span></div>
+            <div key={l} className={i === 0 ? "hl" : ""}><b className="rs-num">{fnum(lang, n)}{suf}</b>{" "}<span>{l}</span></div>
           ))}
         </div>
         <div className="mp-btns"><Link className="btn b3 arrow" href={`/${lang}/research`}>{tx(lang, "Tadqiqotni oʻqish")}</Link><Link className="mp-meth" href={`/${lang}/research#metodika`}>{tx(lang, "Metodologiya")} →</Link></div>
@@ -72,11 +72,11 @@ export function MarketPulse({ lang }: { lang: Lang }) {
               <p className="mp-cap">{tx(lang, "Brendlar savdo nuqtalari soni boʻyicha, %")}</p>
               <div className="mp-donut">
                 <div className="mp-ring" style={{ background: `conic-gradient(${donut})` }}>
-                  <span><b className="rs-num">{R.multi}%</b><small>{tx(lang, "2+ nuqta")}</small></span>
+                  <span><b className="rs-num">{R.multi}%</b>{" "}<small>{tx(lang, "2+ nuqta")}</small></span>
                 </div>
                 <ul>
                   {R.branches.map(([n, p], i) => (
-                    <li key={n}><i style={{ background: DONUT[i] }} /><span>{n}</span><b className="rs-num">{fnum(lang, p, 1)}%</b></li>
+                    <li key={n}><i style={{ background: DONUT[i] }} /><span>{n}</span>{" "}<b className="rs-num">{fnum(lang, p, 1)}%</b></li>
                   ))}
                 </ul>
               </div>

@@ -108,6 +108,7 @@ export function RegistryPage({ lang }: { lang: Lang }) {
           </div>
           <div className="ip-art rg-art" aria-hidden="true">
             <div className="rg-card shape">
+              <span className="rg-smp">{tx(lang, "Namuna")}</span>
               <div className="rg-top"><span className="rg-no">FSA-2026-0000</span> <span className="rg-st valid"><i />{tx(lang, "Amalda")}</span></div>
               <div className="rg-id"><span className="rg-lg">F</span><div><h3>{tx(lang, "Brend nomi")}</h3><small>{tx(lang, "Reyestr kartasi shakli")}</small></div></div>
               <div className="rg-row">
@@ -163,7 +164,7 @@ export function RegistryPage({ lang }: { lang: Lang }) {
           <div className="ip-hd"><div className="kick">{tx(lang, "Holatlar")}</div><h2>{tx(lang, "Sertifikatning 4 ta holati")}</h2></div>
           <div className={`rg-sts${sOn ? " on" : ""}`} ref={sRef}>
             {STATUS.map(([s, h, p], i) => (
-              <div key={s} className={`rg-s ${s}`} style={{ "--d": i } as V}><span className={`rg-st ${s}`}><i />{tx(lang, h)}</span><p>{tx(lang, p)}</p></div>
+              <div key={s} className={`rg-s ${s}`} style={{ "--d": i } as V}><span className={`rg-st ${s}`}><i />{tx(lang, h)}</span>{" "}<p>{tx(lang, p)}</p></div>
             ))}
           </div>
           <div className="rg-qrb">

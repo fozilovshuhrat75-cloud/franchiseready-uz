@@ -19,10 +19,11 @@ export const CRIT: Criterion[] = [
   { t: "Hisobot va nazorat", w: 5, d: "Sifat nazorati va hisobot tizimi muntazam ishlaydi.", l: ["Muntazam audit (mystery shopper)", "Yagona hisobot tizimi", "Sifat koʻrsatkichlari"] },
 ];
 
+/* Highest level first. The founder decided (client PDF, 2026-12-25) that MOS-F3 is the top: F1 → F2 → F3. */
 export const LEVELS = [
-  { g: "MOS-F1", r: "85–100 ball", n: "Namunaviy", d: "Standartga toʻliq mos. Sertifikat 2 yilga beriladi.", term: "2 yil" },
+  { g: "MOS-F3", r: "85–100 ball", n: "Namunaviy", d: "Standartga toʻliq mos. Sertifikat 2 yil. Har yili yengil nazorat: hujjatlar yangilanadi, franchayzilar soʻrovi oʻtkaziladi, shikoyatlar tekshiriladi.", term: "2 yil" },
   { g: "MOS-F2", r: "70–84 ball", n: "Mos", d: "Standartga mos, kichik kamchiliklar bilan. Sertifikat 1 yilga.", term: "1 yil" },
-  { g: "MOS-F3", r: "50–69 ball", n: "Shartli mos", d: "6 oy ichida kamchiliklarni tuzatish sharti bilan.", term: "6 oy (shartli)" },
+  { g: "MOS-F1", r: "50–69 ball", n: "Shartli mos", d: "Sertifikat 6 oy, kamchiliklar 6 oy ichida tuzatiladi.", term: "6 oy" },
   { g: "Sertifikatsiz", r: "0–49 ball", n: "Mos emas", d: "Sertifikat berilmaydi, kamchiliklar roʻyxati beriladi.", term: "—" },
 ];
 
@@ -43,8 +44,8 @@ export type Franchise = RawFranchise & { sc: number; g: string; gk: "A" | "B" | 
    at the client's request (bek, 2026-12-23): only brands that really pass the FSA evaluation go here. */
 const RAW: RawFranchise[] = [];
 
-/** FSA levels are named MOS-F1/F2/F3 (bek, 2026-12-18); gk keeps A/B/C/X as the internal key for styles and URL filters */
-export const GRADE_NAME = { A: "MOS-F1", B: "MOS-F2", C: "MOS-F3", X: "Sertifikatsiz" } as const;
+/** FSA levels are named MOS-F1/F2/F3 (bek, 2026-12-18); the top level is MOS-F3; gk keeps A (top)/B/C/X as the internal key for styles and URL filters */
+export const GRADE_NAME = { A: "MOS-F3", B: "MOS-F2", C: "MOS-F1", X: "Sertifikatsiz" } as const;
 
 /* Every certificate ever issued, revoked ones included. A brand without a certificate is not published anywhere. */
 export const REGISTRY: Franchise[] = RAW.map((f) => {
@@ -164,7 +165,7 @@ export const NEWS: NewsItem[] = [
   { s: "seminar-paket", c: "events", d: "2026-09-25", tm: "10:00", v: 1430, m: 3, t: "Seminar: franshiza paketini qanday yigʻish kerak", x: "Operatsion qoʻllanma, brendbuk va oʻquv dasturi — amaliy seminar yozuvi.", h: 300 },
   { s: "shartnoma", c: "articles", d: "2026-09-10", tm: "11:20", r: "Huquq", img: "handshake", v: 2760, m: 7, t: "Adolatli franshiza shartnomasi: 7 ta muhim band", x: "Hudud, royalti, eksklyuzivlik va chiqish shartlari — nimaga eʼtibor berish kerak.", h: 8 },
   { s: "azolik", c: "news", d: "2026-08-29", tm: "16:00", r: "FSA", v: 880, m: 2, t: "FSA aʼzoligiga qabul boshlandi", x: "Franchayzor va franchayzilar uchun aʼzolik turlari va qabul bosqichlari.", h: 30 },
-  { s: "investor-uchrashuv", c: "events", d: "2026-12-26", tm: "15:00", v: 540, m: 2, t: "Franchayzilar uchun yopiq uchrashuv: reytingdagi brendlar taqdimoti", x: "MOS-F1 va F2 darajali brendlar asoschilari bilan toʻgʻridan-toʻgʻri savol-javob.", h: 180 },
+  { s: "investor-uchrashuv", c: "events", d: "2026-12-26", tm: "15:00", v: 540, m: 2, t: "Franchayzilar uchun yopiq uchrashuv: reytingdagi brendlar taqdimoti", x: "MOS-F3 va F2 darajali brendlar asoschilari bilan toʻgʻridan-toʻgʻri savol-javob.", h: 180 },
   { s: "sertifikat-taqdimot", c: "events", d: "2027-01-16", tm: "11:00", v: 310, m: 2, t: "Birinchi FSA sertifikatlarini topshirish marosimi", x: "Audit va baholashdan oʻtgan brendlarga sertifikatlar topshiriladi.", h: 200 },
 ];
 

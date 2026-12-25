@@ -5,6 +5,7 @@ import { ApplyButton } from "@/components/Apply";
 import { Logo } from "@/components/Logo";
 import { PDF, certified, dl } from "@/lib/data";
 import { type Lang, t } from "@/lib/i18n";
+import { LevelScale } from "@/components/ui";
 import { tx, unit } from "@/lib/tx";
 import "../app/fix21.css";
 import { useSeen } from "@/lib/seen";
@@ -45,7 +46,7 @@ function HeroSheet({ on, total }: { on: boolean; total: string }) {
       <g className="st-seal">
         <circle cx="384" cy="318" r="44" className="st-s1" />
         <circle cx="384" cy="318" r="36" className="st-s2" />
-        <text x="384" y="334" textAnchor="middle" className="st-s3">F1</text>
+        <text x="384" y="334" textAnchor="middle" className="st-s3">F3</text>
         <text x="384" y="296" textAnchor="middle" className="st-s4">MOS-F · 2026</text>
       </g>
     </svg>
@@ -100,7 +101,7 @@ export function StandardsPage({ lang }: { lang: Lang }) {
   const CRIT = D.CRIT;
   const LV = D.LEVELS;
   /* illustrative score report form (no real or sample brand behind it) */
-  const sample = { n: tx(lang, "Brend nomi"), no: "FSA-2026-0000", v: tx(lang, "2 yil"), cs: [10, 14, 13, 9, 9, 9, 9, 9, 4, 5], sc: 91, g: "MOS-F1" };
+  const sample = { n: tx(lang, "Brend nomi"), no: "FSA-2026-0000", v: tx(lang, "2 yil"), cs: [10, 14, 13, 9, 9, 9, 9, 9, 4, 5], sc: 91, g: "MOS-F3" };
   const [hRef, hOn] = useSeen<HTMLDivElement>(0.1);
   const [wRef, wOn] = useSeen<HTMLDivElement>();
   const [pRef, pOn] = useSeen<HTMLDivElement>();
@@ -128,7 +129,7 @@ export function StandardsPage({ lang }: { lang: Lang }) {
   const revoke = [
     tx(lang, "Brend notoʻgʻri yoki soxta maʼlumot bergani aniqlansa"),
     tx(lang, "Qayta tekshiruvda umumiy ball 50 dan pastga tushsa"),
-    tx(lang, "MOS-F3 darajasida kamchiliklar 6 oy ichida tuzatilmasa"),
+    tx(lang, "MOS-F1 darajasida kamchiliklar 6 oy ichida tuzatilmasa"),
     tx(lang, "Brend qayta tekshiruvdan bosh tortsa"),
     tx(lang, "Sertifikat yoki FSA belgisi notoʻgʻri ishlatilsa"),
   ];
@@ -153,10 +154,10 @@ export function StandardsPage({ lang }: { lang: Lang }) {
               <a className="pill pg" href={PDF.standard(lang)} download>{t(lang, "dlPdf")}</a>
             </div>
             <div className="st-kp">
-              <div><b>10</b><span>{tx(lang, "mezon")}</span></div>
-              <div><b>100</b><span>{tx(lang, "ballik shkala")}</span></div>
-              <div><b>MOS-F</b><span>{tx(lang, "3 ta daraja")}</span></div>
-              <div><b>2</b><span>{tx(lang, "yilgacha sertifikat")}</span></div>
+              <div><b>10</b>{" "}<span>{tx(lang, "mezon")}</span></div>
+              <div><b>100</b>{" "}<span>{tx(lang, "ballik shkala")}</span></div>
+              <div><b>MOS-F</b>{" "}<span>{tx(lang, "3 ta daraja")}</span></div>
+              <div><b>2</b>{" "}<span>{tx(lang, "yilgacha sertifikat")}</span></div>
             </div>
           </div>
           <div className="st-art"><HeroSheet on={hOn} total={tx(lang, "Umumiy ball")} /></div>
@@ -218,7 +219,7 @@ export function StandardsPage({ lang }: { lang: Lang }) {
                     ))}
                   </g>
                 </svg>
-                <div className="st-dc"><b key={sel}>{c.w}</b><span>{unit(lang, "pts")} / 100</span><small>{sel + 1}. {c.t}</small></div>
+                <div className="st-dc"><b key={sel}>{c.w}</b>{" "}<span>{unit(lang, "pts")} / 100</span>{" "}<small>{sel + 1}. {c.t}</small></div>
               </div>
               <div className="st-ls">
                 {CRIT.map((x, i) => (
@@ -239,7 +240,7 @@ export function StandardsPage({ lang }: { lang: Lang }) {
             </div>
           </div>
           <div className="st-full">
-            <div><b>{tx(lang, "Har bir mezon — standartning alohida boʻlimi")}</b><p>{tx(lang, "Saytda 10 ta boʻlim va ularning ballari berilgan. Boʻlim ichidagi batafsil talablar toʻliq standart PDF faylida.")}</p></div>
+            <div><b>{tx(lang, "Har bir mezon — standartning alohida boʻlimi")}</b>{" "}<p>{tx(lang, "Saytda 10 ta boʻlim va ularning ballari berilgan. Boʻlim ichidagi batafsil talablar toʻliq standart PDF faylida.")}</p></div>
             <a className="pill pd" href={PDF.standard(lang)} download>{tx(lang, "Toʻliq standart (PDF)")}<span aria-hidden="true">↓</span></a>
           </div>
         </div>
@@ -262,21 +263,21 @@ export function StandardsPage({ lang }: { lang: Lang }) {
           <div className={`st-rep${rOn ? " on" : ""}`} ref={rRef}>
             <div className="st-rh"><Logo height={22} /><span>Franchise Score Report</span></div>
             <div className="st-rm">
-              <div><small>{tx(lang, "Brend")}</small><b>{sample.n}</b></div>
-              <div><small>{tx(lang, "Reyestr raqami")}</small><b>{sample.no}</b></div>
-              <div><small>{tx(lang, "Amal qiladi")}</small><b>{sample.v}</b></div>
+              <div><small>{tx(lang, "Brend")}</small>{" "}<b>{sample.n}</b></div>
+              <div><small>{tx(lang, "Reyestr raqami")}</small>{" "}<b>{sample.no}</b></div>
+              <div><small>{tx(lang, "Amal qiladi")}</small>{" "}<b>{sample.v}</b></div>
             </div>
             <div className="st-rr">
               {CRIT.map((x, i) => (
                 <div key={x.t} style={{ "--d": i, "--k": (sample.cs[i] ?? 0) / x.w } as V}>
-                  <span>{x.t}</span><i><u /></i><b>{sample.cs[i]}<small>/{x.w}</small></b>
+                  <span>{x.t}</span><i><u /></i>{" "}<b>{sample.cs[i]}<small>/{x.w}</small></b>
                 </div>
               ))}
             </div>
             <div className="st-rf">
-              <div className="st-ro"><small>{tx(lang, "Umumiy ball")}</small><b>{sample.sc}</b><span>/ 100</span></div>
+              <div className="st-ro"><small>{tx(lang, "Umumiy ball")}</small>{" "}<b>{sample.sc}</b>{" "}<span>/ 100</span></div>
               <svg className="st-sg" viewBox="0 0 160 40" aria-hidden="true"><path className="dr" pathLength={1} d="M6 30c10-16 20-18 20-6s-4 14 6 6 12-18 18-10-2 11 7 7 13-11 19-5 6 8 16 2 14-5 22-1 14 2 22-4" /></svg>
-              <div className="st-stamp" aria-label={`${tx(lang, "Daraja")} ${sample.g}`}><b>{sample.g.replace("MOS-", "")}</b><small>MOS-F</small></div>
+              <div className="st-stamp" aria-label={`${tx(lang, "Daraja")} ${sample.g}`}><b>{sample.g.replace("MOS-", "")}</b>{" "}<small>MOS-F</small></div>
             </div>
             <p className="st-note">{tx(lang, "Natija varaqasi shakli. Raqamlar tushunarli boʻlishi uchun misol sifatida berilgan.")}</p>
           </div>
@@ -292,7 +293,7 @@ export function StandardsPage({ lang }: { lang: Lang }) {
               <div className="st-zn">
                 <i className="x" style={{ flexGrow: 50 }} /><i className="c" style={{ flexGrow: 20 }} /><i className="b" style={{ flexGrow: 15 }} /><i className="a" style={{ flexGrow: 15 }} />
               </div>
-              <div className="st-tk"><span style={{ left: "0%" }}>0</span><span style={{ left: "50%" }}>50</span><span style={{ left: "70%" }}>70</span><span style={{ left: "85%" }}>85</span><span style={{ left: "100%" }}>100</span></div>
+              <div className="st-tk"><span style={{ left: "0%" }}>0</span>{" "}<span style={{ left: "50%" }}>50</span>{" "}<span style={{ left: "70%" }}>70</span>{" "}<span style={{ left: "85%" }}>85</span>{" "}<span style={{ left: "100%" }}>100</span></div>
               <div className="st-mk" style={{ "--x": `${sample.sc}%` } as V}><b>{sample.sc}</b></div>
             </div>
             <div className="st-lc">
@@ -305,6 +306,11 @@ export function StandardsPage({ lang }: { lang: Lang }) {
                   <span className="tm">{certified(l) ? `${tx(lang, "Sertifikat")}: ${l.term}` : l.g}</span>
                 </div>
               ))}
+            </div>
+            <LevelScale lang={lang} />
+            <div className="st-year">
+              <span className="st-lg2">MOS-F3</span>
+              <div><h3>{tx(lang, "MOS-F3 uchun har yili yengil nazorat")}</h3><p>{tx(lang, "Hujjatlar yangilanadi, franchayzilar soʻrovi oʻtkaziladi, shikoyatlar tekshiriladi.")}</p></div>
             </div>
           </div>
         </div>

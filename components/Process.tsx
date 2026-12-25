@@ -17,10 +17,10 @@ function Visual({ k, lang }: { k: number; lang: Lang }) {
     const rows: [string, "ok" | "warn"][] = [["Franshiza shartnomasi", "ok"], ["Bir nuqtaning P&L hisoboti", "ok"], ["Operatsion qoʻllanma", "ok"], ["Royalti va qoʻshimcha toʻlovlar", "warn"]];
     return (
       <div className="pv pv-doc">
-        <div className="pv-h"><span>{tx(lang, "Hujjatlar tahlili")}</span><b>3/4</b></div>
+        <div className="pv-h"><span>{tx(lang, "Hujjatlar tahlili")}</span>{" "}<b>3/4</b></div>
         {rows.map(([r, s], i) => (
           <div key={r} className={`pv-row ${s}`} style={{ ["--d" as string]: i }}>
-            <i>{s === "ok" ? "✓" : "!"}</i><span>{tx(lang, r)}</span>
+            <i>{s === "ok" ? "✓" : "!"}</i>{" "}<span>{tx(lang, r)}</span>
             {s === "warn" && <em>{tx(lang, "Yashirin toʻlov topildi")}</em>}
           </div>
         ))}
@@ -31,7 +31,7 @@ function Visual({ k, lang }: { k: number; lang: Lang }) {
     const bars: [string, number, string][] = [[tx(lang, "Franchayzor vaʼdasi"), 12, "a"], [tx(lang, "Filiallar raqamlari boʻyicha"), 18, "b"]];
     return (
       <div className="pv pv-fin">
-        <div className="pv-h"><span>{tx(lang, "Qoplanish muddati")}</span><b>+6 {unit(lang, "mo")}</b></div>
+        <div className="pv-h"><span>{tx(lang, "Qoplanish muddati")}</span>{" "}<b>+6 {unit(lang, "mo")}</b></div>
         {bars.map(([l, v, c], i) => (
           <div key={l} className={`pv-bar ${c}`} style={{ ["--d" as string]: i }}>
             <span>{l}</span>
@@ -46,10 +46,10 @@ function Visual({ k, lang }: { k: number; lang: Lang }) {
     const items = ["Standartlar kitobi", "Xodimlar oʻqitilgani", "Mahsulot sifati", "Kassa va hisobot", "Mijoz tajribasi"];
     return (
       <div className="pv pv-aud">
-        <div className="pv-h"><span>{tx(lang, "Joyida audit")}</span><b>5/5</b></div>
+        <div className="pv-h"><span>{tx(lang, "Joyida audit")}</span>{" "}<b>5/5</b></div>
         <div className="pv-prog"><i /></div>
         {items.map((r, i) => (
-          <div key={r} className="pv-row ok" style={{ ["--d" as string]: i }}><i>✓</i><span>{tx(lang, r)}</span></div>
+          <div key={r} className="pv-row ok" style={{ ["--d" as string]: i }}><i>✓</i>{" "}<span>{tx(lang, r)}</span></div>
         ))}
       </div>
     );
@@ -69,7 +69,7 @@ function Visual({ k, lang }: { k: number; lang: Lang }) {
   return (
     <div className="pv pv-cert">
       <div className="cc">
-        <span className="cc-g">MOS-F1</span>
+        <span className="cc-g">MOS-F3</span>
         <span className="cc-t">FSA · {tx(lang, "Sertifikat")}</span>
         <b>{tx(lang, "Sizning brendingiz")}</b>
         <span className="cc-no">FSA · {tx(lang, "reyestr raqami")}</span>

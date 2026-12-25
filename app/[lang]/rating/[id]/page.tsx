@@ -83,12 +83,12 @@ export default async function BrandPage({ params }: { params: Promise<{ lang: La
       <section className="band" style={{ paddingBottom: 0 }}>
         <div className="w">
           <div className="kv">
-            <div><span>{tx(lang, "Investitsiya")}</span><b>{somRange(f.inv, lang)}</b></div>
-            <div><span>{tx(lang, "Paushal")}</span><b>{som(f.fee, lang)}</b></div>
-            <div><span>{tx(lang, "Royalti")}</span><b>{f.roy}</b></div>
-            <div><span>{tx(lang, "Qoplanish")}</span><b>{f.pay} {unit(lang, "mo")}</b></div>
-            <div><span>{tx(lang, "Nuqtalar")}</span><b>{f.loc}</b><em>+{f.gr}%</em></div>
-            <div><span>{tx(lang, "Yopilgan (yil)")}</span><b>{f.cl}</b></div>
+            <div><span>{tx(lang, "Investitsiya")}</span>{" "}<b>{somRange(f.inv, lang)}</b></div>
+            <div><span>{tx(lang, "Paushal")}</span>{" "}<b>{som(f.fee, lang)}</b></div>
+            <div><span>{tx(lang, "Royalti")}</span>{" "}<b>{f.roy}</b></div>
+            <div><span>{tx(lang, "Qoplanish")}</span>{" "}<b>{f.pay} {unit(lang, "mo")}</b></div>
+            <div><span>{tx(lang, "Nuqtalar")}</span>{" "}<b>{f.loc}</b>{" "}<em>+{f.gr}%</em></div>
+            <div><span>{tx(lang, "Yopilgan (yil)")}</span>{" "}<b>{f.cl}</b></div>
           </div>
           <Note>{tx(lang, "Raqamlar franchayzor hujjatlari va joyida audit asosida.")}</Note>
           <ScoreNote lang={lang} date={f.at} />
