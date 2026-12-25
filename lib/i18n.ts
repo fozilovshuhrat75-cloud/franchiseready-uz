@@ -57,7 +57,7 @@ const D = {
   pages: ["Sahifalar", "Страницы", "Pages"],
   moreP: ["Qoʻshimcha", "Дополнительно", "More"],
   contacts: ["Kontaktlar", "Контакты", "Contacts"],
-  addr: ["Toshkent sh., Shota Rustaveli koʻchasi, 142, 26A-uy", "г. Ташкент, ул. Шота Руставели, 142, дом 26A", "142 Shota Rustaveli St., bldg 26A, Tashkent"],
+  addr: ["Toshkent sh., Shota Rustaveli koʻchasi, 142, 1-qavat, 26-xonadon", "г. Ташкент, ул. Шота Руставели, 142, 1 этаж, кв. 26", "142 Shota Rustaveli St., 1st floor, apt. 26, Tashkent"], // bek 2026-12-25
   ftAbout: [
     "Franshiza Standartlari Assotsiatsiyasi — Oʻzbekiston uchun ochiq franshiza standarti va mustaqil reyting.",
     "Ассоциация стандартов франчайзинга — открытый стандарт и независимый рейтинг франшиз Узбекистана.",
